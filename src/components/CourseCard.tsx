@@ -1,6 +1,7 @@
 import React from 'react';
 import { Course } from '../types';
-import { BookOpen, CheckCircle, ArrowRight, MessageCircle, Users, Clock, Sparkles } from 'lucide-react';
+import { CheckCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 
 interface CourseCardProps {
   course: Course;
@@ -12,34 +13,31 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onSelectCourse, 
   const getCategoryColor = (category: Course['category']) => {
     switch (category) {
       case 'memorization':
-        return 'bg-amber-100 text-amber-800 border-amber-300';
+        return 'bg-amber-100 text-amber-900 border-amber-300';
       case 'recitation':
-        return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        return 'bg-emerald-100 text-emerald-900 border-emerald-300';
       case 'tajweed':
-        return 'bg-sky-100 text-sky-800 border-sky-300';
+        return 'bg-sky-100 text-sky-900 border-sky-300';
       case 'arabic':
-        return 'bg-indigo-100 text-indigo-800 border-indigo-300';
+        return 'bg-indigo-100 text-indigo-900 border-indigo-300';
       case 'children':
-        return 'bg-orange-100 text-orange-800 border-orange-300';
+        return 'bg-orange-100 text-orange-900 border-orange-300';
       default:
-        return 'bg-brand-cream-200 text-brand-brown-800 border-brand-cream-300';
+        return 'bg-brand-cream-200 text-brand-brown-900 border-brand-cream-300';
     }
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-brand-cream-200 p-6 shadow-warm-sm hover:shadow-warm-md transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 relative overflow-hidden">
+    <div className="bg-white rounded-2xl border border-brand-cream-300 p-6 shadow-warm-sm hover:shadow-warm-md transition-all duration-200 flex flex-col justify-between group relative overflow-hidden">
       
-      {/* Decorative Top Accent Bar */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-gold-500 via-brand-orange-500 to-brand-brown-500" />
-
       <div>
         {/* Badges & Category Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <span className={`text-xs font-bold px-3 py-1 rounded-full border ${getCategoryColor(course.category)}`}>
             {course.format}
           </span>
           {course.badge && (
-            <span className="inline-flex items-center gap-1 bg-brand-gold-500 text-white font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
+            <span className="inline-flex items-center gap-1 bg-brand-gold-500 text-brand-brown-950 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
               <Sparkles className="w-3 h-3" />
               {course.badge}
             </span>
@@ -47,7 +45,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onSelectCourse, 
         </div>
 
         {/* Course Title & Subtitle */}
-        <h3 className="text-xl font-extrabold text-brand-brown-900 group-hover:text-brand-gold-600 transition-colors">
+        <h3 className="text-xl font-extrabold text-brand-brown-900 group-hover:text-brand-gold-700 transition-colors">
           {course.title}
         </h3>
         {course.subtitle && (
@@ -57,12 +55,12 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onSelectCourse, 
         )}
 
         {/* Short Description */}
-        <p className="text-sm text-brand-brown-700 leading-relaxed mt-3">
+        <p className="text-xs sm:text-sm text-brand-brown-700 leading-relaxed mt-2.5">
           {course.description}
         </p>
 
         {/* Features Checklist */}
-        <div className="mt-5 space-y-2 border-t border-brand-cream-100 pt-4">
+        <div className="mt-4 space-y-2 border-t border-brand-cream-200 pt-3.5">
           {course.features.slice(0, 4).map((feature, idx) => (
             <div key={idx} className="flex items-start gap-2 text-xs text-brand-brown-800">
               <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -73,12 +71,12 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onSelectCourse, 
       </div>
 
       {/* Action Buttons Footer */}
-      <div className="mt-6 pt-4 border-t border-brand-cream-100 flex flex-col sm:flex-row items-center gap-2.5">
+      <div className="mt-6 pt-4 border-t border-brand-cream-200 flex flex-col sm:flex-row items-center gap-2.5">
         <button
           onClick={() => onOpenWhatsApp(`I WANT TO JOIN - ${course.title}`)}
           className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition-all shadow-sm active:scale-95"
         >
-          <MessageCircle className="w-4 h-4" />
+          <WhatsAppIcon className="w-4 h-4 text-white" />
           <span>Register Now</span>
         </button>
 
@@ -94,3 +92,4 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onSelectCourse, 
     </div>
   );
 };
+

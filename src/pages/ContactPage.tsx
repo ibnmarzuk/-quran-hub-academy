@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import { PageRoute } from '../types';
-import { Mail, Phone, ExternalLink, ShieldCheck, MessageCircle, Send, MapPin } from 'lucide-react';
+import { Mail, Phone, ExternalLink, ShieldCheck, Send } from 'lucide-react';
 import { COURSES } from '../data/courses';
+import { 
+  WhatsAppIcon, 
+  YouTubeIcon, 
+  TikTokIcon, 
+  InstagramIcon, 
+  FacebookIcon, 
+  XTwitterIcon,
+  EmailIcon
+} from '../components/SocialIcons';
 
 interface ContactPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -27,12 +36,13 @@ Message: ${message}`;
   };
 
   const socialPlatforms = [
-    { name: 'WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb0iSVu2kNFktDl5Ty2w', handle: 'Official Channel' },
-    { name: 'YouTube', url: 'https://youtube.com/@alquranhubtv', handle: '@alquranhubtv' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@a_l__q_u_r_a_n__h_u_b', handle: '@a_l__q_u_r_a_n__h_u_b' },
-    { name: 'Instagram', url: 'https://www.instagram.com/al_quran_hub_01', handle: '@al_quran_hub_01' },
-    { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61585742612824', handle: 'AL QURAN HUB' },
-    { name: 'X (Twitter)', url: 'https://x.com/al_quranhub', handle: '@al_quranhub' },
+    { name: 'Email: alquranhubacademy@gmail.com', url: 'mailto:alquranhubacademy@gmail.com', icon: EmailIcon, handle: 'alquranhubacademy@gmail.com' },
+    { name: 'WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb0iSVu2kNFktDl5Ty2w', icon: WhatsAppIcon, handle: 'Official Channel' },
+    { name: 'YouTube', url: 'https://youtube.com/@alquranhubtv', icon: YouTubeIcon, handle: '@alquranhubtv' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@a_l__q_u_r_a_n__h_u_b', icon: TikTokIcon, handle: '@a_l__q_u_r_a_n__h_u_b' },
+    { name: 'Instagram', url: 'https://www.instagram.com/al_quran_hub_01', icon: InstagramIcon, handle: '@al_quran_hub_01' },
+    { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61585742612824', icon: FacebookIcon, handle: 'AL QURAN HUB' },
+    { name: 'X', url: 'https://x.com/al_quranhub', icon: XTwitterIcon, handle: '@al_quranhub' },
   ];
 
   return (
@@ -101,31 +111,38 @@ Message: ${message}`;
 
             <button
               onClick={() => onOpenWhatsApp("I WANT TO JOIN")}
-              className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-2xl text-sm transition-all shadow-sm"
+              className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-2xl text-sm transition-all shadow-sm active:scale-95"
             >
-              <MessageCircle className="w-5 h-5" />
+              <WhatsAppIcon className="w-5 h-5 text-white" />
               <span>Chat Immediately on WhatsApp</span>
             </button>
           </div>
 
-          {/* Official Social Media Grid */}
-          <div className="bg-brand-brown-900 text-white p-6 sm:p-8 rounded-3xl border border-brand-gold-500/30 space-y-4">
+          {/* Official Social Media: Only Logos with Embedded Links */}
+          <div className="bg-brand-brown-900 text-white p-6 sm:p-8 rounded-3xl border border-brand-gold-500/30 space-y-3">
             <h3 className="text-lg font-extrabold text-white">
               Official Social Channels
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              {socialPlatforms.map((plat) => (
-                <a
-                  key={plat.name}
-                  href={plat.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-xl bg-brand-brown-800 hover:bg-brand-gold-500 hover:text-brand-brown-900 transition-all border border-brand-brown-700 flex items-center justify-between"
-                >
-                  <span className="font-bold">{plat.name}</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                </a>
-              ))}
+            <p className="text-xs text-brand-cream-300">
+              Connect directly via our 6 verified social media channels:
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {socialPlatforms.map((plat) => {
+                const Icon = plat.icon;
+                return (
+                  <a
+                    key={plat.name}
+                    href={plat.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand-brown-800 hover:bg-brand-gold-500 hover:text-brand-brown-900 text-brand-cream-100 transition-all border border-brand-brown-700 flex items-center justify-center hover:scale-110 active:scale-95 shadow-sm group"
+                    title={plat.name}
+                    aria-label={plat.name}
+                  >
+                    <Icon className="w-5 h-5 shrink-0 transition-transform group-hover:scale-110" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 

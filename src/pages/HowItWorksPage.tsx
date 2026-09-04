@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageRoute } from '../types';
 import { MessageCircle, Video, Calendar, Laptop, Smartphone, FileText, CheckCircle2 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
 
 interface HowItWorksPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -11,26 +12,26 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate, onOp
   const steps = [
     {
       number: '01',
-      title: 'Select Your Program',
-      description: 'Choose from our range of structured courses: Qur’an Memorization (Hifz), Murāja’ah, Tajweed, Nuru’l Bayan Recitation, Arabbiyyah, or Children’s Madrasah.',
+      title: 'Choose Your Course',
+      description: 'Explore our available programs and choose the learning path that suits your goals, including Qur’an Memorization, Murāja’ah, Tajweed, Qur’an Spelling and Recitation, Arabbiyyah, or our Children’s Madrasah.',
       icon: FileText
     },
     {
       number: '02',
-      title: 'Send a Message',
-      description: 'Click any registration button or message us on WhatsApp with “I WANT TO JOIN”. Our team will respond to guide your enrollment.',
+      title: 'Get in Touch',
+      description: 'Reach out to us on WhatsApp or use the registration link to let us know which program you are interested in. WhatsApp: 07068222628.',
       icon: MessageCircle
     },
     {
       number: '03',
-      title: 'Receive Your Schedule',
-      description: 'We will confirm your preferred timing, group placement or private tutor assignment, and provide your virtual classroom link.',
+      title: 'Receive Your Class Information',
+      description: 'Our team will guide you through the registration process and provide the necessary information about your class, schedule and onboarding.',
       icon: Calendar
     },
     {
       number: '04',
-      title: 'Join Live Classes',
-      description: 'Connect to your live sessions via Google Meet, Zoom, or Telegram and begin reciting with real-time teacher guidance.',
+      title: 'Begin Your Learning Journey',
+      description: 'Once everything is confirmed, join your classes and begin your journey of learning and growing with the Qur’an.',
       icon: Video
     }
   ];
@@ -44,43 +45,52 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate, onOp
           Simple 4-Step Process
         </span>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-brown-900">
-          How Online Classes Work
+          How Registration Works
         </h1>
         <p className="text-sm sm:text-base text-brand-brown-700 leading-relaxed max-w-2xl mx-auto">
-          Studying at AL QURAN HUB ACADEMY is straightforward. Here is how you transition from enrollment to your first live class.
+          Getting started with <strong className="text-brand-brown-900 font-extrabold">AL QURAN HUB ACADEMY</strong> is simple. Our registration process is handled directly through WhatsApp to make your onboarding smooth and straightforward.
         </p>
       </div>
 
       {/* Balanced 4-Step Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-        {steps.map((step) => {
-          const IconComp = step.icon;
-          return (
-            <div 
-              key={step.number} 
-              className="bg-white p-6 rounded-2xl border border-brand-cream-300 shadow-warm-sm flex flex-col justify-between space-y-4 hover:border-brand-gold-500 transition-all duration-200"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-black text-brand-cream-400">
-                    {step.number}
-                  </span>
-                  <div className="p-2.5 rounded-xl bg-brand-brown-900 text-brand-gold-400">
-                    <IconComp className="w-5 h-5" />
+      <div className="space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {steps.map((step) => {
+            const IconComp = step.icon;
+            return (
+              <div 
+                key={step.number} 
+                className="bg-white p-6 rounded-2xl border border-brand-cream-300 shadow-warm-sm flex flex-col justify-between space-y-4 hover:border-brand-gold-500 transition-all duration-200"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-black text-brand-cream-400">
+                      {step.number}
+                    </span>
+                    <div className="p-2.5 rounded-xl bg-brand-brown-900 text-brand-gold-400">
+                      <IconComp className="w-5 h-5" />
+                    </div>
                   </div>
+
+                  <h3 className="text-base font-extrabold text-brand-brown-900">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-xs text-brand-brown-700 leading-relaxed">
+                    {step.description}
+                  </p>
                 </div>
-
-                <h3 className="text-base font-extrabold text-brand-brown-900">
-                  {step.title}
-                </h3>
-
-                <p className="text-xs text-brand-brown-700 leading-relaxed">
-                  {step.description}
-                </p>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+
+        {/* Closing Tagline */}
+        <div className="text-center">
+          <p className="inline-block text-sm sm:text-base font-extrabold text-brand-brown-900 bg-brand-cream-100 px-6 py-2.5 rounded-2xl border border-brand-cream-300 shadow-sm">
+            Simple, guided and designed to help you get started with confidence.
+          </p>
+        </div>
       </div>
 
       {/* Balanced Technical & Class Setup Card */}
@@ -147,11 +157,11 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate, onOp
 
           {/* Single Best-Fitting Action Button */}
           <button
-            onClick={() => onOpenWhatsApp("I WANT TO JOIN")}
-            className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-md active:scale-95"
+            onClick={() => onOpenWhatsApp("READY TO BEGIN")}
+            className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-md active:scale-95 cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>Register via WhatsApp</span>
+            <WhatsAppIcon className="w-4 h-4 text-white" />
+            <span>Send “READY TO BEGIN” on WhatsApp</span>
           </button>
         </div>
 

@@ -5,6 +5,7 @@ import { CourseCard } from '../components/CourseCard';
 import { FeaturedHifzBanner } from '../components/FeaturedHifzBanner';
 import { TajweedMasterclassBanner } from '../components/TajweedMasterclassBanner';
 import { Search, Sparkles, Filter } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
 
 interface CoursesPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -117,6 +118,39 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate, onSelectCo
           </button>
         </div>
       )}
+
+      {/* Start Your Qur’an Journey Today Banner */}
+      <div className="rounded-3xl bg-brand-brown-900 text-white p-8 sm:p-12 text-center space-y-6 shadow-warm-lg border border-brand-gold-500/30">
+        <div className="max-w-3xl mx-auto space-y-4">
+          <span className="text-xs font-black uppercase tracking-widest text-brand-gold-400 bg-brand-brown-800 px-3.5 py-1 rounded-full border border-brand-gold-500/30">
+            Registration Ongoing
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Start Your Qur’an Journey Today
+          </h2>
+          <p className="text-brand-cream-100 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-medium">
+            Whether you're beginning your Hifz journey or looking for personalized guidance, <strong className="text-brand-gold-400 font-extrabold">AL QURAN HUB ACADEMY</strong> is here to support you.
+          </p>
+          <p className="text-brand-cream-200 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
+            Join our ongoing <strong className="text-white font-bold">3rd Batch Online Group Qur’an Memorization Class</strong> for <strong className="text-brand-gold-400 font-bold">₦5,000 per month</strong>, with classes held <strong className="text-white font-bold">three times weekly</strong>, or choose <strong className="text-white font-bold">private one-on-one sessions</strong> tailored to your personal availability.
+          </p>
+          <div className="pt-2">
+            <p className="inline-block text-xs sm:text-sm text-brand-cream-100 bg-brand-brown-800/90 px-4 py-2 rounded-xl border border-brand-gold-500/30 font-medium">
+              Ready to begin? Send us a WhatsApp message saying <span className="text-emerald-400 font-extrabold">“READY TO BEGIN”</span> and we will guide you through the next steps.
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+          <button
+            onClick={() => onOpenWhatsApp("READY TO BEGIN")}
+            className="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-8 py-4 rounded-xl shadow-lg transition-all text-sm sm:text-base active:scale-95 cursor-pointer"
+          >
+            <WhatsAppIcon className="w-5 h-5 text-white" />
+            <span>Send “READY TO BEGIN” on WhatsApp</span>
+          </button>
+        </div>
+      </div>
 
     </div>
   );

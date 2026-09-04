@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Course } from '../types';
-import { X, CheckCircle, Clock, BookOpen, MessageCircle, ShieldCheck } from 'lucide-react';
+import { X, CheckCircle, Clock, BookOpen, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 
 interface CourseModalProps {
   course: Course | null;
@@ -24,17 +25,13 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onOpe
 
   return (
     <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-brand-brown-900/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
+      className="fixed inset-0 z-50 overflow-y-auto bg-brand-brown-900/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
     >
       <div 
         className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-warm-lg border border-brand-cream-300 relative overflow-hidden text-brand-brown-900 my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Top Accent Strip */}
-        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-brand-gold-500 via-brand-orange-500 to-brand-green-500" />
-
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -129,7 +126,7 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onOpe
             }}
             className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-2xl text-sm transition-all shadow-warm-sm active:scale-95"
           >
-            <MessageCircle className="w-5 h-5" />
+            <WhatsAppIcon className="w-4 h-4 text-white" />
             <span>Register for Course via WhatsApp</span>
           </button>
 
@@ -145,3 +142,4 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onOpe
     </div>
   );
 };
+

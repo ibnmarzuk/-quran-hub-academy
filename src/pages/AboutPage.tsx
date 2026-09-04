@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageRoute } from '../types';
 import { ShieldCheck, BookOpen, Heart, CheckCircle, MessageCircle, ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -154,27 +155,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenWhatsApp
       </div>
 
       {/* CTA Footer */}
-      <div className="bg-brand-cream-200/80 p-8 sm:p-10 rounded-3xl border border-brand-cream-300 text-center space-y-4">
-        <h3 className="text-2xl font-extrabold text-brand-brown-900">
-          Ready to Begin Your Quran Learning?
-        </h3>
-        <p className="text-sm text-brand-brown-700 max-w-xl mx-auto">
-          Send a WhatsApp message with <strong>“I WANT TO JOIN”</strong> to <strong>07068222628</strong> and let our academy team help you select the ideal course.
-        </p>
+      <div className="bg-brand-brown-900 text-white p-8 sm:p-12 rounded-3xl border border-brand-gold-500/30 text-center space-y-5 shadow-warm-lg">
+        <div className="max-w-2xl mx-auto space-y-3">
+          <span className="text-xs font-black uppercase tracking-widest text-brand-gold-400 bg-brand-brown-800 px-3.5 py-1 rounded-full border border-brand-gold-500/30">
+            Registration Ongoing
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Start Your Qur’an Journey Today
+          </h3>
+          <p className="text-sm sm:text-base text-brand-cream-100 leading-relaxed font-medium">
+            Whether you're beginning your Hifz journey or looking for personalized guidance, <strong className="text-brand-gold-400 font-extrabold">AL QURAN HUB ACADEMY</strong> is here to support you.
+          </p>
+          <p className="text-xs sm:text-sm text-brand-cream-200">
+            Ready to begin? Send us a WhatsApp message saying <span className="text-emerald-400 font-extrabold">“READY TO BEGIN”</span> and we will guide you through the next steps.
+          </p>
+        </div>
+
         <div className="pt-2 flex flex-wrap justify-center gap-3">
           <button
-            onClick={() => onOpenWhatsApp("I WANT TO JOIN")}
-            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3.5 rounded-xl text-sm transition-all shadow-sm"
+            onClick={() => onOpenWhatsApp("READY TO BEGIN")}
+            className="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3.5 rounded-xl text-sm transition-all shadow-sm active:scale-95 cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>Chat on WhatsApp</span>
+            <WhatsAppIcon className="w-4 h-4 text-white" />
+            <span>Send “READY TO BEGIN” on WhatsApp</span>
           </button>
           <button
             onClick={() => onNavigate('courses')}
-            className="inline-flex items-center gap-2 bg-brand-brown-900 hover:bg-brand-brown-800 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all"
+            className="inline-flex items-center gap-2 bg-brand-brown-800 hover:bg-brand-brown-700 text-white font-bold px-6 py-3.5 rounded-xl border border-brand-gold-500/40 text-sm transition-all cursor-pointer"
           >
             <span>Explore All Courses</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 text-brand-gold-400" />
           </button>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Logo } from './Logo';
 import { PageRoute } from '../types';
-import { Menu, X, ShieldCheck, BookOpen, Sparkles } from 'lucide-react';
+import { Menu, X, BookOpen } from 'lucide-react';
 
 interface HeaderProps {
   currentPage: PageRoute;
@@ -12,12 +12,14 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenWhatsApp }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Simplified navigation links (Home, About Us, Courses, How It Works)
+  // Navigation links
   const navLinks: { label: string; page: PageRoute }[] = [
     { label: 'Home', page: 'home' },
     { label: 'About Us', page: 'about' },
     { label: 'Courses', page: 'courses' },
     { label: 'How It Works', page: 'how-it-works' },
+    { label: 'FAQ', page: 'faq' },
+    { label: 'Contact', page: 'contact' },
   ];
 
   const handleNavClick = (page: PageRoute) => {
@@ -29,29 +31,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenW
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-cream-200">
       
-      {/* Streamlined Top Bar (Removed email & phone from header top bar as requested) */}
-      <div className="bg-brand-brown-900 text-brand-cream-100 text-xs py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 bg-brand-gold-500/20 text-brand-gold-400 font-bold px-2 py-0.5 rounded text-[11px]">
-              <ShieldCheck className="w-3.5 h-3.5 text-brand-gold-400" />
-              RC NO: 8936505
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 bg-brand-orange-500/20 text-brand-orange-400 font-extrabold px-2.5 py-0.5 rounded-full text-[11px] border border-brand-orange-500/30">
-              <Sparkles className="w-3 h-3 text-brand-orange-400" />
-              <span>3rd Batch Hifz Enrollment Open</span>
-            </span>
-          </div>
-
-        </div>
-      </div>
-
       {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         
         {/* Brand Logo */}
         <button 
@@ -83,10 +64,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenW
         </nav>
 
         {/* Header Action Button */}
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="hidden md:flex items-center">
           <button
             onClick={() => handleNavClick('registration')}
-            className="inline-flex items-center gap-1.5 bg-brand-brown-900 hover:bg-brand-brown-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all active:scale-95 border border-brand-brown-700 shadow-sm"
+            className="inline-flex items-center gap-1.5 bg-brand-brown-900 hover:bg-brand-brown-800 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all active:scale-95 border border-brand-brown-700 shadow-sm"
           >
             <BookOpen className="w-4 h-4 text-brand-gold-400" />
             <span>Register Now</span>
@@ -106,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenW
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-brand-cream-200 px-4 pt-2 pb-5 space-y-2">
+        <div className="md:hidden bg-white border-b border-brand-cream-200 px-4 pt-2 pb-5 space-y-3">
           <div className="grid grid-cols-1 gap-1">
             {navLinks.map((link) => {
               const isActive = currentPage === link.page;

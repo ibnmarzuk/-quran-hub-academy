@@ -1,6 +1,7 @@
 import React from 'react';
 import { FEATURED_HIFZ_PROGRAM } from '../data/courses';
-import { Sparkles, Calendar, Users, CheckCircle, MessageCircle, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Sparkles, Calendar, Users, CheckCircle, ShieldCheck, ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 
 interface FeaturedHifzBannerProps {
   onOpenWhatsApp: (customText?: string) => void;
@@ -85,26 +86,26 @@ export const FeaturedHifzBanner: React.FC<FeaturedHifzBannerProps> = ({ onOpenWh
             <span className="text-xs font-bold text-brand-gold-300 uppercase tracking-wider block mb-1">
               How To Register
             </span>
-            <p className="text-xs text-brand-cream-200 leading-relaxed">
-              {FEATURED_HIFZ_PROGRAM.instruction}
+            <p className="text-xs text-brand-cream-200 leading-relaxed font-medium">
+              Ready to begin? Send us a WhatsApp message saying <strong className="text-emerald-400">“READY TO BEGIN”</strong> and our academy team will guide you through class onboarding.
             </p>
           </div>
 
-          <div className="p-3 bg-brand-brown-950/80 rounded-xl border border-brand-gold-500/20">
-            <span className="text-[11px] text-brand-cream-300 block font-mono">
-              WhatsApp Message:
+          <div className="p-3.5 bg-brand-brown-950/80 rounded-xl border border-brand-gold-500/20">
+            <span className="text-[11px] text-brand-cream-300 block font-medium">
+              Send WhatsApp message:
             </span>
-            <span className="text-xs font-extrabold text-emerald-400 block mt-0.5">
-              “I WANT TO JOIN”
+            <span className="text-sm font-extrabold text-emerald-400 block mt-1">
+              “READY TO BEGIN”
             </span>
           </div>
 
           <button
-            onClick={() => onOpenWhatsApp(FEATURED_HIFZ_PROGRAM.whatsappText)}
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 px-6 rounded-xl text-sm transition-all shadow-lg active:scale-95"
+            onClick={() => onOpenWhatsApp("READY TO BEGIN - 3rd Batch Online Group Qur’an Memorization Class")}
+            className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-xl text-sm transition-all shadow-md active:scale-95 cursor-pointer"
           >
-            <MessageCircle className="w-5 h-5" />
-            <span>Register Now on WhatsApp</span>
+            <WhatsAppIcon className="w-4 h-4 text-white" />
+            <span>Send “READY TO BEGIN” on WhatsApp</span>
           </button>
         </div>
 

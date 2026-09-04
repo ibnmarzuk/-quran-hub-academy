@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { COURSES } from '../data/courses';
 import { PageRoute } from '../types';
-import { MessageCircle, ExternalLink, Send, ShieldCheck, CheckCircle2, Copy, Check } from 'lucide-react';
+import { ExternalLink, Send, ShieldCheck, Copy, Check } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
 
 interface RegistrationPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -157,22 +158,9 @@ Message: ${formData.message || 'I would like to enroll.'}`;
               onClick={handleLaunchWhatsApp}
               className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 px-6 rounded-2xl text-sm transition-all shadow-warm-md active:scale-95"
             >
-              <MessageCircle className="w-5 h-5" />
+              <WhatsAppIcon className="w-5 h-5 text-white" />
               <span>Send Message on WhatsApp (07068222628)</span>
             </button>
-
-            <div className="text-center pt-2">
-              <a
-                href="https://wa.link/h4wpj7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-gold-600 hover:underline"
-              >
-                <span>Or use direct link: https://wa.link/h4wpj7</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
           </div>
         </div>
 
@@ -189,7 +177,7 @@ Message: ${formData.message || 'I would like to enroll.'}`;
               <div className="p-3 rounded-xl bg-brand-brown-800 border border-brand-gold-500/20 space-y-1">
                 <span className="font-bold text-brand-gold-400 block">WhatsApp Line</span>
                 <span className="text-sm font-bold text-white block">07068222628</span>
-                <span className="text-[11px] text-brand-cream-300">Message “I WANT TO JOIN”</span>
+                <span className="text-[11px] text-brand-cream-300">Message “READY TO BEGIN” or “I WANT TO JOIN”</span>
               </div>
 
               <div className="p-3 rounded-xl bg-brand-brown-800 border border-brand-gold-500/20 space-y-1">
