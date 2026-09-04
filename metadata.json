@@ -1,0 +1,6 @@
+{
+  "name": "Al Quran Hub Academy",
+  "description": "Online Quran learning academy offering Qur'an Memorization, Muraja'ah, Tajweed, Nuru'l Bayan spelling & recitation, Arabic for beginners, and Full Children's Madrasah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
