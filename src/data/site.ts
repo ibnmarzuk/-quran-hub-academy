@@ -34,28 +34,28 @@ export const EMAIL_LINK = { name: 'Email', handle: SITE.email, url: `mailto:${SI
 
 export const YOUTUBE_VIDEOS = [
   {
-    id: '7RZZZqS_0FQ',
-    title: 'Introduction to Tajweed Rules',
-    description: 'Learn the fundamentals of Tajweed with our experienced tutors',
+    id: '7reB-h26WhU',
+    title: 'Beautiful Quran Recitation - Muhammad Jibril',
+    description: 'Soul-stirring Quranic recitation at the National Musabaqah',
   },
   {
-    id: 'g-DXYLIYvxE',
-    title: 'Qur\'an Memorization Tips & Techniques',
-    description: 'Effective methods for memorizing and retaining Qur\'anic verses',
+    id: 's_87E9S261M',
+    title: 'Ameer Ahmad Al Hawusawi - 60 Hizb Recitation',
+    description: 'Complete Quran recitation with Tafsir and various Qirat',
   },
   {
-    id: 'U7qZ_B-xNeE',
-    title: 'Understanding Arabic Grammar',
-    description: 'Foundational Arabic lessons for Qur\'an learners',
+    id: 'cUvi7wJhTgk',
+    title: '41st National Quran Musabaqah - Mahmood Bashir',
+    description: 'Jigawa State Category 4th - 30 Hizb Competition',
   },
   {
-    id: 'NqfINryT7qA',
-    title: 'Children\'s Islamic Education Program',
-    description: 'Overview of our comprehensive Madrasah package for children',
+    id: 'uk8DZsALfY8',
+    title: '41st National Quran Musabaqah - Habibullah',
+    description: 'Osun State Category 3rd - 60 Hizb Competition',
   },
   {
-    id: 'cW_7T0R2oNk',
-    title: 'Student Testimonials & Success Stories',
-    description: 'Hear from our students about their learning journey',
+    id: 'jJOAJhA_D8I',
+    title: '41st National Quran Musabaqah - Rukayya Aminu',
+    description: 'Jigawa State Category 4th - 30 Hizb Excellence',
   },
 ] as const;
