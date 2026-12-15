@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Check, Copy, Mail, Phone, Send, ShieldCheck } from 'lucide-react';
-import { useForm, ValidationError } from '@formspree/react';
 import { COURSES } from '../data/courses';
 import { SITE, SOCIALS } from '../data/site';
 import { openWhatsApp } from '../lib/whatsapp';
@@ -70,18 +69,17 @@ const INTENTS: Record<Intent, IntentConfig> = {
 
 const INTENT_ORDER: Intent[] = ['enrol', 'child', 'hifz', 'masterclass', 'private', 'question'];
 
-export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialIntent = ‘question’ }) => {
-  const [state, handleSubmit] = useForm(‘xpprrgbb’);
+export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialIntent = 'question' }) => {
   const [intent, setIntent] = useState<Intent>(initialIntent);
   const [form, setForm] = useState({
-    name: ‘’,
-    email: ‘’,
-    phone: ‘’,
+    name: '',
+    email: '',
+    phone: '',
     program: COURSES[0].title,
-    format: ‘Group Class’,
-    studentType: ‘Adult’,
-    childAge: ‘’,
-    message: ‘’,
+    format: 'Group Class',
+    studentType: 'Adult',
+    childAge: '',
+    message: '',
   });
   const [copied, setCopied] = useState(false);
 
@@ -92,9 +90,9 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
   const buildMessage = () =>
     [
       cfg.opening,
-      `Name: ${form.name || ‘—‘}`,
-      `Email: ${form.email || ‘—‘}`,
-      `Phone: ${form.phone || ‘—‘}`,
+      `Name: ${form.name || '—'}`,
+      `Email: ${form.email || '—'}`,
+      `Phone: ${form.phone || '—'}`,
       cfg.program && `Program: ${form.program}`,
       cfg.format && `Format: ${form.format}`,
       cfg.studentType && `Student type: ${form.studentType}`,
@@ -102,13 +100,11 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
       form.message && `Message: ${form.message}`,
     ]
       .filter(Boolean)
-      .join(‘\n’);
+      .join('\n');
 
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
-    await handleSubmit(e);
-    if (!state.submitting) {
-      openWhatsApp(buildMessage());
-    }
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    openWhatsApp(buildMessage());
   };
 
   const copy = async () => {
@@ -137,17 +133,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
 
       <Section>
         <Container className="grid items-start gap-8 lg:grid-cols-12">
-          {state.succeeded && (
-            <div className="lg:col-span-7 rounded-xl bg-green-50 p-7 sm:p-10 border border-green-200">
-              <p className="text-lg font-semibold text-green-900">✓ Message received! We'll contact you shortly.</p>
-              <p className="mt-2 text-green-800">We also opened WhatsApp with your message so you can reach us immediately if needed.</p>
-            </div>
-          )}
           <form onSubmit={submit} className="card space-y-7 p-7 sm:p-10 lg:col-span-7">
-            <input type="hidden" name="intent" value={intent} />
-            <input type="hidden" name="program" value={form.program} />
-            <input type="hidden" name="format" value={form.format} />
-            <input type="hidden" name="studentType" value={form.studentType} />
             {/* The one decision the visitor makes */}
             <div className="space-y-3 border-b border-ink-900/10 pb-7">
               <label htmlFor="intent" className="field-label !mb-0 text-lg">
@@ -257,8 +243,8 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
             </div>
 
             <div className="space-y-4">
-              <button type="submit" disabled={state.submitting} className="btn btn-primary btn-lg w-full disabled:opacity-60">
-                <Send className="h-5 w-5" aria-hidden="true" /> {state.submitting ? 'Sending...' : cfg.submit}
+              <button type="submit" className="btn btn-primary btn-lg w-full">
+                <Send className="h-5 w-5" aria-hidden="true" /> {cfg.submit}
               </button>
 
               <details className="group rounded-xl bg-paper-100 text-sm">
