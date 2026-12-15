@@ -1,0 +1,23 @@
+{
+  "name": "AL QURAN HUB ACADEMY",
+  "short_name": "Al Quran Hub",
+  "description": "Structured online Qur'an learning in memorization, Tajweed, Murāja'ah, recitation, Arabic and children's Islamic education taught live by qualified tutors.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#164E41",
+  "icons": [
+    {
+      "src": "/assets/logo-hub-mark.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-hub-mark.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
