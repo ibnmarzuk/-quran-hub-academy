@@ -34,6 +34,8 @@ export default {
           600: '#96701F',
           700: '#755718',
         },
+        // Matches the gold background of the supplied logo artwork exactly
+        plaque: '#E4C67D',
         fg: {
           DEFAULT: '#18271F',
           muted: '#4F5F58',

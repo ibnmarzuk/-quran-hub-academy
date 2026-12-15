@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Check, Heart, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { SITE } from '../data/site';
+import { AcademyFeature } from '../components/AcademyFeature';
 import { Link } from '../components/Link';
 import { Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton } from '../components/ui';
 
@@ -28,7 +29,7 @@ export const AboutPage: React.FC = () => (
   <>
     <PageHero
       eyebrow={`Registered · RC ${SITE.rc}`}
-      title="About AL QURAN HUB ACADEMY"
+      title="About Al Quran Hub"
       description="An established online Qur’anic institution providing accessible, high-quality and authentic education to students of every age and level."
     />
 
@@ -92,7 +93,9 @@ export const AboutPage: React.FC = () => (
       </Container>
     </Section>
 
-    <Section tone="tinted">
+    <AcademyFeature tone="tinted" />
+
+    <Section>
       <Container className="space-y-14">
         <SectionHeader
           align="center"

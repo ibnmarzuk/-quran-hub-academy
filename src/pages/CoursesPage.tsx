@@ -41,7 +41,12 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onSelectCourse }) => {
         eyebrow="Comprehensive curriculum"
         title="Qur’an programs for every learner"
         description="Structured online classes for adults, children, beginners and Huffāz. Choose a program and start learning."
-      />
+      >
+        <div className="inline-flex items-center gap-4 rounded-2xl bg-plaque p-2 pr-6 shadow-soft">
+          <img src="/assets/logo-academy.png" alt="" width={387} height={312} className="h-16 w-auto rounded-xl" />
+          <span className="font-display text-lg font-semibold text-ink-900">Al Quran Hub Academy</span>
+        </div>
+      </PageHero>
 
       <Section className="!pb-0">
         <Container className="space-y-8">

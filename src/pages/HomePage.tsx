@@ -14,6 +14,7 @@ import { Course } from '../types';
 import { COURSES } from '../data/courses';
 import { SITE } from '../data/site';
 import { CourseCard } from '../components/CourseCard';
+import { AcademyFeature } from '../components/AcademyFeature';
 import { FeaturedHifzBanner } from '../components/FeaturedHifzBanner';
 import { Link } from '../components/Link';
 import { Arabic, Badge, Container, IconTile, Section, SectionHeader, WhatsAppButton } from '../components/ui';
@@ -162,8 +163,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
       </Container>
     </Section>
 
+    {/* ───────────── Academy ───────────── */}
+    <AcademyFeature tone="tinted" />
+
     {/* ───────────── Programs ───────────── */}
-    <Section tone="tinted">
+    <Section>
       <Container className="space-y-12">
         <SectionHeader
           eyebrow="Academy curriculum"
@@ -184,14 +188,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
     </Section>
 
     {/* ───────────── Featured batch ───────────── */}
-    <Section>
+    <Section tone="tinted">
       <Container>
         <FeaturedHifzBanner />
       </Container>
     </Section>
 
     {/* ───────────── How it works ───────────── */}
-    <Section tone="tinted">
+    <Section>
       <Container className="space-y-14">
         <SectionHeader
           eyebrow="Simple 4-step process"
@@ -219,7 +223,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
     </Section>
 
     {/* ───────────── Children's madrasah ───────────── */}
-    <Section>
+    <Section tone="tinted">
       <Container className="grid items-center gap-12 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
           <img
@@ -254,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
 
     {/* ───────────── FAQ teaser ───────────── */}
     <Container className="pb-4">
-      <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-paper-100 p-8 sm:flex-row sm:items-center sm:p-10">
+      <div className="flex flex-col items-start justify-between gap-6 card rounded-3xl p-8 sm:flex-row sm:items-center sm:p-10">
         <div className="flex items-start gap-5">
           <IconTile icon={HelpCircle} />
           <div>

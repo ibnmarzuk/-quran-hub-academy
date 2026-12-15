@@ -11,7 +11,6 @@ import { HomePage } from './pages/HomePage';
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const CoursesPage = lazy(() => import('./pages/CoursesPage').then((m) => ({ default: m.CoursesPage })));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
-const RegistrationPage = lazy(() => import('./pages/RegistrationPage').then((m) => ({ default: m.RegistrationPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const FAQPage = lazy(() => import('./pages/FAQPage').then((m) => ({ default: m.FAQPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
@@ -56,8 +55,9 @@ export const App: React.FC = () => {
             {page === 'about' && <AboutPage />}
             {page === 'courses' && <CoursesPage onSelectCourse={setSelectedCourse} />}
             {page === 'how-it-works' && <HowItWorksPage />}
-            {page === 'registration' && <RegistrationPage />}
-            {page === 'contact' && <ContactPage />}
+            {/* Registration and Contact are one page; the entry point only changes the default choice in its dropdown */}
+            {page === 'registration' && <ContactPage initialIntent="enrol" />}
+            {page === 'contact' && <ContactPage initialIntent="question" />}
             {page === 'faq' && <FAQPage />}
             {page === 'privacy' && <PrivacyPolicyPage />}
             {page === 'terms' && <TermsPage />}

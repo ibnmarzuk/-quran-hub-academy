@@ -11,11 +11,10 @@ const EXPLORE: { label: string; page: PageRoute }[] = [
   { label: 'About the Academy', page: 'about' },
   { label: 'Programs', page: 'courses' },
   { label: 'How It Works', page: 'how-it-works' },
-  { label: 'Register', page: 'registration' },
+  { label: 'Enrol & Contact', page: 'contact' },
 ];
 const SUPPORT: { label: string; page: PageRoute }[] = [
   { label: 'FAQ', page: 'faq' },
-  { label: 'Contact Us', page: 'contact' },
   { label: 'Privacy Policy', page: 'privacy' },
   { label: 'Terms & Conditions', page: 'terms' },
 ];
@@ -32,7 +31,7 @@ export const Footer: React.FC = () => (
             <Logo tone="dark" />
           </Link>
           <p className="max-w-md text-[15px] leading-relaxed text-ink-200">
-            An online Qur’an learning academy raising a generation guided by the Qur’an — through structured memorization,
+            Raising a generation guided by the Qur’an. Home of Al Quran Hub Academy — structured online memorization,
             Tajweed, Murāja’ah, recitation, Arabic and children’s Islamic education.
           </p>
           <p className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-ink-50 ring-1 ring-inset ring-white/10">
