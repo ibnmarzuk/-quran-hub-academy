@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { Course } from '../types';
 import { COURSES } from '../data/courses';
-import { SITE } from '../data/site';
+import { SITE, YOUTUBE_VIDEOS } from '../data/site';
 import { CourseCard } from '../components/CourseCard';
 import { AcademyFeature } from '../components/AcademyFeature';
 import { FeaturedHifzBanner } from '../components/FeaturedHifzBanner';
@@ -219,6 +219,57 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
             </li>
           ))}
         </ol>
+      </Container>
+    </Section>
+
+    {/* ───────────── Featured YouTube videos ───────────── */}
+    <Section>
+      <Container>
+        <SectionHeader
+          eyebrow="From our YouTube channel"
+          title="Learn from our library"
+          description="Watch selected videos on Tajweed, Qur'an memorization, Arabic, and student success stories."
+        />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {YOUTUBE_VIDEOS.slice(0, 5).map((video) => (
+            <a
+              key={video.id}
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative overflow-hidden rounded-2xl bg-ink-900 transition hover:shadow-lift"
+            >
+              <img
+                src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                alt={video.title}
+                className="aspect-video w-full object-cover transition group-hover:scale-105"
+              />
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition group-hover:opacity-100">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white">
+                  <svg className="h-7 w-7 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4">
+                <h3 className="font-semibold text-white">{video.title}</h3>
+                <p className="text-sm text-ink-100/80">{video.description}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <a
+            href="https://youtube.com/@alquranhubtv"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-semibold text-ink-800 hover:text-ink-600"
+          >
+            <Video className="h-5 w-5" aria-hidden="true" />
+            Visit our YouTube channel
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </Container>
     </Section>
 

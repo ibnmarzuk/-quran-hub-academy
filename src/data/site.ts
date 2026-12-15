@@ -31,3 +31,31 @@ export const SOCIALS = [
 ] as const;
 
 export const EMAIL_LINK = { name: 'Email', handle: SITE.email, url: `mailto:${SITE.email}`, icon: EmailIcon } as const;
+
+export const YOUTUBE_VIDEOS = [
+  {
+    id: '7RZZZqS_0FQ',
+    title: 'Introduction to Tajweed Rules',
+    description: 'Learn the fundamentals of Tajweed with our experienced tutors',
+  },
+  {
+    id: 'g-DXYLIYvxE',
+    title: 'Qur\'an Memorization Tips & Techniques',
+    description: 'Effective methods for memorizing and retaining Qur\'anic verses',
+  },
+  {
+    id: 'U7qZ_B-xNeE',
+    title: 'Understanding Arabic Grammar',
+    description: 'Foundational Arabic lessons for Qur\'an learners',
+  },
+  {
+    id: 'NqfINryT7qA',
+    title: 'Children\'s Islamic Education Program',
+    description: 'Overview of our comprehensive Madrasah package for children',
+  },
+  {
+    id: 'cW_7T0R2oNk',
+    title: 'Student Testimonials & Success Stories',
+    description: 'Hear from our students about their learning journey',
+  },
+] as const;
