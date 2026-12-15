@@ -9,7 +9,7 @@ const NAV_LINKS: { label: string; page: PageRoute }[] = [
   { label: 'Home', page: 'home' },
   { label: 'About', page: 'about' },
   { label: 'Programs', page: 'courses' },
-  { label: 'Enrol & Contact', page: 'contact' },
+  { label: 'Contact', page: 'contact' },
 ];
 
 export const Header: React.FC<{ currentPage: PageRoute }> = ({ currentPage }) => {

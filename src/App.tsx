@@ -16,13 +16,6 @@ const FAQPage = lazy(() => import('./pages/FAQPage').then((m) => ({ default: m.F
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
 
-const PageLoading: React.FC = () => (
-  <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
-    <span className="h-10 w-10 animate-spin rounded-full border-2 border-ink-200 border-t-gold-500" />
-    <span className="sr-only">Loading…</span>
-  </div>
-);
-
 const MAIN_ID = 'main-content';
 
 export const App: React.FC = () => {
@@ -50,7 +43,7 @@ export const App: React.FC = () => {
       <main id={MAIN_ID} tabIndex={-1} className="flex-1 focus:outline-none">
         {/* key restarts the entrance animation on each route change */}
         <div key={page} className="animate-fade-in">
-          <Suspense fallback={<PageLoading />}>
+          <Suspense fallback={null}>
             {page === 'home' && <HomePage onSelectCourse={setSelectedCourse} />}
             {page === 'about' && <AboutPage />}
             {page === 'courses' && <CoursesPage onSelectCourse={setSelectedCourse} />}
