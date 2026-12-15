@@ -1,38 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { WhatsAppIcon } from './SocialIcons';
+import { openWhatsApp } from '../lib/whatsapp';
 
-interface WhatsAppFloatingButtonProps {
-  onOpenWhatsApp: (customText?: string) => void;
-}
-
-export const WhatsAppFloatingButton: React.FC<WhatsAppFloatingButtonProps> = ({ onOpenWhatsApp }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">
-      
-      {/* Tooltip on Hover */}
-      {isHovered && (
-        <div className="bg-brand-brown-900 text-white px-4 py-2.5 rounded-2xl shadow-lg border border-brand-gold-500/40 text-xs max-w-xs transition-opacity duration-200">
-          <p className="font-semibold text-brand-cream-100 text-[11px] leading-snug">
-            Send <span className="text-emerald-400 font-bold">“I WANT TO JOIN”</span> on WhatsApp for instant course enrollment support!
-          </p>
-        </div>
-      )}
-
-      {/* Main Floating Button */}
-      <button
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onClick={() => onOpenWhatsApp("I WANT TO JOIN")}
-        className="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 active:scale-95 border-2 border-emerald-400/30 group"
-        aria-label="Register on WhatsApp"
-      >
-        <WhatsAppIcon className="w-5 h-5 text-white" />
-        <span className="text-xs font-extrabold hidden sm:inline">Register on WhatsApp</span>
-      </button>
-
-    </div>
-  );
-};
-
+export const WhatsAppFloatingButton: React.FC = () => (
+  <button
+    type="button"
+    onClick={() => openWhatsApp('I WANT TO JOIN')}
+    className="group fixed bottom-5 right-5 z-30 flex h-14 items-center gap-0 rounded-full bg-whatsapp pl-[15px] pr-[15px] text-white shadow-lift transition-all duration-300 hover:bg-whatsapp-dark sm:bottom-6 sm:right-6 sm:hover:gap-2.5 sm:hover:pr-5"
+    aria-label="Chat with us on WhatsApp"
+  >
+    <WhatsAppIcon className="h-[26px] w-[26px] shrink-0" />
+    <span className="max-w-0 overflow-hidden whitespace-nowrap text-[15px] font-semibold opacity-0 transition-all duration-300 group-hover:max-w-[160px] group-hover:opacity-100 group-focus-visible:max-w-[160px] group-focus-visible:opacity-100">
+      Chat on WhatsApp
+    </span>
+  </button>
+);

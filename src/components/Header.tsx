@@ -1,124 +1,136 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
+import { Link } from './Link';
+import { Container } from './ui';
 import { PageRoute } from '../types';
-import { Menu, X, BookOpen } from 'lucide-react';
+import { FEATURED_HIFZ_PROGRAM } from '../data/courses';
 
-interface HeaderProps {
-  currentPage: PageRoute;
-  onNavigate: (page: PageRoute) => void;
-  onOpenWhatsApp: (customText?: string) => void;
-}
+const NAV_LINKS: { label: string; page: PageRoute }[] = [
+  { label: 'Home', page: 'home' },
+  { label: 'About', page: 'about' },
+  { label: 'Programs', page: 'courses' },
+  { label: 'How It Works', page: 'how-it-works' },
+  { label: 'FAQ', page: 'faq' },
+  { label: 'Contact', page: 'contact' },
+];
 
-export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenWhatsApp }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export const Header: React.FC<{ currentPage: PageRoute }> = ({ currentPage }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Navigation links
-  const navLinks: { label: string; page: PageRoute }[] = [
-    { label: 'Home', page: 'home' },
-    { label: 'About Us', page: 'about' },
-    { label: 'Courses', page: 'courses' },
-    { label: 'How It Works', page: 'how-it-works' },
-    { label: 'FAQ', page: 'faq' },
-    { label: 'Contact', page: 'contact' },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const handleNavClick = (page: PageRoute) => {
-    onNavigate(page);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  // Close the mobile menu on navigation and on Escape
+  useEffect(() => setMenuOpen(false), [currentPage]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-cream-200">
-      
-      {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-        
-        {/* Brand Logo */}
-        <button 
-          onClick={() => handleNavClick('home')}
-          className="text-left focus:outline-none rounded-lg transition-transform active:scale-95"
-          aria-label="AL QURAN HUB ACADEMY Home"
-        >
-          <Logo showTagline={false} />
-        </button>
-
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-          {navLinks.map((link) => {
-            const isActive = currentPage === link.page;
-            return (
-              <button
-                key={link.page}
-                onClick={() => handleNavClick(link.page)}
-                className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${
-                  isActive
-                    ? 'bg-brand-cream-200 text-brand-brown-900 font-bold'
-                    : 'text-brand-brown-700 hover:text-brand-brown-900 hover:bg-brand-cream-100'
-                }`}
-              >
-                {link.label}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Header Action Button */}
-        <div className="hidden md:flex items-center">
-          <button
-            onClick={() => handleNavClick('registration')}
-            className="inline-flex items-center gap-1.5 bg-brand-brown-900 hover:bg-brand-brown-800 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all active:scale-95 border border-brand-brown-700 shadow-sm"
-          >
-            <BookOpen className="w-4 h-4 text-brand-gold-400" />
-            <span>Register Now</span>
-          </button>
-        </div>
-
-        {/* Mobile Menu Toggle Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-brand-brown-800 hover:bg-brand-cream-200"
-          aria-label="Toggle navigation menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-
+    <header className="sticky top-0 z-40">
+      {/* Announcement bar */}
+      <div className="on-dark bg-ink-950 text-ink-100">
+        <Container className="flex min-h-[40px] items-center justify-center gap-3 py-2 text-center text-[13px] sm:text-sm">
+          <span className="hidden h-1.5 w-1.5 rounded-full bg-gold-400 sm:inline-block" aria-hidden="true" />
+          <p>
+            <span className="font-semibold text-white">{FEATURED_HIFZ_PROGRAM.batchName} Group Hifz</span>
+            <span className="hidden sm:inline">
+              <span className="mx-1.5 text-ink-300">·</span>
+              {FEATURED_HIFZ_PROGRAM.status}
+              <span className="mx-1.5 text-ink-300">·</span>
+            </span>
+            <span className="hidden sm:inline">{FEATURED_HIFZ_PROGRAM.pricing}</span>
+          </p>
+          <Link to="courses" className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-gold-300 hover:text-gold-200">
+            Join now <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </Container>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-brand-cream-200 px-4 pt-2 pb-5 space-y-3">
-          <div className="grid grid-cols-1 gap-1">
-            {navLinks.map((link) => {
-              const isActive = currentPage === link.page;
+      {/* Primary navigation */}
+      <div
+        className={`border-b bg-paper-50/90 backdrop-blur-xl transition-shadow duration-300 ${
+          scrolled ? 'border-ink-900/10 shadow-soft' : 'border-transparent'
+        }`}
+      >
+        <Container className="flex h-[72px] items-center justify-between gap-6">
+          <Link to="home" aria-label="AL QURAN HUB ACADEMY — home" className="rounded-lg">
+            <Logo />
+          </Link>
+
+          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((link) => {
+              const active = currentPage === link.page;
               return (
-                <button
+                <Link
                   key={link.page}
-                  onClick={() => handleNavClick(link.page)}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-bold transition-all ${
-                    isActive
-                      ? 'bg-brand-brown-900 text-white'
-                      : 'text-brand-brown-800 hover:bg-brand-cream-100'
+                  to={link.page}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
+                    active ? 'text-ink-900' : 'text-fg-muted hover:text-ink-900'
                   }`}
                 >
                   {link.label}
-                </button>
+                  {active && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gold-500" aria-hidden="true" />}
+                </Link>
               );
             })}
-          </div>
+          </nav>
 
-          <div className="pt-2 border-t border-brand-cream-200">
+          <div className="flex items-center gap-2">
+            <Link to="registration" className="btn btn-primary btn-sm hidden sm:inline-flex">
+              Enrol Now
+            </Link>
             <button
-              onClick={() => handleNavClick('registration')}
-              className="w-full flex items-center justify-center gap-2 bg-brand-brown-900 text-white font-bold py-2.5 px-4 rounded-xl text-xs"
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-ink-900 hover:bg-ink-900/5 lg:hidden"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
-              <BookOpen className="w-4 h-4 text-brand-gold-400" />
-              <span>Register Now</span>
+              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
-        </div>
-      )}
+        </Container>
 
+        {/* Mobile menu */}
+        {menuOpen && (
+          <div id="mobile-menu" className="animate-fade-in border-t border-ink-900/10 bg-paper-50 lg:hidden">
+            <Container className="space-y-1 py-4">
+              {NAV_LINKS.map((link) => {
+                const active = currentPage === link.page;
+                return (
+                  <Link
+                    key={link.page}
+                    to={link.page}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex min-h-[48px] items-center rounded-xl px-4 text-lg font-medium ${
+                      active ? 'bg-ink-800 text-white' : 'text-ink-900 hover:bg-ink-900/5'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <div className="pt-3">
+                <Link to="registration" className="btn btn-primary btn-lg w-full">
+                  Enrol Now
+                </Link>
+              </div>
+            </Container>
+          </div>
+        )}
+      </div>
     </header>
   );
 };

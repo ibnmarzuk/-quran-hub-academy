@@ -1,12 +1,13 @@
-import React, { useState, Suspense, lazy } from 'react';
-import { PageRoute, Course } from './types';
+import React, { Suspense, lazy, useCallback, useState } from 'react';
+import { Course } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CourseModal } from './components/CourseModal';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
+import { useRoute, useRouteEffects } from './lib/router';
+import { HomePage } from './pages/HomePage';
 
-// Lazy-loaded page components for code-splitting and performance
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+// Secondary pages are code-split; the home page ships in the main bundle for the fastest first paint.
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const CoursesPage = lazy(() => import('./pages/CoursesPage').then((m) => ({ default: m.CoursesPage })));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
@@ -16,128 +17,57 @@ const FAQPage = lazy(() => import('./pages/FAQPage').then((m) => ({ default: m.F
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
 
-// Calm, on-brand loading fallback while dynamic chunks load
-const PageLoadingFallback: React.FC = () => (
-  <div className="min-h-[55vh] flex flex-col items-center justify-center p-8 space-y-4 text-center">
-    <div className="relative flex items-center justify-center">
-      <div className="w-12 h-12 rounded-full border-2 border-brand-cream-300 border-t-brand-gold-600 animate-spin" />
-      <div className="absolute w-2.5 h-2.5 rounded-full bg-brand-brown-900" />
-    </div>
-    <div className="space-y-1">
-      <p className="text-sm font-extrabold text-brand-brown-900 tracking-wide">
-        Loading...
-      </p>
-      <p className="text-xs text-brand-gold-600 font-semibold">
-        AL QURAN HUB ACADEMY
-      </p>
-    </div>
+const PageLoading: React.FC = () => (
+  <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
+    <span className="h-10 w-10 animate-spin rounded-full border-2 border-ink-200 border-t-gold-500" />
+    <span className="sr-only">Loading…</span>
   </div>
 );
 
+const MAIN_ID = 'main-content';
+
 export const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<PageRoute>('home');
+  const page = useRoute();
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const closeCourse = useCallback(() => setSelectedCourse(null), []);
 
-  // Sync window scroll on page change
-  const handleNavigate = (page: PageRoute) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // WhatsApp Enrollment Trigger
-  const handleOpenWhatsApp = (customText?: string) => {
-    const message = customText || "READY TO BEGIN";
-    const encodedText = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/2347068222628?text=${encodedText}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  };
+  useRouteEffects(page, MAIN_ID);
 
   return (
-    <div className="min-h-screen flex flex-col bg-brand-cream-50 text-brand-brown-900 selection:bg-brand-gold-500 selection:text-white">
-      
-      {/* Header Navigation */}
-      <Header
-        currentPage={currentPage}
-        onNavigate={handleNavigate}
-        onOpenWhatsApp={handleOpenWhatsApp}
-      />
+    <div className="flex min-h-screen flex-col">
+      <a
+        href={`#${MAIN_ID}`}
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById(MAIN_ID)?.focus();
+        }}
+        className="sr-only z-[60] rounded-full bg-ink-900 px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
 
-      {/* Main Dynamic View with Lazy Suspense */}
-      <main className="flex-1">
-        <Suspense fallback={<PageLoadingFallback />}>
-          {currentPage === 'home' && (
-            <HomePage
-              onNavigate={handleNavigate}
-              onSelectCourse={setSelectedCourse}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
+      <Header currentPage={page} />
 
-          {currentPage === 'about' && (
-            <AboutPage
-              onNavigate={handleNavigate}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
-
-          {currentPage === 'courses' && (
-            <CoursesPage
-              onNavigate={handleNavigate}
-              onSelectCourse={setSelectedCourse}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
-
-          {currentPage === 'how-it-works' && (
-            <HowItWorksPage
-              onNavigate={handleNavigate}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
-
-          {currentPage === 'registration' && (
-            <RegistrationPage
-              onNavigate={handleNavigate}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
-
-          {currentPage === 'contact' && (
-            <ContactPage
-              onNavigate={handleNavigate}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
-
-          {currentPage === 'faq' && (
-            <FAQPage
-              onNavigate={handleNavigate}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
-
-          {currentPage === 'privacy' && <PrivacyPolicyPage />}
-
-          {currentPage === 'terms' && <TermsPage />}
-        </Suspense>
+      <main id={MAIN_ID} tabIndex={-1} className="flex-1 focus:outline-none">
+        {/* key restarts the entrance animation on each route change */}
+        <div key={page} className="animate-fade-in">
+          <Suspense fallback={<PageLoading />}>
+            {page === 'home' && <HomePage onSelectCourse={setSelectedCourse} />}
+            {page === 'about' && <AboutPage />}
+            {page === 'courses' && <CoursesPage onSelectCourse={setSelectedCourse} />}
+            {page === 'how-it-works' && <HowItWorksPage />}
+            {page === 'registration' && <RegistrationPage />}
+            {page === 'contact' && <ContactPage />}
+            {page === 'faq' && <FAQPage />}
+            {page === 'privacy' && <PrivacyPolicyPage />}
+            {page === 'terms' && <TermsPage />}
+          </Suspense>
+        </div>
       </main>
 
-      {/* Footer Navigation */}
-      <Footer
-        onNavigate={handleNavigate}
-        onOpenWhatsApp={handleOpenWhatsApp}
-      />
-
-      {/* Floating WhatsApp Action Button */}
-      <WhatsAppFloatingButton onOpenWhatsApp={handleOpenWhatsApp} />
-
-      {/* Course Details Modal */}
-      <CourseModal
-        course={selectedCourse}
-        onClose={() => setSelectedCourse(null)}
-        onOpenWhatsApp={handleOpenWhatsApp}
-      />
-
+      <Footer />
+      <WhatsAppFloatingButton />
+      <CourseModal course={selectedCourse} onClose={closeCourse} />
     </div>
   );
 };

@@ -1,3 +1,9 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource/amiri-quran/arabic-400.css';
+@import '@fontsource/amiri-quran/latin-400.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,65 +11,140 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-text-size-adjust: 100%;
   }
-  
+
   body {
-    background-color: #FDFBF7;
-    color: #201108;
+    @apply bg-paper-50 font-sans text-base leading-relaxed text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink-900;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    @apply bg-gold-300 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-paper-50;
+  }
+
+  /* Rings on dark surfaces need a dark offset */
+  .on-dark :focus-visible {
+    @apply ring-gold-400 ring-offset-ink-900;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-/* Arabic font utility */
-.font-quran {
-  font-family: 'Amiri', 'Traditional Arabic', serif;
-  direction: rtl;
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-semibold leading-none transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-lg {
+    @apply min-h-[52px] px-8 text-base;
+  }
+  .btn-sm {
+    @apply min-h-[38px] px-4 text-sm;
+  }
+  .btn-primary {
+    @apply bg-ink-800 text-white shadow-soft hover:bg-ink-700 active:bg-ink-900;
+  }
+  .btn-gold {
+    @apply bg-gold-400 text-ink-950 hover:bg-gold-300 active:bg-gold-500;
+  }
+  .btn-outline {
+    @apply border border-ink-800/25 bg-transparent text-ink-800 hover:border-ink-800 hover:bg-ink-800/5;
+  }
+  .btn-outline-light {
+    @apply border border-white/30 bg-transparent text-white hover:border-white/70 hover:bg-white/10;
+  }
+  .btn-whatsapp {
+    @apply bg-whatsapp text-white hover:bg-whatsapp-dark;
+  }
+
+  /* ---------- Typography helpers ---------- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-600;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-6 bg-current opacity-70;
+  }
+  .on-dark .eyebrow {
+    @apply text-gold-300;
+  }
+  .lede {
+    @apply text-lg leading-relaxed text-fg-muted sm:text-xl;
+  }
+  .on-dark .lede {
+    @apply text-ink-100/85;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply rounded-2xl border border-ink-900/10 bg-white shadow-soft;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-ink-900/20 hover:shadow-lift;
+  }
+
+  /* ---------- Forms ---------- */
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-900;
+  }
+  .field {
+    @apply w-full rounded-xl border border-ink-900/20 bg-white px-4 py-3 text-base text-fg placeholder:text-fg-muted/60 transition hover:border-ink-900/40 focus:border-ink-700 focus:outline-none focus:ring-2 focus:ring-gold-500/60;
+  }
+  select.field {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234F5F58' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+  }
+
+  /* ---------- Long-form legal text ---------- */
+  .prose-legal h2 {
+    @apply mb-2 mt-10 font-display text-2xl text-ink-900;
+  }
+  .prose-legal p {
+    @apply text-[17px] leading-8 text-fg-muted;
+  }
 }
 
-/* Islamic Geometric Subtle Background Pattern */
-.bg-islamic-pattern {
-  background-color: #FDFBF7;
-  background-image: radial-gradient(#C59B27 0.75px, transparent 0.75px), radial-gradient(#C59B27 0.75px, #FDFBF7 0.75px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
-  background-opacity: 0.05;
-}
-
-.bg-dark-pattern {
-  background-color: #201108;
-  background-image: radial-gradient(#C59B27 0.75px, transparent 0.75px), radial-gradient(#C59B27 0.75px, #201108 0.75px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
-}
-
-/* Glassmorphism cards */
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(227, 210, 186, 0.5);
-}
-
-.glass-card-dark {
-  background: rgba(32, 17, 8, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(197, 155, 39, 0.25);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F4ECE4;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #C59B27;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3D2314;
+@layer utilities {
+  /* Subtle eight-point star lattice used on dark hero bands */
+  .bg-geometric {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23D4B05A' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M36 6 43 21 58 14 51 29 66 36 51 43 58 58 43 51 36 66 29 51 14 58 21 43 6 36 21 29 14 14 29 21Z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+  .bg-geometric-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23143F32' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M36 6 43 21 58 14 51 29 66 36 51 43 58 58 43 51 36 66 29 51 14 58 21 43 6 36 21 29 14 14 29 21Z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+  /* Mihrab-style arch frame */
+  .arch {
+    border-radius: 999px 999px 24px 24px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
 }

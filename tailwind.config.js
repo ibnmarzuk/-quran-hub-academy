@@ -1,69 +1,80 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        brand: {
-          brown: {
-            50: '#FBF8F5',
-            100: '#F4ECE4',
-            200: '#E6D5C4',
-            300: '#D5BAA0',
-            400: '#AD825D',
-            500: '#3D2314',
-            600: '#331D10',
-            700: '#2A170C',
-            800: '#201108',
-            900: '#140A04',
-          },
-          cream: {
-            50: '#FDFBF7',
-            100: '#F8F4EC',
-            200: '#EFE5D5',
-            300: '#E3D2BA',
-            400: '#D5BC9C',
-            500: '#C5A47C',
-          },
-          gold: {
-            300: '#EAD07D',
-            400: '#DFBD4F',
-            500: '#C59B27',
-            600: '#AA821C',
-            700: '#8A6812',
-          },
-          orange: {
-            400: '#F38C52',
-            500: '#E86D2A',
-            600: '#CF591B',
-            700: '#AB4410',
-          },
-          green: {
-            500: '#2E7D32',
-            600: '#236926',
-            700: '#1E5631',
-          },
-          blue: {
-            800: '#1C3D5A',
-            900: '#102A43',
-          }
-        }
+        // Deep Qur'anic green — the primary brand colour
+        ink: {
+          50: '#F1F6F4',
+          100: '#DCE8E4',
+          200: '#B9D1CA',
+          300: '#8DB2A7',
+          400: '#5B8A7C',
+          500: '#356B5C',
+          600: '#1F5444',
+          700: '#143F32',
+          800: '#0D3026',
+          900: '#08241D',
+          950: '#051A15',
+        },
+        // Warm ivory surfaces
+        paper: {
+          50: '#FCFBF8',
+          100: '#F7F4EC',
+          200: '#EEE9DB',
+          300: '#E0D9C5',
+        },
+        // Restrained gold accent (carried over from the logo)
+        gold: {
+          200: '#F0DFA8',
+          300: '#E6CC7C',
+          400: '#D4B05A',
+          500: '#B8892B',
+          600: '#96701F',
+          700: '#755718',
+        },
+        fg: {
+          DEFAULT: '#18271F',
+          muted: '#4F5F58',
+        },
+        whatsapp: {
+          DEFAULT: '#0B7D41',
+          dark: '#086634',
+        },
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        serif: ['Amiri', 'Traditional Arabic', 'Playfair Display', 'serif'],
-        quran: ['Amiri', 'Scheherazade New', 'Traditional Arabic', 'serif'],
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['"Newsreader Variable"', 'Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+        arabic: ['"Amiri Quran"', '"Traditional Arabic"', 'serif'],
+      },
+      fontSize: {
+        // Fluid display sizes for headings
+        'display-xl': ['clamp(2.35rem, 1.5rem + 2.7vw, 3.6rem)', { lineHeight: '1.04', letterSpacing: '-0.02em' }],
+        'display-lg': ['clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+        'display-md': ['clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
       },
       boxShadow: {
-        'warm-sm': '0 2px 8px -2px rgba(61, 35, 20, 0.08)',
-        'warm-md': '0 8px 24px -4px rgba(61, 35, 20, 0.12)',
-        'warm-lg': '0 16px 32px -6px rgba(61, 35, 20, 0.16)',
-        'gold-glow': '0 0 20px rgba(197, 155, 39, 0.35)',
-      }
+        soft: '0 1px 2px rgba(8,36,29,.04), 0 8px 24px -10px rgba(8,36,29,.12)',
+        lift: '0 2px 4px rgba(8,36,29,.05), 0 24px 48px -20px rgba(8,36,29,.28)',
+      },
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+        'pop-in': {
+          '0%': { opacity: '0', transform: 'translateY(12px) scale(.98)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up .5s cubic-bezier(.2,.7,.2,1) both',
+        'fade-in': 'fade-in .25s ease-out both',
+        'pop-in': 'pop-in .28s cubic-bezier(.2,.7,.2,1) both',
+      },
     },
   },
   plugins: [],
-}
+};

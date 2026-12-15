@@ -1,280 +1,215 @@
 import React, { useState } from 'react';
+import { Check, Copy, Mail, Phone, Send } from 'lucide-react';
 import { COURSES } from '../data/courses';
-import { PageRoute } from '../types';
-import { ExternalLink, Send, ShieldCheck, Copy, Check } from 'lucide-react';
+import { SITE } from '../data/site';
+import { openWhatsApp } from '../lib/whatsapp';
 import { WhatsAppIcon } from '../components/SocialIcons';
+import { Container, PageHero, Section, WhatsAppButton } from '../components/ui';
 
-interface RegistrationPageProps {
-  onNavigate: (page: PageRoute) => void;
-  onOpenWhatsApp: (customText?: string) => void;
-}
+const EXTRA_PROGRAMS = ['3rd Batch Group Hifz Class (₦5,000/mo)', '2-Month Tajweed Masterclass'];
 
-export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onNavigate, onOpenWhatsApp }) => {
-  const [selectedCourse, setSelectedCourse] = useState<string>(COURSES[0].title);
-  const [format, setFormat] = useState<string>('Group Class');
-  const [studentType, setStudentType] = useState<string>('Adult');
+export const RegistrationPage: React.FC = () => {
+  const [course, setCourse] = useState<string>(COURSES[0].title);
+  const [format, setFormat] = useState('Group Class');
+  const [studentType, setStudentType] = useState('Adult');
   const [copied, setCopied] = useState(false);
 
-  // Form states for fallback form
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    course: COURSES[0].title,
-    message: ''
-  });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', course: COURSES[0].title, message: '' });
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm({ ...form, [k]: e.target.value });
 
-  const generatedWhatsAppText = `I WANT TO JOIN AL QURAN HUB ACADEMY.
-Course: ${selectedCourse}
+  const message = `I WANT TO JOIN AL QURAN HUB ACADEMY.
+Course: ${course}
 Format: ${format}
 Student Type: ${studentType}`;
 
-  const handleLaunchWhatsApp = () => {
-    onOpenWhatsApp(generatedWhatsAppText);
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable (insecure context) — silently ignore */
+    }
   };
 
-  const handleCopyText = () => {
-    navigator.clipboard.writeText("I WANT TO JOIN");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const submitForm = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Assalamu Alaikum, my name is ${formData.name}. 
-Email: ${formData.email}
-Phone: ${formData.phone}
-Course: ${formData.course}
-Message: ${formData.message || 'I would like to enroll.'}`;
-    
-    onOpenWhatsApp(text);
+    openWhatsApp(`Assalamu Alaikum, my name is ${form.name}.
+Email: ${form.email}
+Phone: ${form.phone}
+Course: ${form.course}
+Message: ${form.message || 'I would like to enrol.'}`);
   };
+
+  const courseOptions = (
+    <>
+      {COURSES.map((c) => (
+        <option key={c.id} value={c.title}>
+          {c.title} ({c.format})
+        </option>
+      ))}
+      {EXTRA_PROGRAMS.map((p) => (
+        <option key={p} value={p}>
+          {p}
+        </option>
+      ))}
+    </>
+  );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16">
-      
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="inline-flex items-center gap-1.5 bg-brand-cream-200 text-brand-brown-900 text-xs font-bold px-3 py-1 rounded-full border border-brand-cream-300">
-          <ShieldCheck className="w-4 h-4 text-brand-gold-600" />
-          AL QURAN HUB ACADEMY • RC 8936505
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-brown-900">
-          Academy Registration Portal
-        </h1>
-        <p className="text-sm sm:text-base text-brand-brown-700 leading-relaxed">
-          Enrollment is processed directly through WhatsApp for fast, personalized schedule coordination.
-        </p>
-      </div>
+    <>
+      <PageHero
+        eyebrow={`Registered · RC ${SITE.rc}`}
+        title="Register with the academy"
+        description="Enrolment is processed directly through WhatsApp for fast, personal schedule coordination."
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Interactive WhatsApp Enrollment Customizer (7 cols) */}
-        <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-brand-cream-300 shadow-warm-md space-y-6">
-          <div className="border-b border-brand-cream-200 pb-4 space-y-1">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 block">
-              Primary Registration Method
-            </span>
-            <h2 className="text-2xl font-extrabold text-brand-brown-900">
-              1-Click WhatsApp Enrollment
-            </h2>
-            <p className="text-xs text-brand-brown-700">
-              Customize your course preferences below to launch a pre-formatted message directly to our official academy line <strong>07068222628</strong>.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            
-            {/* Select Course */}
-            <div>
-              <label className="block text-xs font-extrabold text-brand-brown-900 uppercase tracking-wider mb-2">
-                Select Preferred Course
-              </label>
-              <select
-                value={selectedCourse}
-                onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full p-3 bg-brand-cream-50 rounded-xl border border-brand-cream-300 text-xs font-bold text-brand-brown-900 focus:outline-none focus:ring-2 focus:ring-brand-gold-500"
-              >
-                {COURSES.map((c) => (
-                  <option key={c.id} value={c.title}>
-                    {c.title} ({c.format})
-                  </option>
-                ))}
-                <option value="3rd Batch Group Hifz Class">3rd Batch Group Hifz Class (₦5,000/mo)</option>
-                <option value="2-Month Tajweed Masterclass">2-Month Tajweed Masterclass</option>
-              </select>
-            </div>
-
-            {/* Select Format */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-extrabold text-brand-brown-900 uppercase tracking-wider mb-2">
-                  Class Format
-                </label>
-                <select
-                  value={format}
-                  onChange={(e) => setFormat(e.target.value)}
-                  className="w-full p-3 bg-brand-cream-50 rounded-xl border border-brand-cream-300 text-xs font-bold text-brand-brown-900 focus:outline-none focus:ring-2 focus:ring-brand-gold-500"
-                >
-                  <option value="Group Class">Group Class</option>
-                  <option value="1-on-1 Private Session">1-on-1 Private Session</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-extrabold text-brand-brown-900 uppercase tracking-wider mb-2">
-                  Student Type
-                </label>
-                <select
-                  value={studentType}
-                  onChange={(e) => setStudentType(e.target.value)}
-                  className="w-full p-3 bg-brand-cream-50 rounded-xl border border-brand-cream-300 text-xs font-bold text-brand-brown-900 focus:outline-none focus:ring-2 focus:ring-brand-gold-500"
-                >
-                  <option value="Adult">Adult Learner</option>
-                  <option value="Child / Teen">Child / Teen Student</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Formatted Message Preview */}
-            <div className="p-4 bg-brand-brown-900 rounded-2xl text-white space-y-2 border border-brand-gold-500/30">
-              <div className="flex items-center justify-between text-[11px] text-brand-gold-400 font-mono">
-                <span>WhatsApp Preview Message</span>
-                <button 
-                  onClick={handleCopyText}
-                  className="hover:text-white flex items-center gap-1"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied!' : 'Copy Code'}</span>
-                </button>
-              </div>
-              <p className="text-xs font-semibold text-brand-cream-100 font-mono leading-relaxed whitespace-pre-line">
-                {generatedWhatsAppText}
+      <Section>
+        <Container className="grid items-start gap-8 lg:grid-cols-12">
+          {/* Primary: WhatsApp enrolment */}
+          <div className="card space-y-8 p-7 sm:p-10 lg:sticky lg:top-32 lg:col-span-7">
+            <div className="space-y-2 border-b border-ink-900/10 pb-6">
+              <p className="eyebrow">Fastest way to enrol</p>
+              <h2 className="text-3xl font-medium">One-tap WhatsApp enrolment</h2>
+              <p className="text-fg-muted">
+                Choose your preferences and we’ll open a pre-written message to our official line, <strong className="text-ink-900">{SITE.phoneDisplay}</strong>.
               </p>
             </div>
 
-            {/* Launch Button */}
-            <button
-              onClick={handleLaunchWhatsApp}
-              className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 px-6 rounded-2xl text-sm transition-all shadow-warm-md active:scale-95"
-            >
-              <WhatsAppIcon className="w-5 h-5 text-white" />
-              <span>Send Message on WhatsApp (07068222628)</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Secondary Inquiry Form & Official Info (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          
-          {/* Quick Direct Contacts Card */}
-          <div className="bg-brand-brown-900 text-white p-6 sm:p-8 rounded-3xl border border-brand-gold-500/30 space-y-4">
-            <h3 className="text-xl font-extrabold text-white">
-              Academy Enrollment Contact
-            </h3>
-            
-            <div className="space-y-3 text-xs text-brand-cream-200">
-              <div className="p-3 rounded-xl bg-brand-brown-800 border border-brand-gold-500/20 space-y-1">
-                <span className="font-bold text-brand-gold-400 block">WhatsApp Line</span>
-                <span className="text-sm font-bold text-white block">07068222628</span>
-                <span className="text-[11px] text-brand-cream-300">Message “READY TO BEGIN” or “I WANT TO JOIN”</span>
+            <div className="space-y-5">
+              <div>
+                <label htmlFor="reg-course" className="field-label">
+                  Preferred program
+                </label>
+                <select id="reg-course" value={course} onChange={(e) => setCourse(e.target.value)} className="field">
+                  {courseOptions}
+                </select>
               </div>
 
-              <div className="p-3 rounded-xl bg-brand-brown-800 border border-brand-gold-500/20 space-y-1">
-                <span className="font-bold text-brand-gold-400 block">Official Email</span>
-                <span className="text-sm font-bold text-white block break-all">alquranhubacademy@gmail.com</span>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="reg-format" className="field-label">
+                    Class format
+                  </label>
+                  <select id="reg-format" value={format} onChange={(e) => setFormat(e.target.value)} className="field">
+                    <option>Group Class</option>
+                    <option>1-on-1 Private Session</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="reg-type" className="field-label">
+                    Student type
+                  </label>
+                  <select id="reg-type" value={studentType} onChange={(e) => setStudentType(e.target.value)} className="field">
+                    <option value="Adult">Adult learner</option>
+                    <option value="Child / Teen">Child / teen student</option>
+                  </select>
+                </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-brand-brown-800 border border-brand-gold-500/20 space-y-1">
-                <span className="font-bold text-brand-gold-400 block">Registration URL</span>
-                <a href="https://wa.link/h4wpj7" target="_blank" rel="noreferrer" className="text-xs font-bold text-emerald-400 underline block">
-                  https://wa.link/h4wpj7
-                </a>
+              <div className="overflow-hidden rounded-2xl bg-ink-900 text-ink-50">
+                <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">Message preview</span>
+                  <button
+                    type="button"
+                    onClick={copyMessage}
+                    className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-ink-100 hover:bg-white/10"
+                  >
+                    {copied ? <Check className="h-4 w-4 text-gold-300" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                    <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+                <pre className="whitespace-pre-wrap px-5 py-4 font-sans text-[15px] leading-7">{message}</pre>
               </div>
+
+              <WhatsAppButton message={message} variant="whatsapp" size="lg" className="w-full">
+                Send on WhatsApp
+              </WhatsAppButton>
             </div>
           </div>
 
-          {/* Secondary Fallback Form */}
-          <div className="bg-white p-6 rounded-3xl border border-brand-cream-300 shadow-warm-sm space-y-4">
-            <h3 className="text-base font-extrabold text-brand-brown-900">
-              Standard Inquiry Form
-            </h3>
-            <p className="text-xs text-brand-brown-600 leading-relaxed">
-              If you prefer filling in a form, complete your details below to open your message pre-formatted for WhatsApp.
-            </p>
+          <div className="space-y-6 lg:col-span-5">
+            {/* Direct contacts */}
+            <div className="on-dark relative overflow-hidden rounded-3xl bg-ink-900 bg-geometric p-7 shadow-lift sm:p-8">
+              <h2 className="text-2xl font-medium text-white">Enrolment contacts</h2>
+              <ul className="mt-6 space-y-3">
+                <li className="flex items-start gap-4 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-inset ring-white/10">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-200">WhatsApp</p>
+                    <p className="text-lg font-semibold text-white">{SITE.phoneDisplay}</p>
+                    <p className="text-sm text-ink-200">Message “READY TO BEGIN” or “I WANT TO JOIN”</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-inset ring-white/10">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-200">Email</p>
+                    <a href={`mailto:${SITE.email}`} className="break-all text-[17px] font-semibold text-white underline-offset-4 hover:underline">
+                      {SITE.email}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-inset ring-white/10">
+                  <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-200">Registration link</p>
+                    <a href={SITE.registrationUrl} target="_blank" rel="noopener noreferrer" className="break-all text-[17px] font-semibold text-gold-300 underline-offset-4 hover:underline">
+                      {SITE.registrationUrl.replace('https://', '')}
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
 
-            <form onSubmit={handleFormSubmit} className="space-y-3">
+            {/* Fallback form */}
+            <div className="card space-y-5 p-7 sm:p-8">
               <div>
-                <label className="block text-[11px] font-bold text-brand-brown-800 uppercase tracking-wider mb-1">
-                  Your Full Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Fatima Abubakar"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full p-2.5 bg-brand-cream-50 rounded-xl border border-brand-cream-300 text-xs font-medium text-brand-brown-900 focus:outline-none focus:ring-2 focus:ring-brand-gold-500"
-                />
+                <h2 className="text-2xl font-medium">Prefer a form?</h2>
+                <p className="mt-1 text-[15px] text-fg-muted">Fill in your details and we’ll prepare a WhatsApp message for you.</p>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <form onSubmit={submitForm} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-brand-brown-800 uppercase tracking-wider mb-1">
-                    Email Address *
+                  <label htmlFor="f-name" className="field-label">
+                    Full name
                   </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="name@email.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full p-2.5 bg-brand-cream-50 rounded-xl border border-brand-cream-300 text-xs font-medium text-brand-brown-900 focus:outline-none focus:ring-2 focus:ring-brand-gold-500"
-                  />
+                  <input id="f-name" required autoComplete="name" placeholder="e.g. Fatima Abubakar" value={form.name} onChange={set('name')} className="field" />
                 </div>
-
                 <div>
-                  <label className="block text-[11px] font-bold text-brand-brown-800 uppercase tracking-wider mb-1">
-                    Phone / WhatsApp *
+                  <label htmlFor="f-email" className="field-label">
+                    Email address
                   </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="07068222628"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full p-2.5 bg-brand-cream-50 rounded-xl border border-brand-cream-300 text-xs font-medium text-brand-brown-900 focus:outline-none focus:ring-2 focus:ring-brand-gold-500"
-                  />
+                  <input id="f-email" type="email" required autoComplete="email" placeholder="name@email.com" value={form.email} onChange={set('email')} className="field" />
                 </div>
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-bold text-brand-brown-800 uppercase tracking-wider mb-1">
-                  Additional Note (Optional)
-                </label>
-                <textarea
-                  rows={2}
-                  placeholder="Any specific schedule preferences or questions..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full p-2.5 bg-brand-cream-50 rounded-xl border border-brand-cream-300 text-xs font-medium text-brand-brown-900 focus:outline-none focus:ring-2 focus:ring-brand-gold-500"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-brand-brown-900 hover:bg-brand-brown-800 text-white font-bold py-3 px-4 rounded-xl text-xs transition-all shadow-sm"
-              >
-                <Send className="w-3.5 h-3.5 text-brand-gold-400" />
-                <span>Submit Form via WhatsApp</span>
-              </button>
-            </form>
+                <div>
+                  <label htmlFor="f-phone" className="field-label">
+                    Phone / WhatsApp
+                  </label>
+                  <input id="f-phone" type="tel" required autoComplete="tel" placeholder="+234 …" value={form.phone} onChange={set('phone')} className="field" />
+                </div>
+                <div>
+                  <label htmlFor="f-course" className="field-label">
+                    Program
+                  </label>
+                  <select id="f-course" value={form.course} onChange={set('course')} className="field">
+                    {courseOptions}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="f-msg" className="field-label">
+                    Note <span className="font-normal text-fg-muted">(optional)</span>
+                  </label>
+                  <textarea id="f-msg" rows={3} placeholder="Schedule preferences or questions…" value={form.message} onChange={set('message')} className="field" />
+                </div>
+                <button type="submit" className="btn btn-primary w-full">
+                  <Send className="h-4 w-4" aria-hidden="true" /> Continue on WhatsApp
+                </button>
+              </form>
+            </div>
           </div>
-
-        </div>
-
-      </div>
-
-    </div>
+        </Container>
+      </Section>
+    </>
   );
 };

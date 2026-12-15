@@ -1,115 +1,58 @@
 import React from 'react';
+import { CalendarDays, Users, Wallet } from 'lucide-react';
 import { FEATURED_HIFZ_PROGRAM } from '../data/courses';
-import { Sparkles, Calendar, Users, CheckCircle, ShieldCheck, ArrowRight } from 'lucide-react';
-import { WhatsAppIcon } from './SocialIcons';
+import { Badge, WhatsAppButton } from './ui';
 
-interface FeaturedHifzBannerProps {
-  onOpenWhatsApp: (customText?: string) => void;
-}
+const P = FEATURED_HIFZ_PROGRAM;
 
-export const FeaturedHifzBanner: React.FC<FeaturedHifzBannerProps> = ({ onOpenWhatsApp }) => {
-  return (
-    <div className="relative rounded-3xl bg-gradient-to-br from-brand-brown-900 via-brand-brown-800 to-brand-brown-900 text-white p-8 sm:p-12 shadow-warm-lg overflow-hidden border border-brand-gold-500/30">
-      
-      {/* Background Decorative Lighting */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold-500/10 rounded-full filter blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-brand-orange-500/10 rounded-full filter blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        {/* Main Content Info */}
-        <div className="lg:col-span-8 space-y-4">
-          
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 bg-brand-orange-500 text-white text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-              <Sparkles className="w-3.5 h-3.5" />
-              Featured Batch
-            </span>
-            <span className="bg-brand-gold-500/20 text-brand-gold-300 border border-brand-gold-500/40 text-xs font-bold px-3 py-1 rounded-full">
-              {FEATURED_HIFZ_PROGRAM.batchName}
-            </span>
-            <span className="bg-emerald-900/60 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full">
-              {FEATURED_HIFZ_PROGRAM.status}
-            </span>
-          </div>
-
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-            {FEATURED_HIFZ_PROGRAM.title}
-          </h2>
-
-          <p className="text-xl sm:text-2xl font-black text-brand-gold-400 font-serif tracking-wide">
-            “{FEATURED_HIFZ_PROGRAM.headline}”
-          </p>
-
-          <p className="text-sm text-brand-cream-200 max-w-2xl leading-relaxed">
-            Join our structured group Hifz program designed to maintain consistency, correct Tajweed, and help you memorize the Qur’an under qualified guidance at your own pace.
-          </p>
-
-          {/* Quick Specifications */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-brand-brown-800/80 backdrop-blur-md p-4 rounded-2xl border border-brand-gold-500/20 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-brand-gold-500/20 text-brand-gold-400">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-cream-300 block">Tuition</span>
-                <span className="text-base font-extrabold text-white">{FEATURED_HIFZ_PROGRAM.pricing}</span>
-              </div>
-            </div>
-
-            <div className="bg-brand-brown-800/80 backdrop-blur-md p-4 rounded-2xl border border-brand-gold-500/20 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-brand-gold-500/20 text-brand-gold-400">
-                <Calendar className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-cream-300 block">Frequency</span>
-                <span className="text-base font-extrabold text-white">{FEATURED_HIFZ_PROGRAM.schedule}</span>
-              </div>
-            </div>
-
-            <div className="bg-brand-brown-800/80 backdrop-blur-md p-4 rounded-2xl border border-brand-gold-500/20 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-brand-gold-500/20 text-brand-gold-400">
-                <Users className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-cream-300 block">Group Size</span>
-                <span className="text-base font-extrabold text-white">{FEATURED_HIFZ_PROGRAM.slots}</span>
-              </div>
-            </div>
-          </div>
-
+export const FeaturedHifzBanner: React.FC = () => (
+  <div className="on-dark relative overflow-hidden rounded-3xl bg-ink-900 bg-geometric p-8 shadow-lift sm:p-12">
+    <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gold-400/10 blur-3xl" />
+    <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div className="space-y-6 lg:col-span-7">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone="onDark">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" /> {P.status}
+          </Badge>
+          <Badge tone="onDark">{P.batchName}</Badge>
         </div>
 
-        {/* CTA Box */}
-        <div className="lg:col-span-4 bg-brand-cream-50/10 backdrop-blur-md p-6 rounded-2xl border border-brand-gold-500/30 flex flex-col justify-between space-y-4">
-          <div>
-            <span className="text-xs font-bold text-brand-gold-300 uppercase tracking-wider block mb-1">
-              How To Register
-            </span>
-            <p className="text-xs text-brand-cream-200 leading-relaxed font-medium">
-              Ready to begin? Send us a WhatsApp message saying <strong className="text-emerald-400">“READY TO BEGIN”</strong> and our academy team will guide you through class onboarding.
-            </p>
-          </div>
-
-          <div className="p-3.5 bg-brand-brown-950/80 rounded-xl border border-brand-gold-500/20">
-            <span className="text-[11px] text-brand-cream-300 block font-medium">
-              Send WhatsApp message:
-            </span>
-            <span className="text-sm font-extrabold text-emerald-400 block mt-1">
-              “READY TO BEGIN”
-            </span>
-          </div>
-
-          <button
-            onClick={() => onOpenWhatsApp("READY TO BEGIN - 3rd Batch Online Group Qur’an Memorization Class")}
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-xl text-sm transition-all shadow-md active:scale-95 cursor-pointer"
-          >
-            <WhatsAppIcon className="w-4 h-4 text-white" />
-            <span>Send “READY TO BEGIN” on WhatsApp</span>
-          </button>
+        <div className="space-y-3">
+          <h3 className="text-display-md font-medium text-white text-balance">{P.title}</h3>
+          <p className="font-display text-xl italic text-gold-300 sm:text-2xl">“{P.headline}”</p>
         </div>
 
+        <p className="max-w-xl text-lg leading-relaxed text-ink-100/85">
+          A structured group Hifz programme designed for consistency, correct Tajweed and steady progress under qualified guidance.
+        </p>
+
+        <dl className="grid gap-3 sm:grid-cols-3">
+          {[
+            { icon: Wallet, label: 'Tuition', value: P.pricing },
+            { icon: CalendarDays, label: 'Schedule', value: P.schedule },
+            { icon: Users, label: 'Group size', value: P.slots },
+          ].map(({ icon: Icon, label, value }) => (
+            <div key={label} className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-inset ring-white/10">
+              <Icon className="h-5 w-5 text-gold-300" aria-hidden="true" />
+              <dt className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-200">{label}</dt>
+              <dd className="mt-1 text-[17px] font-semibold text-white">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="space-y-5 rounded-2xl bg-white p-7 text-fg shadow-lift lg:col-span-5">
+        <div>
+          <p className="eyebrow !text-gold-600">How to register</p>
+          <p className="mt-3 text-[17px] leading-relaxed text-fg-muted">
+            Send a WhatsApp message saying <strong className="text-ink-900">“I WANT TO JOIN”</strong> and our team will guide you through onboarding.
+          </p>
+        </div>
+        <WhatsAppButton message={P.whatsappText} size="lg" className="w-full">
+          Join the {P.batchName}
+        </WhatsAppButton>
+        <p className="text-center text-sm text-fg-muted">Replies within the academy’s working hours.</p>
       </div>
     </div>
-  );
-};
+  </div>
+);

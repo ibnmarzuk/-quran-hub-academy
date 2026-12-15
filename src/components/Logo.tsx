@@ -1,54 +1,36 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 interface LogoProps {
-  variant?: 'light' | 'dark' | 'header';
+  /** `dark` renders for use on deep-green backgrounds. */
+  tone?: 'light' | 'dark';
   className?: string;
-  showTagline?: boolean;
 }
 
-const BRAND_LOGO_SRC = '/assets/al_quran_hub_logo.png';
+/** Eight-point star (khātam) inside a rounded square — the academy mark. */
+export const LogoMark: React.FC<{ className?: string; tone?: 'light' | 'dark' }> = ({ className = 'h-10 w-10', tone = 'light' }) => (
+  <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+    <rect width="48" height="48" rx="12" className={tone === 'dark' ? 'fill-gold-400' : 'fill-ink-800'} />
+    <path
+      d="M24 8.5 28.2 17.6 37.4 13.4 33.2 22.6 42 24 33.2 25.4 37.4 34.6 28.2 30.4 24 39.5 19.8 30.4 10.6 34.6 14.8 25.4 6 24 14.8 22.6 10.6 13.4 19.8 17.6Z"
+      className={tone === 'dark' ? 'fill-ink-900' : 'fill-gold-400'}
+    />
+    <circle cx="24" cy="24" r="4.2" className={tone === 'dark' ? 'fill-gold-400' : 'fill-ink-800'} />
+  </svg>
+);
 
-export const Logo: React.FC<LogoProps> = ({ variant = 'header', className = '', showTagline = true }) => {
-  const [imageFailed, setImageFailed] = useState(false);
-  const isDarkBg = variant === 'dark';
-
-  if (imageFailed) {
-    return (
-      <div className={`flex items-center gap-2.5 ${className}`}>
-        <div className="w-10 h-10 rounded-xl bg-brand-brown-900 text-brand-gold-400 font-extrabold flex items-center justify-center border border-brand-gold-500/40 text-sm shadow-sm">
-          QH
-        </div>
-        <div className="flex flex-col text-left">
-          <span className={`text-base font-extrabold tracking-tight ${isDarkBg ? 'text-white' : 'text-brand-brown-900'}`}>
-            AL QURAN HUB
-          </span>
-          {showTagline && (
-            <span className={`text-[10px] font-semibold ${isDarkBg ? 'text-brand-gold-400' : 'text-brand-brown-600'}`}>
-              ACADEMY • RC 8936505
-            </span>
-          )}
-        </div>
-      </div>
-    );
-  }
-
+export const Logo: React.FC<LogoProps> = ({ tone = 'light', className = '' }) => {
+  const dark = tone === 'dark';
   return (
-    <div
-      className={`inline-flex items-center transition-opacity hover:opacity-95 ${
-        isDarkBg ? 'bg-white rounded-2xl p-2 shadow-sm ring-1 ring-white/20' : ''
-      } ${className}`}
-    >
-      <img
-        src={BRAND_LOGO_SRC}
-        alt="AL QURAN HUB ACADEMY — Raising a generation guided by the Qur’an"
-        onError={() => setImageFailed(true)}
-        className={`w-auto object-contain ${
-          isDarkBg 
-            ? showTagline ? 'h-12 sm:h-14' : 'h-10 sm:h-11'
-            : showTagline ? 'h-12 sm:h-14' : 'h-9 sm:h-10'
-        }`}
-      />
-    </div>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <LogoMark tone={tone} className="h-10 w-10 shrink-0" />
+      <span className="flex flex-col leading-none">
+        <span className={`font-display text-[22px] font-semibold tracking-tight ${dark ? 'text-white' : 'text-ink-900'}`}>
+          Al Quran Hub
+        </span>
+        <span className={`mt-1 text-[10.5px] font-semibold uppercase tracking-[0.32em] ${dark ? 'text-gold-300' : 'text-gold-600'}`}>
+          Academy
+        </span>
+      </span>
+    </span>
   );
 };
-
