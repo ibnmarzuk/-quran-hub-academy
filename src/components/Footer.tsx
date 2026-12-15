@@ -111,9 +111,10 @@ export const Footer: React.FC = () => (
       </div>
 
       <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-sm text-ink-300 sm:flex-row">
-        <p>
-          © {new Date().getFullYear()} {SITE.name} · RC {SITE.rc}. All rights reserved.
-        </p>
+        <div>
+          <p>© {new Date().getFullYear()} {SITE.name} · RC {SITE.rc}. All rights reserved.</p>
+          <p className="text-xs text-ink-400 mt-1">{SITE.officialName}</p>
+        </div>
         <p lang="ar" dir="rtl" className="font-arabic text-lg text-gold-300/90">
           وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا
         </p>

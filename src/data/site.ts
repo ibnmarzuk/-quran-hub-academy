@@ -11,9 +11,9 @@ import {
 export const SITE = {
   name: 'AL QURAN HUB ACADEMY',
   shortName: 'Al Quran Hub',
+  officialName: 'A.Q HUB EDUCATION SERVICES LIMITED',
   rc: '8936505',
-  tagline: 'Raising a generation guided by the Qur’an',
-  // International format for display; E.164 digits (no "+") for wa.me links
+  tagline: 'Raising a generation guided by the Quran',
   phoneDisplay: '+234 706 822 2628',
   phoneLocal: '07068222628',
   phoneDigits: '2347068222628',
@@ -31,6 +31,27 @@ export const SOCIALS = [
 ] as const;
 
 export const EMAIL_LINK = { name: 'Email', handle: SITE.email, url: `mailto:${SITE.email}`, icon: EmailIcon } as const;
+
+export const CAROUSEL_ITEMS = [
+  {
+    id: '1',
+    image: '/assets/children_madrasah.png',
+    title: 'Full Children Madrasah Package',
+    description: 'Complete Islamic education for ages 4-15: Quran, Tajweed, Arabic, and character development',
+  },
+  {
+    id: '2',
+    image: '/assets/quran_rehal_hero.png',
+    title: 'Quran Memorization (Hifz)',
+    description: 'Structured memorization programs with experienced tutors and peer support',
+  },
+  {
+    id: '3',
+    image: '/assets/children_madrasah.png',
+    title: 'Tajweed Masterclass',
+    description: '2-month intensive program on proper Quranic recitation rules',
+  },
+] as const;
 
 export const YOUTUBE_VIDEOS = [
   {

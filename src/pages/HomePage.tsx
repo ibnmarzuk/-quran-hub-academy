@@ -12,10 +12,11 @@ import {
 } from 'lucide-react';
 import { Course } from '../types';
 import { COURSES } from '../data/courses';
-import { SITE, YOUTUBE_VIDEOS } from '../data/site';
+import { SITE, YOUTUBE_VIDEOS, CAROUSEL_ITEMS } from '../data/site';
 import { CourseCard } from '../components/CourseCard';
 import { AcademyFeature } from '../components/AcademyFeature';
 import { FeaturedHifzBanner } from '../components/FeaturedHifzBanner';
+import { Carousel } from '../components/Carousel';
 import { Link } from '../components/Link';
 import { Arabic, Badge, Container, IconTile, Section, SectionHeader, WhatsAppButton } from '../components/ui';
 
@@ -115,6 +116,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
         </div>
       </Container>
     </div>
+
+    {/* ───────────── Featured Carousel ───────────── */}
+    <Section>
+      <Container>
+        <Carousel items={CAROUSEL_ITEMS as any} autoPlay={true} interval={6000} />
+      </Container>
+    </Section>
 
     {/* ───────────── Trust strip ───────────── */}
     <div className="border-y border-ink-900/10 bg-paper-100">
