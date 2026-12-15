@@ -1,17 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { Link } from './Link';
 import { Container } from './ui';
 import { PageRoute } from '../types';
-import { FEATURED_HIFZ_PROGRAM } from '../data/courses';
 
 const NAV_LINKS: { label: string; page: PageRoute }[] = [
   { label: 'Home', page: 'home' },
   { label: 'About', page: 'about' },
   { label: 'Programs', page: 'courses' },
-  { label: 'How It Works', page: 'how-it-works' },
-  { label: 'FAQ', page: 'faq' },
   { label: 'Enrol & Contact', page: 'contact' },
 ];
 
@@ -37,25 +34,6 @@ export const Header: React.FC<{ currentPage: PageRoute }> = ({ currentPage }) =>
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Announcement bar */}
-      <div className="on-dark bg-ink-950 text-ink-100">
-        <Container className="flex min-h-[40px] items-center justify-center gap-3 py-2 text-center text-[13px] sm:text-sm">
-          <span className="hidden h-1.5 w-1.5 rounded-full bg-gold-400 sm:inline-block" aria-hidden="true" />
-          <p>
-            <span className="font-semibold text-white">{FEATURED_HIFZ_PROGRAM.batchName} Group Hifz</span>
-            <span className="hidden sm:inline">
-              <span className="mx-1.5 text-ink-300">·</span>
-              {FEATURED_HIFZ_PROGRAM.status}
-              <span className="mx-1.5 text-ink-300">·</span>
-            </span>
-            <span className="hidden sm:inline">{FEATURED_HIFZ_PROGRAM.pricing}</span>
-          </p>
-          <Link to="courses" className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-gold-300 hover:text-gold-200">
-            Join now <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </Container>
-      </div>
-
       {/* Primary navigation */}
       <div
         className={`border-b bg-paper-50/90 backdrop-blur-xl transition-shadow duration-300 ${
