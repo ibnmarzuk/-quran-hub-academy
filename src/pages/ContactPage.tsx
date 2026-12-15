@@ -106,9 +106,6 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     await handleSubmit(e);
-    if (state.succeeded === false) {
-      openWhatsApp(buildMessage());
-    }
   };
 
   const copy = async () => {
@@ -140,7 +137,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
           {state.succeeded && (
             <div className="lg:col-span-7 rounded-xl bg-green-50 p-7 sm:p-10 border border-green-200">
               <p className="text-lg font-semibold text-green-900">Message received! We will contact you shortly.</p>
-              <p className="mt-2 text-green-800">We also opened WhatsApp with your message so you can reach us immediately if needed.</p>
+              <p className="mt-2 text-green-800">Thank you for your submission. We have received your information and will get back to you as soon as possible.</p>
             </div>
           )}
           <form onSubmit={submit} className="card space-y-7 p-7 sm:p-10 lg:col-span-7">
@@ -258,7 +255,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
 
             <div className="space-y-4">
               <button type="submit" disabled={state.submitting} className="btn btn-primary btn-lg w-full disabled:opacity-60">
-                <Send className="h-5 w-5" aria-hidden="true" /> {state.submitting ? 'Sending...' : cfg.submit}
+                <Send className="h-5 w-5" aria-hidden="true" /> {state.submitting ? 'Sending...' : 'Send'}
               </button>
 
               <details className="group rounded-xl bg-paper-100 text-sm">
