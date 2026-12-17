@@ -53,9 +53,9 @@ export const AboutPage: React.FC = () => (
         <div className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-4">
             <span className="eyebrow">Our Mission</span>
-            <h2 className="text-display-md font-medium text-balance">To promote recitation, memorisation and understanding of the Qur\'an</h2>
+            <h2 className="text-display-md font-medium text-balance">To promote recitation, memorisation and understanding of the Qur’an</h2>
             <p className="text-lg leading-relaxed text-fg-muted">
-              We provide structured, authentic Qur\'anic education through live online classes — making it accessible, practical and rewarding for learners around the world.
+              We provide structured, authentic Qur’anic education through live online classes — making it accessible, practical and rewarding for learners around the world.
             </p>
           </div>
 
@@ -63,7 +63,7 @@ export const AboutPage: React.FC = () => (
             <span className="eyebrow">Our Vision</span>
             <h2 className="text-display-md font-medium text-balance text-gold-600">{SITE.tagline}</h2>
             <p className="text-lg leading-relaxed text-fg-muted">
-              We envision an ummah deeply connected to the Qur\'an — through its words, its meanings, and its spiritual guidance in every aspect of life.
+              We envision an ummah deeply connected to the Qur’an — through its words, its meanings, and its spiritual guidance in every aspect of life.
             </p>
           </div>
         </div>
@@ -143,9 +143,9 @@ export const AboutPage: React.FC = () => (
     <Section tone="dark">
       <Container className="relative mx-auto max-w-3xl space-y-7 text-center">
         <span className="eyebrow">Ready to start?</span>
-        <h2 className="text-display-md font-medium text-white text-balance">Join us on this Qur\'anic journey</h2>
+        <h2 className="text-display-md font-medium text-white text-balance">Join us on this Qur’anic journey</h2>
         <p className="lede">
-          Explore our programs or reach out directly — we\'re here to help you find the perfect fit.
+          Explore our programs or reach out directly — we’re here to help you find the perfect fit.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <WhatsAppButton variant="gold" size="lg" message="I WANT TO ENROL">

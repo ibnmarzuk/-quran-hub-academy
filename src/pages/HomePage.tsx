@@ -248,8 +248,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
               className="group relative overflow-hidden rounded-2xl bg-ink-900 transition hover:shadow-lift"
             >
               <img
-                src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
                 alt={video.title}
+                loading="lazy"
                 className="aspect-video w-full object-cover transition group-hover:scale-105"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition group-hover:opacity-100">

@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Check, Copy, Mail, Phone, Send, ShieldCheck } from 'lucide-react';
+import { Mail, Phone, Send, ShieldCheck } from 'lucide-react';
 import { useForm } from '@formspree/react';
 import { COURSES } from '../data/courses';
 import { SITE, SOCIALS } from '../data/site';
-import { openWhatsApp } from '../lib/whatsapp';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { Container, IconTile, PageHero, Section } from '../components/ui';
 
@@ -12,7 +11,7 @@ type Intent = 'enrol' | 'child' | 'hifz' | 'masterclass' | 'private' | 'question
 interface IntentConfig {
   label: string;
   hint: string;
-  /** First line of the WhatsApp message — keeps the keywords the academy team already relies on. */
+  /** Request line included in the email — keeps the keywords the academy team already relies on. */
   opening: string;
   program?: boolean;
   format?: boolean;
@@ -83,39 +82,13 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
     childAge: '',
     message: '',
   });
-  const [copied, setCopied] = useState(false);
 
   const cfg = INTENTS[intent];
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
-  const buildMessage = () =>
-    [
-      cfg.opening,
-      `Name: ${form.name || '—'}`,
-      `Email: ${form.email || '—'}`,
-      `Phone: ${form.phone || '—'}`,
-      cfg.program && `Program: ${form.program}`,
-      cfg.format && `Format: ${form.format}`,
-      cfg.studentType && `Student type: ${form.studentType}`,
-      cfg.childAge && form.childAge && `Child’s age: ${form.childAge}`,
-      form.message && `Message: ${form.message}`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     await handleSubmit(e);
-  };
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(buildMessage());
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard unavailable — ignore */
-    }
   };
 
   const programOptions = COURSES.map((c) => (
@@ -127,9 +100,9 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
   return (
     <>
       <PageHero
-        eyebrow="Enrol & contact"
+        eyebrow="Contact"
         title="How can we help you today?"
-        description="Tell us what you’d like to do and we’ll prepare your message. It opens straight into WhatsApp with our team."
+        description="Tell us what you’d like to do and send the form — our team will get back to you by email or WhatsApp."
       />
 
       <Section>
@@ -140,11 +113,12 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
               <p className="mt-2 text-green-800">Thank you for your submission. We have received your information and will get back to you as soon as possible.</p>
             </div>
           )}
-          <form onSubmit={submit} className="card space-y-7 p-7 sm:p-10 lg:col-span-7">
-            <input type="hidden" name="intent" value={intent} />
-            <input type="hidden" name="program" value={form.program} />
-            <input type="hidden" name="format" value={form.format} />
-            <input type="hidden" name="studentType" value={form.studentType} />
+          <form onSubmit={submit} className={`card space-y-7 p-7 sm:p-10 lg:col-span-7 ${state.succeeded ? 'hidden' : ''}`}>
+            <input type="hidden" name="_subject" value={`Website: ${cfg.label}`} />
+            <input type="hidden" name="request" value={cfg.opening} />
+            {cfg.program && <input type="hidden" name="program" value={form.program} />}
+            {cfg.format && <input type="hidden" name="format" value={form.format} />}
+            {cfg.studentType && <input type="hidden" name="studentType" value={form.studentType} />}
             {/* The one decision the visitor makes */}
             <div className="space-y-3 border-b border-ink-900/10 pb-7">
               <label htmlFor="intent" className="field-label !mb-0 text-lg">
@@ -172,7 +146,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                 <label htmlFor="c-name" className="field-label">
                   {intent === 'child' ? 'Parent / guardian name' : 'Full name'}
                 </label>
-                <input id="c-name" required autoComplete="name" placeholder="Your full name" value={form.name} onChange={set('name')} className="field" />
+                <input id="c-name" name="name" required autoComplete="name" placeholder="Your full name" value={form.name} onChange={set('name')} className="field" />
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
@@ -180,13 +154,13 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                   <label htmlFor="c-email" className="field-label">
                     Email address
                   </label>
-                  <input id="c-email" type="email" required autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set('email')} className="field" />
+                  <input id="c-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set('email')} className="field" />
                 </div>
                 <div>
                   <label htmlFor="c-phone" className="field-label">
                     Phone / WhatsApp
                   </label>
-                  <input id="c-phone" type="tel" required autoComplete="tel" placeholder="+234 …" value={form.phone} onChange={set('phone')} className="field" />
+                  <input id="c-phone" name="phone" type="tel" required autoComplete="tel" placeholder="+234 …" value={form.phone} onChange={set('phone')} className="field" />
                 </div>
               </div>
 
@@ -230,7 +204,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                       <label htmlFor="c-age" className="field-label">
                         Child’s age
                       </label>
-                      <input id="c-age" type="number" min={4} max={15} inputMode="numeric" placeholder="4 – 15" value={form.childAge} onChange={set('childAge')} className="field" />
+                      <input id="c-age" name="childAge" type="number" min={4} max={15} inputMode="numeric" placeholder="4 – 15" value={form.childAge} onChange={set('childAge')} className="field" />
                     </div>
                   )}
                 </div>
@@ -243,6 +217,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                 </label>
                 <textarea
                   id="c-msg"
+                  name="message"
                   required={cfg.messageRequired}
                   rows={4}
                   placeholder={cfg.messageRequired ? 'Ask about schedules, fees or class setup…' : 'Schedule preferences or anything we should know…'}
@@ -258,18 +233,6 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                 <Send className="h-5 w-5" aria-hidden="true" /> {state.submitting ? 'Sending...' : 'Send'}
               </button>
 
-              <details className="group rounded-xl bg-paper-100 text-sm">
-                <summary className="cursor-pointer list-none px-4 py-3 font-medium text-ink-800">
-                  <span className="underline decoration-gold-500/60 underline-offset-4">Preview the message</span>
-                </summary>
-                <div className="space-y-3 px-4 pb-4">
-                  <pre className="whitespace-pre-wrap font-sans text-[15px] leading-7 text-fg">{buildMessage()}</pre>
-                  <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-800 hover:text-ink-600">
-                    {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-                    <span aria-live="polite">{copied ? 'Copied' : 'Copy message'}</span>
-                  </button>
-                </div>
-              </details>
             </div>
           </form>
 

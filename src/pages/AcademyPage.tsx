@@ -1,60 +1,74 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Users, Zap, Eye, MessageSquare } from 'lucide-react';
-import { SITE } from '../data/site';
+import { ArrowRight, BookOpen, Users, User, RotateCcw, MessageSquare, ScrollText, Check } from 'lucide-react';
 import { Link } from '../components/Link';
 import { Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton } from '../components/ui';
 
+// Fees and durations come from the official Al Quran Hub brief.
 const PROGRAMS = [
   {
     id: 'group-hifz',
     icon: Users,
-    title: 'Group Hifz',
-    description: 'Memorize the Qur\'an in a structured group setting with experienced tutors and peer support.',
-    details: ['Group classes', '3x weekly', 'Max 20 students'],
+    title: 'Group Qur’an Memorisation',
+    price: '₦5,000 / month',
+    description: 'Memorise the Qur’an in a structured, supportive group with regular classes, guided memorisation and continuous revision.',
   },
   {
     id: 'individual-hifz',
-    icon: Eye,
-    title: 'Individual Hifz',
-    description: 'One-on-one memorization sessions tailored to your pace and schedule.',
-    details: ['Personal guidance', 'Flexible timing', 'Custom targets'],
+    icon: User,
+    title: 'Individual Qur’an Memorisation',
+    price: '₦20,000 / month',
+    description: 'One-on-one memorisation with individual attention, direct corrections and guided progress.',
   },
   {
     id: 'murajaah',
-    icon: Zap,
-    title: 'Muraja\'ah (Revision)',
-    description: 'Strengthen your memorization and fix subtle errors through dedicated revision sessions.',
-    details: ['For Huffaz', 'Flexible schedule', 'Expert feedback'],
+    icon: RotateCcw,
+    title: 'Murāja’ah (Revision Classes)',
+    price: '₦10,000 / month',
+    description: 'For those who have memorised part or all of the Qur’an — focused on retention, accuracy, correction and consistency.',
   },
   {
-    id: 'quraan-spelling',
+    id: 'spelling-recitation',
     icon: BookOpen,
-    title: 'Qur\'an Spelling & Recitation',
-    description: 'Learn proper Quranic recitation using the Nuru\'l Bayan method from beginner to fluent.',
-    details: ['Nuru\'l Bayan', 'All ages', 'Practical focus'],
+    title: 'Qur’an Spelling & Recitation Masterclass',
+    price: '₦25,000 / month',
+    description: 'For learners who cannot yet read fluently — Arabic letters, pronunciation and reading, building up to proper recitation.',
   },
   {
     id: 'tajweed',
     icon: MessageSquare,
-    title: 'Tajweed',
-    description: 'Master the rules of proper Quranic recitation through interactive group learning.',
-    details: ['Group classes', 'Live practice', 'Real-time feedback'],
+    title: 'Tajweed Programme',
+    price: '3 months',
+    note: 'New batches announced periodically',
+    description: 'Understand and apply the rules of Tajweed — Makharij al-Huruf, Sifat al-Huruf and other essential rules.',
   },
   {
     id: 'mutun',
-    icon: Users,
-    title: 'Mutun (Coming Soon)',
-    description: 'Comprehensive Islamic texts and jurisprudence — launching soon.',
-    details: ['Under development', 'Islamic sciences', 'Advanced level'],
+    icon: ScrollText,
+    title: 'Mutun Memorisation',
+    price: '3 months',
+    note: 'Coming soon',
+    comingSoon: true,
+    description: 'Structured memorisation and guided revision of selected classical Islamic texts and poems (Mutun).',
   },
+];
+
+const APPROACH = [
+  'Structured and organised classes',
+  'Qualified and knowledgeable instructors',
+  'Regular memorisation and revision',
+  'Guided learning and corrections',
+  'Practical recitation exercises',
+  'Regular assessments',
+  'Student progress monitoring',
+  'Progress reports for students and parents',
 ];
 
 export const AcademyPage: React.FC = () => (
   <>
     <PageHero
-      eyebrow="Our curriculum"
-      title="Academy Programs"
-      description="Six core programs designed to serve every level of Quranic learning — from absolute beginners to advanced Huffaz."
+      eyebrow="Learn. Memorise. Revise. Grow."
+      title="Al Quran Hub Academy"
+      description="The educational arm of Al Quran Hub — structured, guided Qur’anic learning to improve your recitation, memorise the Qur’an and strengthen your memorisation."
     >
       <img
         src="/assets/logo-academy.png"
@@ -67,111 +81,65 @@ export const AcademyPage: React.FC = () => (
 
     <Section>
       <Container className="space-y-16">
-        {/* Programs Grid */}
+        <SectionHeader align="center" eyebrow="Programmes & fees" title="Choose your programme" />
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PROGRAMS.map((program) => {
-            const Icon = program.icon;
-            const isComingSoon = program.id === 'mutun';
-
-            return (
-              <div
-                key={program.id}
-                className={`card flex flex-col space-y-5 p-8 transition ${
-                  isComingSoon ? 'opacity-75 bg-paper-100' : 'hover:shadow-lift'
-                }`}
-              >
-                <IconTile icon={Icon} />
-                <div className="flex-1 space-y-3">
-                  <h3 className="text-xl font-medium text-ink-900">{program.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-fg-muted">{program.description}</p>
-                </div>
-
-                <div className="space-y-3 border-t border-ink-900/10 pt-5">
-                  <ul className="space-y-2">
-                    {program.details.map((detail) => (
-                      <li key={detail} className="flex items-center gap-2 text-sm text-fg-muted">
-                        <span className="h-1 w-1 rounded-full bg-gold-500" aria-hidden="true" />
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {!isComingSoon && (
-                  <WhatsAppButton
-                    variant="primary"
-                    message={`I want to learn more about ${program.title}`}
-                    className="w-full"
-                  >
-                    Learn More
-                  </WhatsAppButton>
-                )}
+          {PROGRAMS.map((program) => (
+            <div
+              key={program.id}
+              className={`card flex flex-col space-y-5 p-8 transition ${
+                program.comingSoon ? 'bg-paper-100 opacity-75' : 'hover:shadow-lift'
+              }`}
+            >
+              <IconTile icon={program.icon} />
+              <div className="flex-1 space-y-3">
+                <h3 className="text-xl font-medium text-ink-900">{program.title}</h3>
+                <p className="text-[15px] leading-relaxed text-fg-muted">{program.description}</p>
               </div>
-            );
-          })}
+
+              <div className="border-t border-ink-900/10 pt-5">
+                <p className="text-lg font-semibold text-gold-600">{program.price}</p>
+                {program.note && <p className="mt-1 text-sm text-fg-muted">{program.note}</p>}
+              </div>
+
+              {!program.comingSoon && (
+                <Link to="registration" className="btn btn-primary w-full">
+                  Enrol now
+                </Link>
+              )}
+            </div>
+          ))}
         </div>
 
-        {/* Key Features */}
         <div className="border-t border-ink-900/10 pt-16">
           <SectionHeader
             align="center"
-            eyebrow="Why choose Al Quran Hub"
-            title="What makes our programs special"
-            description="Every course is designed with care, structure, and your success in mind."
+            eyebrow="Our learning approach"
+            title="Consistency, guidance and continuous assessment"
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: '100% Live Instruction',
-                text: 'Real-time classes on Google Meet, Zoom and Telegram with direct teacher feedback.',
-              },
-              {
-                title: 'Registered Institution',
-                text: `Official registration with RC Number ${SITE.rc} — transparent and accountable.`,
-              },
-              {
-                title: 'Flexible Formats',
-                text: 'Choose group classes for community or private sessions for personalized attention.',
-              },
-              {
-                title: 'Beginner to Advanced',
-                text: 'From your first Arabic letter to complete Quranic memorization and beyond.',
-              },
-              {
-                title: 'All Ages Welcome',
-                text: 'Children, teens and adults learn together in age-appropriate group settings.',
-              },
-              {
-                title: 'Affordable & Accessible',
-                text: 'Premium Islamic education that won\'t strain your budget.',
-              },
-            ].map((feature) => (
-              <div key={feature.title} className="space-y-3">
-                <h3 className="font-semibold text-ink-900">{feature.title}</h3>
-                <p className="text-[15px] leading-relaxed text-fg-muted">{feature.text}</p>
-              </div>
+          <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+            {APPROACH.map((item) => (
+              <li key={item} className="flex items-center gap-3 text-[15px] text-ink-900">
+                <Check className="h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
+                {item}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </Container>
     </Section>
 
-    {/* CTA Section */}
     <Section tone="dark">
       <Container className="relative mx-auto max-w-3xl space-y-7 text-center">
         <span className="eyebrow">Ready to begin?</span>
-        <h2 className="text-display-md font-medium text-white text-balance">
-          Find your perfect program
-        </h2>
-        <p className="lede">
-          Not sure which program is right for you? Send us a message and our team will help you choose.
-        </p>
+        <h2 className="text-display-md font-medium text-white text-balance">Join Al Quran Hub Academy today</h2>
+        <p className="lede">Not sure which programme is right for you? Send us a message and we’ll help you choose.</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <WhatsAppButton variant="gold" size="lg" message="WHICH PROGRAM IS RIGHT FOR ME?">
+          <WhatsAppButton variant="gold" size="lg" message="WHICH PROGRAMME IS RIGHT FOR ME?">
             Ask on WhatsApp
           </WhatsAppButton>
-          <Link to="courses" className="btn btn-outline-light btn-lg">
-            See all programs <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          <Link to="registration" className="btn btn-outline-light btn-lg">
+            Enrol now <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
         </div>
       </Container>
