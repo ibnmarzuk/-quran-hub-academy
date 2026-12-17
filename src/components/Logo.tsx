@@ -16,8 +16,8 @@ export const LogoMark: React.FC<{ className?: string }> = ({ className = 'h-11 w
 /** Site-wide brand lockup: the Al Quran Hub logo + wordmark. */
 export const Logo: React.FC<LogoProps> = ({ tone = 'light', className = '' }) => (
   <span className={`inline-flex items-center gap-3 ${className}`}>
-    <LogoMark />
-    <span className={`font-display text-xl font-bold leading-tight tracking-tight ${tone === 'dark' ? 'text-white' : 'text-ink-900'}`}>
+    <LogoMark className="h-14 w-14 sm:h-16 sm:w-16" />
+    <span className={`font-display text-xl font-bold sm:text-2xl leading-tight tracking-tight ${tone === 'dark' ? 'text-white' : 'text-ink-900'}`}>
       Al Quran<br />Hub
     </span>
   </span>

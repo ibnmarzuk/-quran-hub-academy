@@ -42,7 +42,7 @@ export const Header: React.FC<{ currentPage: PageRoute }> = ({ currentPage }) =>
           scrolled ? 'border-ink-900/10 shadow-soft' : 'border-transparent'
         }`}
       >
-        <Container className="flex h-[72px] items-center justify-between gap-6">
+        <Container className="flex h-20 items-center sm:h-[88px] justify-between gap-6">
           <Link to="home" aria-label="AL QURAN HUB ACADEMY — home" className="rounded-lg">
             <Logo />
           </Link>
