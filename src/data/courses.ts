@@ -7,8 +7,8 @@ export const COURSES: Course[] = [
     subtitle: 'Group & Individual Options Available',
     category: 'memorization',
     format: 'Group & Individual',
-    description: 'A personalized memorization program for students starting or continuing their Hifz journey, with strong focus on Tajweed and consistency.',
-    longDescription: 'Our Qur’an Memorization program is engineered to assist students in memorizing the Holy Qur’an systematically. Tutors work closely with each student to establish manageable daily targets, review previous portions, and enforce proper Tajweed rules.',
+    description: 'A personalized memorization program for students starting or continuing Hifz, with a focus on Tajweed and consistency.',
+    longDescription: 'Students memorise the Qur’an systematically. Tutors work closely with each student to establish manageable daily targets, review previous portions, and enforce proper Tajweed rules.',
     targetAudience: [
       'Beginners starting their Hifz journey',
       'Students wanting structured daily/weekly memorization goals',
@@ -34,7 +34,7 @@ export const COURSES: Course[] = [
     category: 'memorization',
     format: 'Group & Individual',
     description: 'Revision class for Huffāz and students looking to strengthen memorization, improve recitation fluency, and correct subtle mistakes.',
-    longDescription: 'Memorization is only half the journey; maintaining it requires constant Murāja’ah. This class provides Huffāz with a structured environment to recite to qualified teachers, identify mutashābihāt (similar verses), and lock in their memorization permanently.',
+    longDescription: 'Keeping memorisation requires regular Murāja’ah. Huffāz recite to qualified teachers, work on mutashābihāt (similar verses), and strengthen what they have memorised.',
     targetAudience: [
       'Huffāz who have completed the Qur’an or major portions',
       'Students preparing for Sanad or Hifz examinations',
@@ -46,7 +46,7 @@ export const COURSES: Course[] = [
       'Fluency and speed optimization',
       'Mistake logging & targeted review'
     ],
-    scheduleDetails: 'Flexible weekly sessions tailored to student capacity',
+    scheduleDetails: 'Flexible weekly sessions based on each student’s pace',
     price: '₦10,000 / month',
     materialsUsed: 'Standard Mushaf & Murāja’ah Tracking Sheet'
   },
@@ -56,8 +56,8 @@ export const COURSES: Course[] = [
     subtitle: 'Utilizing the Nuru’l Bayan Methodology',
     category: 'recitation',
     format: 'Group & Individual',
-    description: 'Learn Qur’an recitation using Nuru’l Bayan, a simple and proven effective method for correct pronunciation, spelling, and basic Tajweed.',
-    longDescription: 'Nuru’l Bayan is renowned across the Islamic world for teaching non-Arabic speakers how to read Arabic letters accurately from the ground up. This course takes you step-by-step from alphabet recognition and vowels to joined words and fluently reciting complete Quranic ayāt.',
+    description: 'Learn Qur’an recitation using Nuru’l Bayan, a simple method for correct pronunciation, spelling, and basic Tajweed.',
+    longDescription: 'Nuru’l Bayan teaches non-Arabic speakers to read Arabic letters accurately from the start. The course goes from alphabet recognition and vowels to joined words and fluently reciting complete Quranic ayāt.',
     targetAudience: [
       'Absolute beginners learning Arabic script for the first time',
       'Students wanting to correct faulty pronunciation',
@@ -79,7 +79,7 @@ export const COURSES: Course[] = [
     subtitle: '3-Month Programme · New Batches Announced Periodically',
     category: 'tajweed',
     format: 'Group',
-    description: 'An interactive group class teaching the essential rules of Tajweed to help students recite the Qur’an correctly and beautifully.',
+    description: 'An interactive group class teaching the essential rules of Tajweed to help students recite the Qur’an correctly.',
     longDescription: 'Reciting the Qur’an with proper Tajweed is an obligation for every Muslim. This 3-month programme covers the correct pronunciation of Arabic letters, articulation points (Makhārij al-Ḥurūf), characteristics of letters (Ṣifāt al-Ḥurūf) and other essential Tajweed rules, with practical application throughout.',
     targetAudience: [
       'Reciters who can read Arabic but lack Tajweed rules knowledge',
@@ -92,7 +92,7 @@ export const COURSES: Course[] = [
       'Comprehensive rule breakdowns',
       'Group interaction and constructive feedback'
     ],
-    scheduleDetails: '3 months — new batches announced periodically',
+    scheduleDetails: '3 months. New batches are announced periodically.',
     materialsUsed: 'Tajweed Manuals & Practice Worksheets'
   },
   {
@@ -101,8 +101,8 @@ export const COURSES: Course[] = [
     subtitle: 'Understand the Language of the Qur’an',
     category: 'arabic',
     format: 'Group & Individual',
-    description: 'Foundational Arabic language classes tailored for beginners to build reading comprehension, vocabulary, and grammar.',
-    longDescription: 'Unlock a direct connection to the divine words. Our Arabbiyyah course introduces beginner students to essential Arabic vocabulary, basic sentence structures, and Quranic grammar fundamentals in an accessible, step-by-step manner.',
+    description: 'Arabic classes for beginners to build reading comprehension, vocabulary, and grammar.',
+    longDescription: 'Beginners learn essential Arabic vocabulary, basic sentence structure and Qur’anic grammar.',
     targetAudience: [
       'Beginners with no prior Arabic language background',
       'Students wishing to understand Quranic verses directly',
@@ -120,15 +120,15 @@ export const COURSES: Course[] = [
   {
     id: 'children-madrasah',
     title: 'Full Madrasah Package for Children',
-    subtitle: 'All-in-One Holistic Islamic Learning',
+    subtitle: 'Qur’an, Adhkār, Tarbiyyah and Arabic in one package',
     category: 'children',
     format: 'Group & Individual',
-    description: 'A complete children’s curriculum covering Qur’an, Adhkār, Tarbiyyah, Arabbiyyah, and Nuru’l Bayan in a warm and encouraging setting.',
-    longDescription: 'Nurture your children on Islamic values and Quranic knowledge. Our complete children’s Madrasah package combines Quran reading and memorization with daily supplications (Adhkār), Islamic character building (Tarbiyyah), Arabic language basics, and Nuru’l Bayan foundation.',
+    description: 'A complete children’s curriculum covering Qur’an, Adhkār, Tarbiyyah, Arabbiyyah, and Nuru’l Bayan.',
+    longDescription: 'The children’s Madrasah package combines Quran reading and memorization with daily supplications (Adhkār), Islamic character building (Tarbiyyah), Arabic language basics, and Nuru’l Bayan foundation.',
     targetAudience: [
       'Children aged 4 to 15',
       'Parents looking for a safe, structured online Islamic environment',
-      'Students needing holistic Quranic and character development'
+      'Children who need both Qur’an and character development'
     ],
     features: [
       'Qur’an Recitation & Hifz',

@@ -26,7 +26,7 @@ export const Footer: React.FC = () => (
       <div className="grid gap-12 pb-14 lg:grid-cols-12">
         {/* Brand */}
         <div className="space-y-6 lg:col-span-4">
-          <Link to="home" aria-label="Al Quran Hub — home" className="inline-block rounded-xl">
+          <Link to="home" aria-label="Al Quran Hub home" className="inline-block rounded-xl">
             <img
               src="/assets/logo-hub-full.png"
               alt="Al Quran Hub"
@@ -36,7 +36,7 @@ export const Footer: React.FC = () => (
             />
           </Link>
           <p className="max-w-md text-[15px] leading-relaxed text-ink-200">
-            {SITE.tagline}. A Qur’an-focused educational, media and outreach organisation — home of Al Quran Hub Academy,
+            {SITE.tagline}. A Qur’an-focused educational, media and outreach organisation. Home of Al Quran Hub Academy,
             the Annual Qur’an Musabaqah and AL QURAN HUB TV.
           </p>
           <p className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-ink-50 ring-1 ring-inset ring-white/10">

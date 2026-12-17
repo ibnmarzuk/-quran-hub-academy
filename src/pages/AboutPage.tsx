@@ -8,7 +8,7 @@ import { Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton }
 const WHAT_WE_DO = [
   { icon: GraduationCap, title: SITE.academyName, text: 'Structured programmes to learn, memorise, revise and improve your recitation of the Qur’an.' },
   { icon: Trophy, title: 'Annual Qur’an Musabaqah', text: 'Our flagship physical competition celebrating excellence in memorisation and recitation.' },
-  { icon: Video, title: SITE.mediaName, text: 'Our media division — recitations, reciter interviews and coverage of Qur’anic events.' },
+  { icon: Video, title: SITE.mediaName, text: 'Our media division: recitations, reciter interviews and coverage of Qur’anic events.' },
   { icon: Mic, title: 'Webinars & Outreach', text: 'Online webinars, interviews, conferences and community initiatives.' },
 ];
 
@@ -43,8 +43,8 @@ export const AboutPage: React.FC = () => (
           <span className="eyebrow">Who we are</span>
           <h2 className="text-display-md font-medium text-balance">A platform for learning, memorising, reciting and celebrating the Qur’an</h2>
           <p className="lede">
-            Founded on the belief that the Qur’an deserves a central place in our lives and communities, Al Quran Hub creates meaningful
-            opportunities — particularly for children and young people — to develop a lasting connection with the Book of Allah.
+            Founded on the belief that the Qur’an deserves a central place in our lives and communities, Al Quran Hub creates
+            opportunities, especially for children and young people, to build a lasting connection with the Book of Allah.
           </p>
         </div>
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -99,7 +99,7 @@ export const AboutPage: React.FC = () => (
     {/* Milestones */}
     <Section tone="tinted">
       <Container className="space-y-14">
-        <SectionHeader align="center" eyebrow="Our journey" title="Achievements & milestones" />
+        <SectionHeader align="center" eyebrow="Milestones" title="What we have done so far" />
         <ol className="mx-auto max-w-3xl space-y-8 border-l-2 border-gold-500/40 pl-8">
           {MILESTONES.map((m) => (
             <li key={m.title} className="relative space-y-1">
@@ -165,7 +165,7 @@ export const AboutPage: React.FC = () => (
     <Section tone="dark">
       <Container className="relative mx-auto max-w-3xl space-y-7 text-center">
         <span className="eyebrow">{SITE.tagline}</span>
-        <h2 className="text-display-md font-medium text-white text-balance">Be part of our journey</h2>
+        <h2 className="text-display-md font-medium text-white text-balance">Get involved</h2>
         <p className="lede">Learn with the Academy, support our work, or reach out to partner with us.</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <WhatsAppButton variant="gold" size="lg" message="ASSALAMU ALAIKUM, I WOULD LIKE TO LEARN MORE ABOUT AL QURAN HUB.">

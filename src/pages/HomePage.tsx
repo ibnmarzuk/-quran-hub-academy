@@ -36,12 +36,12 @@ const PILLARS = [
   {
     icon: Trophy,
     title: 'Annual Qur’an Musabaqah',
-    text: 'Our flagship physical competition — the maiden edition was held in Ilorin on 25th October 2026.',
+    text: 'Our yearly in-person Qur’an competition. The first edition was held in Ilorin on 25th October 2026.',
   },
   {
     icon: Video,
     title: 'AL QURAN HUB TV',
-    text: 'Our media division — recitations, reciter interviews and coverage of Qur’anic events.',
+    text: 'Our media division: recitations, reciter interviews and coverage of Qur’anic events.',
   },
   {
     icon: Mic,
@@ -76,13 +76,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
           </div>
 
           <p className="lede max-w-xl">
-            Al Quran Hub is a Qur’an-focused educational, media and outreach organisation — home of Al Quran Hub Academy, the Annual
+            Al Quran Hub is a Qur’an-focused educational, media and outreach organisation. Home of Al Quran Hub Academy, the Annual
             Qur’an Musabaqah and AL QURAN HUB TV.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link to="registration" className="btn btn-primary btn-lg">
-              Start your Qur’an journey
+              Enrol now
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link to="academy" className="btn btn-outline btn-lg">
@@ -93,7 +93,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
           <figure className="max-w-md border-l-2 border-gold-500 pl-5">
             <Arabic className="text-left text-2xl text-ink-900">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</Arabic>
             <figcaption className="mt-1 text-sm text-fg-muted">
-              “…and recite the Qur’an with measured recitation.” — Surah Al-Muzzammil 73:4
+              “…and recite the Qur’an with measured recitation.” (Surah Al-Muzzammil 73:4)
             </figcaption>
           </figure>
         </div>
@@ -155,7 +155,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
         <SectionHeader
           eyebrow="What we do"
           title="Raising a generation guided by the Qur’an"
-          description="Making the Qur’an accessible, engaging and an integral part of everyday life — through education, competitions and media."
+          description="Qur’an education, competitions and media."
           action={
             <Link to="about" className="group inline-flex items-center gap-2 font-semibold text-ink-800 hover:text-ink-600">
               About Al Quran Hub <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -183,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
         <SectionHeader
           eyebrow="Academy curriculum"
           title="Our core online programs"
-          description="From Arabic phonetics to complete memorization and Tajweed mastery — structured courses for every age and level."
+          description="Classes for beginners through to Huffāz, for children and adults."
           action={
             <Link to="academy" className="btn btn-primary">
               View all programs <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -302,7 +302,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
           <Badge tone="gold">Ages 4–15</Badge>
           <h2 className="text-display-md font-medium text-balance">A complete Madrasah package for your children</h2>
           <p className="lede">
-            Nurture your child’s faith, character and recitation in a warm, encouraging online classroom with patient, kid-friendly tutors.
+            Qur’an, character and recitation classes for children, taught online by patient tutors.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2">
             {MADRASAH_POINTS.map((p) => (
@@ -339,11 +339,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
     <Section tone="dark" className="mt-16 sm:mt-24">
       <Container className="relative mx-auto max-w-3xl space-y-8 text-center">
         <span className="eyebrow">Registration ongoing</span>
-        <h2 className="text-display-lg font-medium text-white text-balance">Start your Qur’an journey today</h2>
+        <h2 className="text-display-lg font-medium text-white text-balance">Registration is open</h2>
         <p className="lede">
           Join the ongoing <strong className="text-white">3rd Batch Online Group Qur’an Memorization Class</strong> for{' '}
-          <strong className="text-gold-300">₦5,000 per month</strong>, three times weekly — or choose private one-on-one sessions tailored to
-          your availability.
+          <strong className="text-gold-300">₦5,000 per month</strong>, three times weekly, or book private one-on-one classes at a time that
+          suits you.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <WhatsAppButton variant="gold" size="lg" message="READY TO BEGIN">

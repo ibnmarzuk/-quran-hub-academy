@@ -26,8 +26,8 @@ export const AcademyFeature: React.FC<{ tone?: 'plain' | 'tinted' }> = ({ tone =
           <span className="eyebrow">The learning arm of Al Quran Hub</span>
           <h2 className="text-display-md font-medium text-balance">Al Quran Hub Academy</h2>
           <p className="lede">
-            Our online academy delivers structured, live Qur’an education — Qur’an memorization, Murāja’ah, Tajweed, Nuru’l Bayan
-            spelling &amp; recitation, Arabic for beginners and a Full Madrasah Package for children.
+            Live online classes in Qur’an memorisation, Murāja’ah, Tajweed, Nuru’l Bayan spelling &amp; recitation, Arabic for
+            beginners, and a Madrasah package for children.
           </p>
           <p className="inline-flex items-center gap-2 rounded-full bg-ink-900/[0.06] px-4 py-2 text-sm font-semibold text-ink-800">
             <ShieldCheck className="h-4 w-4 text-gold-600" aria-hidden="true" />

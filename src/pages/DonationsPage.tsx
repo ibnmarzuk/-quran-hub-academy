@@ -34,7 +34,7 @@ export const DonationsPage: React.FC = () => (
   <>
     <PageHero
       eyebrow="Support our mission"
-      title="Be part of raising a generation guided by the Qur’an"
+      title="Support Al Quran Hub"
       description="Our education, competitions and media work are sustained by individuals, organisations and well-wishers who share our vision."
     />
 
@@ -100,10 +100,10 @@ export const DonationsPage: React.FC = () => (
       <Container className="relative mx-auto max-w-3xl space-y-7 text-center">
         <span className="eyebrow">Transparency & accountability</span>
         <h2 className="text-display-md font-medium text-white text-balance">
-          Every contribution creates another opportunity to connect with the Qur’an
+          How we handle donations
         </h2>
         <p className="lede">
-          We are committed to responsible management of contributions and transparency in how funds are used.
+          Donations are used for the purposes listed above, and we report on how funds are spent.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <WhatsAppButton variant="gold" size="lg" message="I WANT TO PARTNER WITH AL QURAN HUB">
