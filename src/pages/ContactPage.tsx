@@ -314,25 +314,19 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
               </ul>
             </div>
 
-            <div className="on-dark relative overflow-hidden rounded-3xl bg-ink-900 bg-geometric p-7 shadow-lift sm:p-9">
-              <h2 className="text-2xl font-medium text-white">Official channels</h2>
-              <p className="mt-1 text-ink-100/80">Follow our verified accounts for updates and reminders.</p>
-              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                {SOCIALS.map(({ name, handle, url, icon: Icon }) => (
+            <div className="mt-8">
+              <ul className="flex flex-wrap gap-3 justify-center">
+                {SOCIALS.map(({ name, url, icon: Icon }) => (
                   <li key={name}>
                     <a
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-xl bg-white/[0.06] p-3 ring-1 ring-inset ring-white/10 transition hover:bg-white/10"
+                      aria-label={name}
+                      title={name}
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-400 text-ink-950 shadow-soft ring-1 ring-gold-500/50 transition hover:bg-gold-300 hover:scale-110"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-400 text-ink-950">
-                        <Icon className="h-[18px] w-[18px]" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[15px] font-semibold text-white">{name}</span>
-                        <span className="block truncate text-xs text-ink-200">{handle}</span>
-                      </span>
+                      <Icon className="h-6 w-6" />
                     </a>
                   </li>
                 ))}
