@@ -244,7 +244,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                   <IconTile icon={Phone} />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-muted">WhatsApp &amp; phone</p>
-                    <a href={`https://wa.me/${SITE.phoneDigits}`} target="_blank" rel="noopener noreferrer" className="text-[17px] font-semibold text-ink-900 hover:text-ink-600">
+                    <a href={`https://wa.me/${SITE.phoneDigits}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-[17px] font-semibold text-ink-900 hover:text-ink-600">
                       {SITE.phoneDisplay}
                     </a>
                   </div>
@@ -253,7 +253,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                   <IconTile icon={Mail} />
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-muted">Official email</p>
-                    <a href={`mailto:${SITE.email}`} className="break-all text-[17px] font-semibold text-ink-900 hover:text-ink-600">
+                    <a href={`mailto:${SITE.email}`} className="inline-flex min-h-[44px] items-center break-all text-[17px] font-semibold text-ink-900 hover:text-ink-600">
                       {SITE.email}
                     </a>
                   </div>
