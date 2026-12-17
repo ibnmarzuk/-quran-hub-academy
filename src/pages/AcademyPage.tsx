@@ -5,7 +5,6 @@ import { COURSES } from '../data/courses';
 import { Link } from '../components/Link';
 import { CourseCard } from '../components/CourseCard';
 import { FeaturedHifzBanner } from '../components/FeaturedHifzBanner';
-import { TajweedMasterclassBanner } from '../components/TajweedMasterclassBanner';
 import { Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton } from '../components/ui';
 
 // Fees and durations come from the official Al Quran Hub brief.
@@ -88,9 +87,8 @@ export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }>
     </PageHero>
 
     <Section className="!pb-0">
-      <Container className="space-y-8">
+      <Container>
         <FeaturedHifzBanner />
-        <TajweedMasterclassBanner />
       </Container>
     </Section>
 
