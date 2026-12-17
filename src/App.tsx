@@ -9,10 +9,12 @@ import { HomePage } from './pages/HomePage';
 
 // Secondary pages are code-split; the home page ships in the main bundle for the fastest first paint.
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const AcademyPage = lazy(() => import('./pages/AcademyPage').then((m) => ({ default: m.AcademyPage })));
 const CoursesPage = lazy(() => import('./pages/CoursesPage').then((m) => ({ default: m.CoursesPage })));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const FAQPage = lazy(() => import('./pages/FAQPage').then((m) => ({ default: m.FAQPage })));
+const DonationsPage = lazy(() => import('./pages/DonationsPage').then((m) => ({ default: m.DonationsPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
 
@@ -46,12 +48,14 @@ export const App: React.FC = () => {
           <Suspense fallback={null}>
             {page === 'home' && <HomePage onSelectCourse={setSelectedCourse} />}
             {page === 'about' && <AboutPage />}
+            {page === 'academy' && <AcademyPage />}
             {page === 'courses' && <CoursesPage onSelectCourse={setSelectedCourse} />}
             {page === 'how-it-works' && <HowItWorksPage />}
             {/* Registration and Contact are one page; the entry point only changes the default choice in its dropdown */}
             {page === 'registration' && <ContactPage initialIntent="enrol" />}
             {page === 'contact' && <ContactPage initialIntent="question" />}
             {page === 'faq' && <FAQPage />}
+            {page === 'donate' && <DonationsPage />}
             {page === 'privacy' && <PrivacyPolicyPage />}
             {page === 'terms' && <TermsPage />}
           </Suspense>

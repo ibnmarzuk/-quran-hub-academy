@@ -8,23 +8,27 @@ import { PageRoute } from '../types';
 const ROUTES: PageRoute[] = [
   'home',
   'about',
+  'academy',
   'courses',
   'how-it-works',
   'registration',
   'contact',
   'faq',
+  'donate',
   'privacy',
   'terms',
 ];
 
 export const PAGE_TITLES: Record<PageRoute, string> = {
-  home: 'Raising a Generation Guided by the Qur’an',
+  home: 'Raising a Generation Guided by the Qur\'an',
   about: 'About Us',
+  academy: 'Academy Programs',
   courses: 'Our Programs',
   'how-it-works': 'How Registration Works',
   registration: 'Enrol & Contact',
   contact: 'Enrol & Contact',
   faq: 'Frequently Asked Questions',
+  donate: 'Support Us',
   privacy: 'Privacy Policy',
   terms: 'Terms & Conditions',
 };

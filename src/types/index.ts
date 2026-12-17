@@ -29,13 +29,15 @@ export interface Testimonial {
   course: string;
 }
 
-export type PageRoute = 
+export type PageRoute =
   | 'home'
   | 'about'
+  | 'academy'
   | 'courses'
   | 'how-it-works'
   | 'registration'
   | 'contact'
   | 'faq'
+  | 'donate'
   | 'privacy'
   | 'terms';

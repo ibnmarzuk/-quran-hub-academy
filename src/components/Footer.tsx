@@ -1,6 +1,5 @@
 import React from 'react';
 import { ShieldCheck, Mail, Phone } from 'lucide-react';
-import { Logo } from './Logo';
 import { Link } from './Link';
 import { Container } from './ui';
 import { PageRoute } from '../types';
@@ -9,11 +8,12 @@ import { WhatsAppIcon } from './SocialIcons';
 
 const EXPLORE: { label: string; page: PageRoute }[] = [
   { label: 'About the Academy', page: 'about' },
-  { label: 'Programs', page: 'courses' },
+  { label: 'Academy Programs', page: 'academy' },
+  { label: 'All Programs', page: 'courses' },
   { label: 'How It Works', page: 'how-it-works' },
-  { label: 'Enrol & Contact', page: 'contact' },
 ];
 const SUPPORT: { label: string; page: PageRoute }[] = [
+  { label: 'Support Us', page: 'donate' },
   { label: 'FAQ', page: 'faq' },
   { label: 'Privacy Policy', page: 'privacy' },
   { label: 'Terms & Conditions', page: 'terms' },
@@ -27,8 +27,14 @@ export const Footer: React.FC = () => (
       <div className="grid gap-12 pb-14 lg:grid-cols-12">
         {/* Brand */}
         <div className="space-y-6 lg:col-span-4">
-          <Link to="home" aria-label="AL QURAN HUB ACADEMY — home" className="inline-block rounded-lg">
-            <Logo tone="dark" />
+          <Link to="home" aria-label="Al Quran Hub — home" className="inline-block rounded-xl">
+            <img
+              src="/assets/logo-hub-full.png"
+              alt="Al Quran Hub"
+              width={360}
+              height={276}
+              className="h-24 w-auto rounded-xl shadow-sm ring-1 ring-gold-200/40"
+            />
           </Link>
           <p className="max-w-md text-[15px] leading-relaxed text-ink-200">
             Raising a generation guided by the Qur’an. Home of Al Quran Hub Academy — structured online memorization,
