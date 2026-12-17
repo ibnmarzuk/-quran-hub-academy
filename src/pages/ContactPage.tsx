@@ -262,7 +262,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                   <IconTile icon={WhatsAppIcon} />
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-muted">Registration link</p>
-                    <a href={SITE.registrationUrl} target="_blank" rel="noopener noreferrer" className="break-all text-[17px] font-semibold text-ink-900 hover:text-ink-600">
+                    <a href={SITE.registrationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center break-all text-[17px] font-semibold text-ink-900 hover:text-ink-600">
                       {SITE.registrationUrl.replace('https://', '')}
                     </a>
                   </div>

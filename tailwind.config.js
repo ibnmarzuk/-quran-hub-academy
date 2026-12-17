@@ -52,8 +52,8 @@ export default {
       },
       fontSize: {
         // Fluid display sizes for headings
-        'display-xl': ['clamp(2.35rem, 1.5rem + 2.7vw, 3.6rem)', { lineHeight: '1.04', letterSpacing: '-0.02em' }],
-        'display-lg': ['clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+        'display-xl': ['clamp(2rem, 1.3rem + 3vw, 3.6rem)', { lineHeight: '1.04', letterSpacing: '-0.02em' }],
+        'display-lg': ['clamp(1.85rem, 1.3rem + 2.6vw, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
         'display-md': ['clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
       },
       boxShadow: {
