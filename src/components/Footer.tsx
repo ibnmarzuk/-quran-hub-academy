@@ -27,8 +27,8 @@ export const Footer: React.FC = () => (
         {/* Brand */}
         <div className="space-y-6 lg:col-span-4">
           <Link to="home" aria-label="Al Quran Hub home" className="inline-block rounded-xl">
-            {/* One-colour gold version of the header logo, readable on the dark green footer */}
-            <img src="/assets/logo-hub-light.png" alt="Al Quran Hub" width={332} height={236} className="h-24 w-auto" />
+            {/* Header logo recoloured for the dark footer: gold kept, the dark book and text lightened, no background */}
+            <img src="/assets/logo-hub-footer.png" alt="Al Quran Hub" width={332} height={236} className="h-24 w-auto" />
           </Link>
           <p className="max-w-md text-[15px] leading-relaxed text-ink-200">
             {SITE.tagline}. A Qur’an-focused educational, media and outreach organisation. Home of Al Quran Hub Academy,
