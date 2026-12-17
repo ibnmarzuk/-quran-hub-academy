@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, BookOpen, Trophy, Video, Library, Building2, HeartHandshake, Landmark, Mail } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, BookOpen, Trophy, Video, Library, Building2, HeartHandshake, Landmark, Mail, Copy, Check } from 'lucide-react';
 import { SITE } from '../data/site';
 import { Link } from '../components/Link';
 import { Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton } from '../components/ui';
@@ -27,8 +27,64 @@ const WAYS = [
 const BANK = [
   { label: 'Account name', value: 'A.Q Hub Educational Services' },
   { label: 'Bank', value: 'TAJ Bank' },
-  { label: 'Account number', value: '0014158846' },
+  { label: 'Account number', value: '0014158846', copyable: true },
 ];
+
+/** Copies text to the clipboard, falling back to a hidden textarea where the Clipboard API is unavailable. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const el = document.createElement('textarea');
+    el.value = text;
+    el.setAttribute('readonly', '');
+    el.style.position = 'fixed';
+    el.style.opacity = '0';
+    document.body.appendChild(el);
+    el.select();
+    const ok = document.execCommand('copy');
+    el.remove();
+    return ok;
+  }
+}
+
+/** Selects the text of an element so the visitor can copy it by hand. */
+function selectText(id: string): void {
+  const el = document.getElementById(id);
+  const sel = window.getSelection();
+  if (!el || !sel) return;
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+const CopyButton: React.FC<{ value: string; label: string; targetId: string }> = ({ value, label, targetId }) => {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'selected'>('idle');
+  const copied = status === 'copied';
+  const onClick = async () => {
+    if (await copyText(value)) {
+      setStatus('copied');
+    } else {
+      // Clipboard blocked: highlight the number so it can be copied manually.
+      selectText(targetId);
+      setStatus('selected');
+    }
+    setTimeout(() => setStatus('idle'), 2500);
+  };
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={copied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
+      className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-ink-900/15 bg-white px-4 text-sm font-semibold text-ink-800 transition hover:border-ink-900/40"
+    >
+      {copied ? <Check className="h-4 w-4 text-green-700" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+      <span aria-live="polite">{copied ? 'Copied' : status === 'selected' ? 'Selected' : 'Copy'}</span>
+    </button>
+  );
+};
 
 export const DonationsPage: React.FC = () => (
   <>
@@ -78,9 +134,17 @@ export const DonationsPage: React.FC = () => (
           </div>
           <dl className="space-y-4">
             {BANK.map((row) => (
-              <div key={row.label} className="border-b border-ink-900/10 pb-3 last:border-0 last:pb-0">
-                <dt className="text-sm text-fg-muted">{row.label}</dt>
-                <dd className="font-semibold text-ink-900">{row.value}</dd>
+              <div key={row.label} className="flex items-center justify-between gap-3 border-b border-ink-900/10 pb-3 last:border-0 last:pb-0">
+                <div className="min-w-0">
+                  <dt className="text-sm text-fg-muted">{row.label}</dt>
+                  <dd
+                    id={row.copyable ? 'account-number' : undefined}
+                    className={`font-semibold text-ink-900 ${row.copyable ? 'select-all text-xl tracking-wider tabular-nums' : ''}`}
+                  >
+                    {row.value}
+                  </dd>
+                </div>
+                {row.copyable && <CopyButton value={row.value} label={row.label} targetId="account-number" />}
               </div>
             ))}
           </dl>
