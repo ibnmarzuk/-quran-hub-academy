@@ -13,13 +13,13 @@ export const LogoMark: React.FC<{ className?: string }> = ({ className = 'h-11 w
   </span>
 );
 
-/** Site-wide brand: the official Al Quran Hub logo, exactly as supplied. */
+/** Site-wide brand: the official Al Quran Hub logo with its beige plaque removed. */
 export const Logo: React.FC<LogoProps> = ({ className = '' }) => (
   <img
-    src="/assets/logo-hub-full.png"
+    src="/assets/logo-hub-transparent.png"
     alt="Al Quran Hub"
-    width={360}
-    height={276}
-    className={`h-16 w-auto rounded-lg shadow-sm ring-1 ring-gold-200/50 sm:h-[72px] ${className}`}
+    width={332}
+    height={236}
+    className={`h-14 w-auto sm:h-16 ${className}`}
   />
 );
