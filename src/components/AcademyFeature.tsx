@@ -14,7 +14,7 @@ export const AcademyFeature: React.FC<{ tone?: 'plain' | 'tinted' }> = ({ tone =
       <div className="card grid overflow-hidden lg:grid-cols-12">
         <div className="flex items-center justify-center bg-plaque p-10 sm:p-14 lg:col-span-4">
           <img
-            src="/assets/logo-academy.png"
+            src="/assets/logo-academy.svg"
             alt="Al Quran Hub Academy logo"
             width={387}
             height={312}

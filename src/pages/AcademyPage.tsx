@@ -78,11 +78,11 @@ export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }>
       description="The educational arm of Al Quran Hub — structured, guided Qur’anic learning to improve your recitation, memorise the Qur’an and strengthen your memorisation."
     >
       <img
-        src="/assets/logo-academy.png"
+        src="/assets/logo-academy.svg"
         alt="Al Quran Hub Academy"
         width={387}
         height={312}
-        className="h-24 w-auto rounded-xl shadow-sm ring-1 ring-gold-200/40 sm:h-28"
+        className="h-36 w-auto rounded-xl shadow-sm ring-1 ring-gold-200/40 sm:h-44"
       />
     </PageHero>
 

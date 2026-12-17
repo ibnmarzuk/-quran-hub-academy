@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387 312" role="img" aria-labelledby="t">
+  <title id="t">Al Quran Hub Academy</title>
+  <!-- Vector redraw of the Al Quran Hub Academy logo (original raster: logo-academy.png). -->
+  <rect width="387" height="312" fill="#E4C67D"/>
+
+  <!-- Crescent and star -->
+  <path d="M203 37 a15 15 0 1 0 6 26 a12 12 0 1 1 -6 -26 z" fill="#1F8A3C"/>
+  <circle cx="205" cy="46" r="3" fill="#D9531E"/>
+
+  <!-- Dome formed by two leaves -->
+  <path d="M195 70 C150 84 112 112 108 154 C126 126 162 102 196 84 Z" fill="#1F8A3C"/>
+  <path d="M199 70 C244 84 282 112 286 154 C268 126 232 102 198 84 Z" fill="#1F8A3C"/>
+
+  <!-- Wordmark -->
+  <text x="193.5" y="194" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs"
+        font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" fill="#D2651E">AL QURAN HUB ACADEMY</text>
+
+  <!-- Open book on a rehal -->
+  <path d="M100 210 L197 252 L294 210" fill="none" stroke="#4A3626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 206 Q170 212 197 236 Q224 212 254 206 L250 214 Q224 220 197 245 Q170 220 144 214 Z" fill="#E06A1E"/>
+
+  <!-- Base arcs -->
+  <path d="M33 287 Q197 232 361 287 Q197 244 33 287 Z" fill="#5A3A1E"/>
+  <path d="M132 273 Q197 262 262 273" fill="none" stroke="#D2771E" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
