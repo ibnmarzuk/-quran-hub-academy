@@ -1,6 +1,11 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Users, User, RotateCcw, MessageSquare, ScrollText, Check } from 'lucide-react';
+import { Course } from '../types';
+import { COURSES } from '../data/courses';
 import { Link } from '../components/Link';
+import { CourseCard } from '../components/CourseCard';
+import { FeaturedHifzBanner } from '../components/FeaturedHifzBanner';
+import { TajweedMasterclassBanner } from '../components/TajweedMasterclassBanner';
 import { Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton } from '../components/ui';
 
 // Fees and durations come from the official Al Quran Hub brief.
@@ -63,7 +68,10 @@ const APPROACH = [
   'Progress reports for students and parents',
 ];
 
-export const AcademyPage: React.FC = () => (
+// Classes offered by the academy that sit outside the six core programmes above.
+const MORE_CLASSES = COURSES.filter((c) => c.id === 'arabbiyyah' || c.id === 'children-madrasah');
+
+export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }> = ({ onSelectCourse }) => (
   <>
     <PageHero
       eyebrow="Learn. Memorise. Revise. Grow."
@@ -78,6 +86,13 @@ export const AcademyPage: React.FC = () => (
         className="h-24 w-auto rounded-xl shadow-sm ring-1 ring-gold-200/40 sm:h-28"
       />
     </PageHero>
+
+    <Section className="!pb-0">
+      <Container className="space-y-8">
+        <FeaturedHifzBanner />
+        <TajweedMasterclassBanner />
+      </Container>
+    </Section>
 
     <Section>
       <Container className="space-y-16">
@@ -109,6 +124,15 @@ export const AcademyPage: React.FC = () => (
               )}
             </div>
           ))}
+        </div>
+
+        <div className="border-t border-ink-900/10 pt-16">
+          <SectionHeader align="center" eyebrow="Also available" title="Arabic & children’s classes" />
+          <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
+            {MORE_CLASSES.map((course) => (
+              <CourseCard key={course.id} course={course} onSelectCourse={onSelectCourse} />
+            ))}
+          </div>
         </div>
 
         <div className="border-t border-ink-900/10 pt-16">

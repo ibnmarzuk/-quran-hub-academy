@@ -34,7 +34,7 @@ export const AcademyFeature: React.FC<{ tone?: 'plain' | 'tinted' }> = ({ tone =
             Registered · RC Number {SITE.rc}
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Link to="courses" className="btn btn-primary">
+            <Link to="academy" className="btn btn-primary">
               Explore academy programs <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link to="registration" className="btn btn-outline">

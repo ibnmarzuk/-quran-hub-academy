@@ -82,7 +82,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
               Start your Qur’an journey
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
-            <Link to="courses" className="btn btn-outline btn-lg">
+            <Link to="academy" className="btn btn-outline btn-lg">
               Explore programs
             </Link>
           </div>
@@ -182,7 +182,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
           title="Our core online programs"
           description="From Arabic phonetics to complete memorization and Tajweed mastery — structured courses for every age and level."
           action={
-            <Link to="courses" className="btn btn-primary">
+            <Link to="academy" className="btn btn-primary">
               View all programs <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           }

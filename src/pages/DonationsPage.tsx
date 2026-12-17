@@ -25,9 +25,9 @@ const WAYS = [
 ];
 
 const BANK = [
-  { label: 'Account name', value: 'A.Q Hub Educational Services Limited' },
-  { label: 'Bank', value: 'TAJBank' },
-  { label: 'Account number', value: 'Available on request — contact us' },
+  { label: 'Account name', value: 'A.Q Hub Educational Services' },
+  { label: 'Bank', value: 'TAJ Bank' },
+  { label: 'Account number', value: '0014158846' },
 ];
 
 export const DonationsPage: React.FC = () => (

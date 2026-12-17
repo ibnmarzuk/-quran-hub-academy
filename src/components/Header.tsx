@@ -9,7 +9,6 @@ const NAV_LINKS: { label: string; page: PageRoute }[] = [
   { label: 'Home', page: 'home' },
   { label: 'About', page: 'about' },
   { label: 'Academy', page: 'academy' },
-  { label: 'Programs', page: 'courses' },
   { label: 'Support', page: 'donate' },
   { label: 'Contact', page: 'contact' },
 ];

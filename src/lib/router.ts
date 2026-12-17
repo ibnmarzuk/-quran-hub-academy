@@ -9,7 +9,6 @@ const ROUTES: PageRoute[] = [
   'home',
   'about',
   'academy',
-  'courses',
   'how-it-works',
   'registration',
   'contact',
@@ -23,7 +22,6 @@ export const PAGE_TITLES: Record<PageRoute, string> = {
   home: 'Raising a Generation Guided by the Qur\'an',
   about: 'About Us',
   academy: 'Academy Programs',
-  courses: 'Our Programs',
   'how-it-works': 'How Registration Works',
   registration: 'Enrol',
   contact: 'Contact',
@@ -36,7 +34,9 @@ export const PAGE_TITLES: Record<PageRoute, string> = {
 export const hrefFor = (page: PageRoute): string => (page === 'home' ? '#/' : `#/${page}`);
 
 function parse(): PageRoute {
-  const slug = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+  let slug = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+  // The old Programs page was merged into Academy; keep shared links working.
+  if (slug === 'courses') slug = 'academy';
   return (ROUTES as string[]).includes(slug) ? (slug as PageRoute) : 'home';
 }
 

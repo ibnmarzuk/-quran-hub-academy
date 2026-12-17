@@ -33,7 +33,6 @@ export type PageRoute =
   | 'home'
   | 'about'
   | 'academy'
-  | 'courses'
   | 'how-it-works'
   | 'registration'
   | 'contact'

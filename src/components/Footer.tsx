@@ -9,7 +9,6 @@ import { WhatsAppIcon } from './SocialIcons';
 const EXPLORE: { label: string; page: PageRoute }[] = [
   { label: 'About the Academy', page: 'about' },
   { label: 'Academy Programs', page: 'academy' },
-  { label: 'All Programs', page: 'courses' },
   { label: 'How It Works', page: 'how-it-works' },
 ];
 const SUPPORT: { label: string; page: PageRoute }[] = [

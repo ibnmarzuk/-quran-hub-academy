@@ -151,7 +151,7 @@ export const AboutPage: React.FC = () => (
           <WhatsAppButton variant="gold" size="lg" message="I WANT TO ENROL">
             Start on WhatsApp
           </WhatsAppButton>
-          <Link to="courses" className="btn btn-outline-light btn-lg">
+          <Link to="academy" className="btn btn-outline-light btn-lg">
             View programs <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
         </div>
