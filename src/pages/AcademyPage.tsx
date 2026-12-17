@@ -28,14 +28,14 @@ const PROGRAMS = [
     icon: RotateCcw,
     title: 'Murāja’ah (Revision Classes)',
     price: '₦10,000 / month',
-    description: 'For those who have memorised part or all of the Qur’an — focused on retention, accuracy, correction and consistency.',
+    description: 'For those who have memorised part or all of the Qur’an. Focused on retention, accuracy, correction and consistency.',
   },
   {
     id: 'spelling-recitation',
     icon: BookOpen,
     title: 'Qur’an Spelling & Recitation Masterclass',
     price: '₦25,000 / month',
-    description: 'For learners who cannot yet read fluently — Arabic letters, pronunciation and reading, building up to proper recitation.',
+    description: 'For learners who cannot yet read fluently: Arabic letters, pronunciation and reading, building up to proper recitation.',
   },
   {
     id: 'tajweed',
@@ -43,7 +43,7 @@ const PROGRAMS = [
     title: 'Tajweed Programme',
     price: '3 months',
     note: 'New batches announced periodically',
-    description: 'Understand and apply the rules of Tajweed — Makharij al-Huruf, Sifat al-Huruf and other essential rules.',
+    description: 'Understand and apply the rules of Tajweed: Makharij al-Huruf, Sifat al-Huruf and other essential rules.',
   },
   {
     id: 'mutun',
@@ -75,7 +75,7 @@ export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }>
     <PageHero
       eyebrow="Learn. Memorise. Revise. Grow."
       title="Al Quran Hub Academy"
-      description="The educational arm of Al Quran Hub — structured, guided Qur’anic learning to improve your recitation, memorise the Qur’an and strengthen your memorisation."
+      description="The educational arm of Al Quran Hub. Improve your recitation, memorise the Qur’an, or revise what you have memorised."
     >
       <img
         src="/assets/logo-academy.png"
@@ -153,7 +153,7 @@ export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }>
 
     <Section tone="dark">
       <Container className="relative mx-auto max-w-3xl space-y-7 text-center">
-        <span className="eyebrow">Ready to begin?</span>
+        <span className="eyebrow">Enrol</span>
         <h2 className="text-display-md font-medium text-white text-balance">Join Al Quran Hub Academy today</h2>
         <p className="lede">Not sure which programme is right for you? Send us a message and we’ll help you choose.</p>
         <div className="flex flex-wrap items-center justify-center gap-3">

@@ -7,7 +7,7 @@ const STEPS = [
   {
     icon: FileText,
     title: 'Choose your program',
-    text: 'Explore the programs and choose the path that suits your goals — Qur’an Memorization, Murāja’ah, Tajweed, Spelling & Recitation, Arabbiyyah or the Children’s Madrasah.',
+    text: 'Explore the programs and choose the path that suits your goals: Qur’an Memorization, Murāja’ah, Tajweed, Spelling & Recitation, Arabbiyyah or the Children’s Madrasah.',
   },
   {
     icon: MessageCircle,
@@ -21,8 +21,8 @@ const STEPS = [
   },
   {
     icon: Video,
-    title: 'Begin your learning journey',
-    text: 'Once everything is confirmed, join your classes and begin growing with the Qur’an.',
+    title: 'Start classes',
+    text: 'Once everything is confirmed, join your classes.',
   },
 ];
 

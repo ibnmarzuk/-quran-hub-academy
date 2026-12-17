@@ -46,13 +46,13 @@ const INTENTS: Record<Intent, IntentConfig> = {
   },
   tajweed: {
     label: 'Register for the Tajweed Programme',
-    hint: '3-month programme · new batches are announced periodically — register your interest and we’ll contact you when the next batch opens.',
+    hint: '3-month programme · new batches are announced periodically. Register your interest and we’ll contact you when the next batch opens.',
     opening: 'I WANT TO REGISTER FOR THE TAJWEED PROGRAMME',
     submit: 'Send',
   },
   private: {
     label: 'Request a private 1-on-1 class',
-    hint: 'Individual Qur’an Memorisation is ₦20,000 per month — personalised pacing on a schedule that fits your availability.',
+    hint: 'Individual Qur’an Memorisation is ₦20,000 per month, at a time that suits you.',
     opening: 'I WANT A PRIVATE 1-ON-1 CLASS.',
     program: true,
     studentType: true,
@@ -60,7 +60,7 @@ const INTENTS: Record<Intent, IntentConfig> = {
   },
   question: {
     label: 'Ask a question',
-    hint: 'Schedules, fees, class setup, the Musabaqah, partnerships — ask us anything.',
+    hint: 'Schedules, fees, class setup, the Musabaqah or partnerships.',
     opening: 'Assalamu Alaikum, I have a question about Al Quran Hub.',
     messageRequired: true,
     submit: 'Send via WhatsApp',
@@ -102,7 +102,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
       <PageHero
         eyebrow="Contact"
         title="How can we help you today?"
-        description="Tell us what you’d like to do and send the form — our team will get back to you by email or WhatsApp."
+        description="Tell us what you’d like to do and send the form. Our team will get back to you by email or WhatsApp."
       />
 
       <Section>
@@ -204,7 +204,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
                       <label htmlFor="c-age" className="field-label">
                         Child’s age
                       </label>
-                      <input id="c-age" name="childAge" type="number" min={4} max={15} inputMode="numeric" placeholder="4 – 15" value={form.childAge} onChange={set('childAge')} className="field" />
+                      <input id="c-age" name="childAge" type="number" min={4} max={15} inputMode="numeric" placeholder="4 to 15" value={form.childAge} onChange={set('childAge')} className="field" />
                     </div>
                   )}
                 </div>

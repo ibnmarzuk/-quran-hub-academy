@@ -53,7 +53,7 @@ export const CAROUSEL_ITEMS = [
     id: '3',
     image: '/assets/children_madrasah.png',
     title: 'Tajweed Programme',
-    description: '3-month programme on the rules of Tajweed — new batches announced periodically',
+    description: '3-month programme on the rules of Tajweed. New batches are announced periodically.',
   },
 ] as const;
 
@@ -61,7 +61,7 @@ export const YOUTUBE_VIDEOS = [
   {
     id: '7reB-h26WhU',
     title: 'Beautiful Quran Recitation - Muhammad Jibril',
-    description: 'Soul-stirring Quranic recitation at the National Musabaqah',
+    description: 'Recitation at the National Musabaqah',
   },
   {
     id: 's_87E9S261M',

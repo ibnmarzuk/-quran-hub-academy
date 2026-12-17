@@ -42,7 +42,7 @@ export const Header: React.FC<{ currentPage: PageRoute }> = ({ currentPage }) =>
         }`}
       >
         <Container className="flex h-20 items-center sm:h-[88px] justify-between gap-6">
-          <Link to="home" aria-label="AL QURAN HUB ACADEMY — home" className="rounded-lg">
+          <Link to="home" aria-label="Al Quran Hub home" className="rounded-lg">
             <Logo />
           </Link>
 
