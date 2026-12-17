@@ -6,7 +6,7 @@ import { SITE, SOCIALS } from '../data/site';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { Container, IconTile, PageHero, Section } from '../components/ui';
 
-type Intent = 'enrol' | 'child' | 'hifz' | 'masterclass' | 'private' | 'question';
+type Intent = 'enrol' | 'child' | 'hifz' | 'tajweed' | 'private' | 'question';
 
 interface IntentConfig {
   label: string;
@@ -44,15 +44,15 @@ const INTENTS: Record<Intent, IntentConfig> = {
     opening: 'I WANT TO JOIN - 3rd Batch Online Group Qur’an Memorization Class',
     submit: 'Join the 3rd Batch on WhatsApp',
   },
-  masterclass: {
-    label: 'Join the 2-Month Tajweed Masterclass',
-    hint: 'Early bird ₦10,000 (first 20 students) · late registration ₦15,000 (last 10) · 30 slots in total.',
-    opening: 'I WANT TO REGISTER FOR THE 2-MONTH TAJWEED MASTERCLASS',
-    submit: 'Register on WhatsApp',
+  tajweed: {
+    label: 'Register for the Tajweed Programme',
+    hint: '3-month programme · new batches are announced periodically — register your interest and we’ll contact you when the next batch opens.',
+    opening: 'I WANT TO REGISTER FOR THE TAJWEED PROGRAMME',
+    submit: 'Send',
   },
   private: {
     label: 'Request a private 1-on-1 class',
-    hint: 'Personalised pacing on a schedule that fits your availability.',
+    hint: 'Individual Qur’an Memorisation is ₦20,000 per month — personalised pacing on a schedule that fits your availability.',
     opening: 'I WANT A PRIVATE 1-ON-1 CLASS.',
     program: true,
     studentType: true,
@@ -60,14 +60,14 @@ const INTENTS: Record<Intent, IntentConfig> = {
   },
   question: {
     label: 'Ask a question',
-    hint: 'Schedules, fees, class setup or course selection — ask us anything.',
-    opening: 'Assalamu Alaikum, I have a question about Al Quran Hub Academy.',
+    hint: 'Schedules, fees, class setup, the Musabaqah, partnerships — ask us anything.',
+    opening: 'Assalamu Alaikum, I have a question about Al Quran Hub.',
     messageRequired: true,
     submit: 'Send via WhatsApp',
   },
 };
 
-const INTENT_ORDER: Intent[] = ['enrol', 'child', 'hifz', 'masterclass', 'private', 'question'];
+const INTENT_ORDER: Intent[] = ['enrol', 'child', 'hifz', 'tajweed', 'private', 'question'];
 
 export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialIntent = 'question' }) => {
   const [state, handleSubmit] = useForm('xpprrgbb');

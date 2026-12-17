@@ -4,7 +4,7 @@ import { Container, PageHero, Section } from '../components/ui';
 
 export const PrivacyPolicyPage: React.FC = () => (
   <>
-    <PageHero eyebrow="Legal" title="Privacy Policy" description={`Last updated: August 2026 · ${SITE.name} (RC Number: ${SITE.rc})`} />
+    <PageHero eyebrow="Legal" title="Privacy Policy" description={`Last updated: August 2026 · ${SITE.name} · ${SITE.officialName} (RC ${SITE.rc})`} />
     <Section>
       <Container className="prose-legal mx-auto max-w-3xl">
         <h2 className="!mt-0">1. Information collection</h2>

@@ -22,6 +22,7 @@ export const COURSES: Course[] = [
       'Available in 1-on-1 private or group formats'
     ],
     scheduleDetails: '3 days per week (Flexible session timing negotiated upon enrollment)',
+    price: 'Group ₦5,000 / month · Individual ₦20,000 / month',
     materialsUsed: 'Holy Qur’an (Madani / Tajweed Mushaf)',
     badge: 'Popular',
     isFeatured: true
@@ -46,11 +47,12 @@ export const COURSES: Course[] = [
       'Mistake logging & targeted review'
     ],
     scheduleDetails: 'Flexible weekly sessions tailored to student capacity',
+    price: '₦10,000 / month',
     materialsUsed: 'Standard Mushaf & Murāja’ah Tracking Sheet'
   },
   {
     id: 'spelling-recitation',
-    title: 'Qur’an Spelling & Recitation Class',
+    title: 'Qur’an Spelling & Recitation Masterclass',
     subtitle: 'Utilizing the Nuru’l Bayan Methodology',
     category: 'recitation',
     format: 'Group & Individual',
@@ -68,16 +70,17 @@ export const COURSES: Course[] = [
       'Smooth transition to direct Mushaf reading'
     ],
     scheduleDetails: '3 days per week',
+    price: '₦25,000 / month',
     materialsUsed: 'Nuru’l Bayan Book & Audio Practice Guides'
   },
   {
     id: 'tajweed',
-    title: 'Tajweed Class',
-    subtitle: 'Interactive Group Learning',
+    title: 'Tajweed Programme',
+    subtitle: '3-Month Programme · New Batches Announced Periodically',
     category: 'tajweed',
     format: 'Group',
     description: 'An interactive group class teaching the essential rules of Tajweed to help students recite the Qur’an correctly and beautifully.',
-    longDescription: 'Reciting the Qur’an with proper Tajweed is an obligation for every Muslim. This class covers rules such as Noon Sakinah, Meem Sakinah, Madd rules, stopping and starting (Waqf and Ibtidā’), and articulation points in a clear, practical manner.',
+    longDescription: 'Reciting the Qur’an with proper Tajweed is an obligation for every Muslim. This 3-month programme covers the correct pronunciation of Arabic letters, articulation points (Makhārij al-Ḥurūf), characteristics of letters (Ṣifāt al-Ḥurūf) and other essential Tajweed rules, with practical application throughout.',
     targetAudience: [
       'Reciters who can read Arabic but lack Tajweed rules knowledge',
       'Students wanting to refine their voice and accuracy',
@@ -89,7 +92,7 @@ export const COURSES: Course[] = [
       'Comprehensive rule breakdowns',
       'Group interaction and constructive feedback'
     ],
-    scheduleDetails: 'Regular scheduled group sessions',
+    scheduleDetails: '3 months — new batches announced periodically',
     materialsUsed: 'Tajweed Manuals & Practice Worksheets'
   },
   {
@@ -151,26 +154,4 @@ export const FEATURED_HIFZ_PROGRAM = {
   status: 'Registration Ongoing',
   instruction: 'Send a WhatsApp message with “I WANT TO JOIN” and we’ll guide you from there.',
   whatsappText: 'I WANT TO JOIN - 3rd Batch Online Group Qur’an Memorization Class'
-};
-
-export const TAJWEED_MASTERCLASS = {
-  title: '2-Month Tajweed Masterclass',
-  subtitle: 'Learn Tajweed the correct way, from Theory to Practical Application',
-  edition: '1st Edition Special Offer',
-  textbook: 'Memorization & Explanation of Tuhfatul Atfal',
-  earlyBird: '₦10,000 (First 20 Students)',
-  lateRegistration: '₦15,000 (Last 10 Students)',
-  slotsLimit: 'Only 30 Slots Available',
-  platform: 'Telegram',
-  duration: '2 Months',
-  level: 'Beginner to Intermediate',
-  benefits: [
-    'Memorization of all lines from Tuhfatul Atfal',
-    'Simple and detailed explanation of Tuhfatul Atfal',
-    'Practical Tajweed application',
-    'Live interactive classes & recorded sessions available',
-    'Weekly assessments & final examination after the class',
-    'Certificate upon successful completion'
-  ],
-  whatsappText: 'I WANT TO REGISTER FOR THE 2-MONTH TAJWEED MASTERCLASS'
 };

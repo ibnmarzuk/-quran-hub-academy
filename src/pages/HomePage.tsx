@@ -1,7 +1,9 @@
 import React from 'react';
 import {
   ArrowRight,
-  BookOpen,
+  GraduationCap,
+  Mic,
+  Trophy,
   Check,
   HelpCircle,
   MessageCircle,
@@ -24,26 +26,27 @@ interface HomePageProps {
   onSelectCourse: (course: Course) => void;
 }
 
+// What Al Quran Hub does, per the official brief.
 const PILLARS = [
   {
-    icon: BookOpen,
-    title: 'Structured methodology',
-    text: 'A Nuru’l Bayan foundation, systematic Tajweed rules and manageable Hifz targets.',
+    icon: GraduationCap,
+    title: 'Al Quran Hub Academy',
+    text: 'Structured programmes to learn, memorise, revise and improve your recitation of the Qur’an.',
+  },
+  {
+    icon: Trophy,
+    title: 'Annual Qur’an Musabaqah',
+    text: 'Our flagship physical competition — the maiden edition was held in Ilorin on 25th October 2026.',
   },
   {
     icon: Video,
-    title: '100% live instruction',
-    text: 'Interactive sessions on Google Meet, Zoom and Telegram with real-time teacher feedback.',
+    title: 'AL QURAN HUB TV',
+    text: 'Our media division — recitations, reciter interviews and coverage of Qur’anic events.',
   },
   {
-    icon: Users,
-    title: 'Small groups & 1-on-1',
-    text: 'Up to 20 students per group, or personalised private tutoring around your schedule.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Registered & accountable',
-    text: `A registered institution — RC Number ${SITE.rc} — with transparent administration.`,
+    icon: Mic,
+    title: 'Webinars & outreach',
+    text: 'Online webinars, interviews, conferences and community initiatives.',
   },
 ];
 
@@ -73,8 +76,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
           </div>
 
           <p className="lede max-w-xl">
-            Structured online Qur’an learning in memorization, Tajweed, Murāja’ah, recitation, Arabic and children’s Islamic education —
-            taught live by qualified tutors.
+            Al Quran Hub is a Qur’an-focused educational, media and outreach organisation — home of Al Quran Hub Academy, the Annual
+            Qur’an Musabaqah and AL QURAN HUB TV.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -129,9 +132,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
       <Container>
         <dl className="grid grid-cols-2 divide-ink-900/10 py-8 lg:grid-cols-4 lg:divide-x">
           {[
-            { k: '6', v: 'Core programs' },
-            { k: '4–15', v: 'Children’s madrasah ages' },
-            { k: '20', v: 'Max students per group' },
+            { k: '2024', v: 'Established' },
+            { k: '6', v: 'Academy programmes' },
+            { k: '40', v: 'Ramadan competition participants' },
             { k: SITE.rc, v: 'Registered · RC Number' },
           ].map((s) => (
             <div key={s.v} className="px-4 py-3 text-center sm:px-8">
@@ -150,12 +153,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
     <Section>
       <Container className="space-y-14">
         <SectionHeader
-          eyebrow="Why Al Quran Hub"
+          eyebrow="What we do"
           title="Raising a generation guided by the Qur’an"
-          description="An online institution dedicated to accessible, structured and authentic Islamic learning for students around the world."
+          description="Making the Qur’an accessible, engaging and an integral part of everyday life — through education, competitions and media."
           action={
             <Link to="about" className="group inline-flex items-center gap-2 font-semibold text-ink-800 hover:text-ink-600">
-              About the academy <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              About Al Quran Hub <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           }
         />
@@ -234,9 +237,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
     <Section>
       <Container>
         <SectionHeader
-          eyebrow="From our YouTube channel"
-          title="Learn from our library"
-          description="Watch selected videos on Tajweed, Qur'an memorization, Arabic, and student success stories."
+          eyebrow="AL QURAN HUB TV"
+          title="Recitations from our media division"
+          description="Showcasing talented reciters and Qur’an competitions from across Nigeria."
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {YOUTUBE_VIDEOS.slice(0, 5).map((video) => (

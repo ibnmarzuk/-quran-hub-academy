@@ -82,6 +82,7 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose }) => 
             {course.title}
           </h2>
           {course.subtitle && <p className="mt-2 text-lg text-gold-300">{course.subtitle}</p>}
+          {course.price && <p className="mt-3 text-lg font-semibold text-white">{course.price}</p>}
         </div>
 
         <div className="overflow-y-auto px-6 py-8 sm:px-10">

@@ -26,6 +26,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onSelectCourse }
       {course.subtitle && <p className="mt-1 text-[15px] text-fg-muted">{course.subtitle}</p>}
 
       <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">{course.description}</p>
+      {course.price && <p className="mt-4 font-semibold text-gold-600">{course.price}</p>}
 
       <ul className="mt-5 space-y-2.5 border-t border-ink-900/10 pt-5">
         {course.features.slice(0, 4).map((feature) => (

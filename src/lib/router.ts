@@ -21,7 +21,7 @@ const ROUTES: PageRoute[] = [
 export const PAGE_TITLES: Record<PageRoute, string> = {
   home: 'Raising a Generation Guided by the Qur\'an',
   about: 'About Us',
-  academy: 'Academy Programs',
+  academy: 'Al Quran Hub Academy',
   'how-it-works': 'How Registration Works',
   registration: 'Enrol',
   contact: 'Contact',
@@ -59,8 +59,8 @@ export function useRouteEffects(page: PageRoute, mainId: string): void {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     document.title =
       page === 'home'
-        ? `AL QURAN HUB ACADEMY | ${PAGE_TITLES.home}`
-        : `${PAGE_TITLES[page]} | AL QURAN HUB ACADEMY`;
+        ? `AL QURAN HUB | ${PAGE_TITLES.home}`
+        : `${PAGE_TITLES[page]} | AL QURAN HUB`;
   }, [page]);
 
   const isFirstRender = useRef(true);

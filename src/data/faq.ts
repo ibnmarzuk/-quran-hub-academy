@@ -4,8 +4,8 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: '1',
     category: 'General',
-    question: 'What is AL QURAN HUB ACADEMY?',
-    answer: 'AL QURAN HUB ACADEMY (RC Number: 8936505) is an online Quran learning institution dedicated to raising a generation guided by the Qur’an. We provide structured online programs in Qur’an Memorization (Hifz), Murāja’ah, Tajweed, Nuru’l Bayan spelling & recitation, Arabic, and a comprehensive Children’s Madrasah package.'
+    question: 'What is Al Quran Hub Academy?',
+    answer: 'Al Quran Hub Academy is the educational arm of Al Quran Hub — a Qur’an-focused educational, media and outreach organisation established on 19th December 2024. Al Quran Hub operates under its registered legal entity, A.Q Hub Educational Services Limited (CAC, RC 8936505). The Academy offers Group and Individual Qur’an Memorisation, Murāja’ah, the Qur’an Spelling & Recitation Masterclass, the Tajweed Programme, Arabic and a Children’s Madrasah package.'
   },
   {
     id: '2',
@@ -17,13 +17,13 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: '3',
     category: 'Registration',
     question: 'How do I register for a class?',
-    answer: 'Registration is simple and direct via WhatsApp. Click any "Register Now" button on the site or send a WhatsApp message to +234 706 822 2628 (07068222628) with the phrase "I WANT TO JOIN". Our administrative team will guide you through course selection and schedule setup.'
+    answer: 'Use the Enrol form on our Contact page — choose your programme and submit your details, and our team will get back to you. You can also send a WhatsApp message to +234 706 822 2628 (07068222628) with the phrase "I WANT TO JOIN".'
   },
   {
     id: '4',
     category: 'Classes',
     question: 'Are there options for individual one-on-one classes?',
-    answer: 'Yes! We offer both Group classes (such as our 3rd Batch Hifz class and Tajweed Masterclass) and Private Individual one-on-one sessions for students who desire personalized pacing and one-on-one attention.'
+    answer: 'Yes! We offer both Group classes (such as our 3rd Batch Group Hifz class and the Tajweed Programme) and Individual Qur’an Memorisation (₦20,000 per month) for students who want one-on-one attention and direct corrections.'
   },
   {
     id: '5',
@@ -46,7 +46,13 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: '8',
     category: 'General',
-    question: 'What is the 2-Month Tajweed Masterclass?',
-    answer: 'It is an intensive 2-month campaign program covering the memorization and explanation of the famous poem Tuhfatul Atfal, practical Tajweed application, weekly assessments, and a completion certificate. Early Bird fee is ₦10,000 (first 20 students) and Late registration is ₦15,000.'
+    question: 'What is the Tajweed Programme?',
+    answer: 'A 3-month programme that teaches you to understand and apply the rules of Tajweed — correct pronunciation of Arabic letters, articulation points (Makhārij al-Ḥurūf), characteristics of letters (Ṣifāt al-Ḥurūf) and other essential rules. New batches are announced periodically, and registration opens whenever a new batch is scheduled.'
+  },
+  {
+    id: '9',
+    category: 'Classes',
+    question: 'How much do the Academy programmes cost?',
+    answer: 'Group Qur’an Memorisation: ₦5,000 per month. Individual Qur’an Memorisation: ₦20,000 per month. Murāja’ah (Revision Classes): ₦10,000 per month. Qur’an Spelling & Recitation Masterclass: ₦25,000 per month. The Tajweed Programme runs for 3 months, and the Mutun Memorisation Programme (3 months) is coming soon.'
   }
 ];

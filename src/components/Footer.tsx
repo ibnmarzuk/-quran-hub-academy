@@ -7,8 +7,8 @@ import { SITE, SOCIALS } from '../data/site';
 import { WhatsAppIcon } from './SocialIcons';
 
 const EXPLORE: { label: string; page: PageRoute }[] = [
-  { label: 'About the Academy', page: 'about' },
-  { label: 'Academy Programs', page: 'academy' },
+  { label: 'About Al Quran Hub', page: 'about' },
+  { label: 'Al Quran Hub Academy', page: 'academy' },
   { label: 'How It Works', page: 'how-it-works' },
 ];
 const SUPPORT: { label: string; page: PageRoute }[] = [
@@ -36,8 +36,8 @@ export const Footer: React.FC = () => (
             />
           </Link>
           <p className="max-w-md text-[15px] leading-relaxed text-ink-200">
-            Raising a generation guided by the Qur’an. Home of Al Quran Hub Academy — structured online memorization,
-            Tajweed, Murāja’ah, recitation, Arabic and children’s Islamic education.
+            {SITE.tagline}. A Qur’an-focused educational, media and outreach organisation — home of Al Quran Hub Academy,
+            the Annual Qur’an Musabaqah and AL QURAN HUB TV.
           </p>
           <p className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-ink-50 ring-1 ring-inset ring-white/10">
             <ShieldCheck className="h-4 w-4 text-gold-300" aria-hidden="true" />
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => (
       <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-sm text-ink-300 sm:flex-row">
         <div>
           <p>© {new Date().getFullYear()} {SITE.name} · RC {SITE.rc}. All rights reserved.</p>
-          <p className="text-xs text-ink-400 mt-1">{SITE.officialName}</p>
+          <p className="text-xs text-ink-400 mt-1">Registered legal entity: {SITE.officialName} (CAC)</p>
         </div>
         <p lang="ar" dir="rtl" className="font-arabic text-lg text-gold-300/90">
           وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا

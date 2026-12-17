@@ -4,7 +4,7 @@ import { Container, PageHero, Section } from '../components/ui';
 
 export const TermsPage: React.FC = () => (
   <>
-    <PageHero eyebrow="Legal" title="Terms & Conditions" description={`Last updated: August 2026 · ${SITE.name} (RC Number: ${SITE.rc})`} />
+    <PageHero eyebrow="Legal" title="Terms & Conditions" description={`Last updated: August 2026 · ${SITE.name} · ${SITE.officialName} (RC ${SITE.rc})`} />
     <Section>
       <Container className="prose-legal mx-auto max-w-3xl">
         <h2 className="!mt-0">1. Acceptance of terms</h2>
@@ -21,7 +21,7 @@ export const TermsPage: React.FC = () => (
 
         <h2>3. Tuition fees &amp; payments</h2>
         <p>
-          Course tuition (such as ₦5,000/month for 3rd Batch Group Hifz or campaign pricing for the Tajweed Masterclass) must be paid prior to
+          Course tuition (Group Qur’an Memorisation ₦5,000/month, Individual Qur’an Memorisation ₦20,000/month, Murāja’ah ₦10,000/month, Qur’an Spelling &amp; Recitation Masterclass ₦25,000/month) must be paid prior to
           or upon class commencement. Tuition fees cover administrative and teaching services for the agreed period.
         </p>
 

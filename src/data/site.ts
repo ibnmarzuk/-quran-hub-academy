@@ -9,11 +9,15 @@ import {
 } from '../components/SocialIcons';
 
 export const SITE = {
-  name: 'AL QURAN HUB ACADEMY',
+  name: 'AL QURAN HUB',
+  academyName: 'Al Quran Hub Academy',
+  mediaName: 'AL QURAN HUB TV',
   shortName: 'Al Quran Hub',
-  officialName: 'A.Q HUB EDUCATION SERVICES LIMITED',
+  officialName: 'A.Q Hub Educational Services Limited',
   rc: '8936505',
-  tagline: 'Raising a generation guided by the Quran',
+  tagline: 'Raising a Generation Guided by the Qur’an',
+  established: '19th December 2024',
+  founder: 'Abubakr Abdul Raheem',
   phoneDisplay: '+234 706 822 2628',
   phoneLocal: '07068222628',
   phoneDigits: '2347068222628',
@@ -48,8 +52,8 @@ export const CAROUSEL_ITEMS = [
   {
     id: '3',
     image: '/assets/children_madrasah.png',
-    title: 'Tajweed Masterclass',
-    description: '2-month intensive program on proper Quranic recitation rules',
+    title: 'Tajweed Programme',
+    description: '3-month programme on the rules of Tajweed — new batches announced periodically',
   },
 ] as const;
 
