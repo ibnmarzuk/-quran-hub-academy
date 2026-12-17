@@ -137,9 +137,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
             { k: '40', v: 'Ramadan competition participants' },
             { k: SITE.rc, v: 'Registered · RC Number' },
           ].map((s) => (
-            <div key={s.v} className="px-4 py-3 text-center sm:px-8">
+            <div key={s.v} className="px-2 py-3 text-center sm:px-8">
               <dt className="sr-only">{s.v}</dt>
-              <dd className="font-display text-4xl font-medium text-ink-800">{s.k}</dd>
+              <dd className="font-display text-3xl font-medium text-ink-800 sm:text-4xl">{s.k}</dd>
               <dd className="mt-1 text-sm text-fg-muted" aria-hidden="true">
                 {s.v}
               </dd>
@@ -157,7 +157,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
           title="Raising a generation guided by the Qur’an"
           description="Qur’an education, competitions and media."
           action={
-            <Link to="about" className="group inline-flex items-center gap-2 font-semibold text-ink-800 hover:text-ink-600">
+            <Link to="about" className="group inline-flex min-h-[44px] items-center gap-2 font-semibold text-ink-800 hover:text-ink-600">
               About Al Quran Hub <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           }
@@ -213,7 +213,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
           title="How registration works"
           description="Registration is handled directly on WhatsApp, so onboarding stays personal and quick."
           action={
-            <Link to="how-it-works" className="group inline-flex items-center gap-2 font-semibold text-ink-800 hover:text-ink-600">
+            <Link to="how-it-works" className="group inline-flex min-h-[44px] items-center gap-2 font-semibold text-ink-800 hover:text-ink-600">
               Read the full guide <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           }
@@ -275,7 +275,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => (
             href="https://youtube.com/@alquranhubtv"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold text-ink-800 hover:text-ink-600"
+            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-ink-800 hover:text-ink-600"
           >
             <Video className="h-5 w-5" aria-hidden="true" />
             Visit our YouTube channel

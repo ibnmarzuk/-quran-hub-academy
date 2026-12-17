@@ -32,7 +32,7 @@ export const Carousel: React.FC<CarouselProps> = ({ items, autoPlay = true, inte
 
   return (
     <div className="relative w-full overflow-hidden rounded-3xl bg-ink-900">
-      <div className="relative aspect-video overflow-hidden">
+      <div className="relative aspect-[4/5] overflow-hidden sm:aspect-video">
         {items.map((item, idx) => (
           <div
             key={item.id}
@@ -42,8 +42,8 @@ export const Carousel: React.FC<CarouselProps> = ({ items, autoPlay = true, inte
           >
             <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10 text-white">
-              <h3 className="text-2xl sm:text-3xl font-semibold mb-2">{item.title}</h3>
+            <div className="absolute bottom-0 left-0 right-0 p-5 pb-12 text-white sm:p-10 sm:pb-12">
+              <h3 className="mb-2 text-xl font-semibold sm:text-3xl">{item.title}</h3>
               <p className="text-sm sm:text-base text-ink-100">{item.description}</p>
             </div>
           </div>
@@ -53,27 +53,31 @@ export const Carousel: React.FC<CarouselProps> = ({ items, autoPlay = true, inte
       {/* Navigation Buttons */}
       <button
         onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-white/40 rounded-full p-2 transition"
+        aria-label="Previous slide"
+        className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-white/40 rounded-full p-2.5 transition sm:left-4"
       >
         <ChevronLeft className="h-6 w-6 text-white" />
       </button>
       <button
         onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-white/40 rounded-full p-2 transition"
+        aria-label="Next slide"
+        className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-white/40 rounded-full p-2.5 transition sm:right-4"
       >
         <ChevronRight className="h-6 w-6 text-white" />
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+      <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex z-10">
         {items.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setCurrent(idx)}
-            className={`h-2 w-2 rounded-full transition ${
-              idx === current ? 'bg-white w-6' : 'bg-white/50'
-            }`}
-          />
+            aria-label={`Go to slide ${idx + 1}`}
+            aria-current={idx === current ? 'true' : undefined}
+            className="flex h-11 min-w-[44px] items-center justify-center"
+          >
+            <span className={`block h-2 rounded-full transition-all ${idx === current ? 'w-6 bg-white' : 'w-2 bg-white/50'}`} />
+          </button>
         ))}
       </div>
     </div>
