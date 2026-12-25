@@ -153,13 +153,13 @@
     mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
   }
   .marquee-speed-home {
-    animation-duration: 58s;
+    animation-duration: 78s;
   }
   .marquee-speed-top {
-    animation-duration: 42s;
+    animation-duration: 54s;
   }
   .marquee-speed-bottom {
-    animation-duration: 48s;
+    animation-duration: 60s;
   }
   @media (prefers-reduced-motion: reduce) {
     .marquee-mask {
