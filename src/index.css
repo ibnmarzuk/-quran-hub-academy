@@ -147,4 +147,47 @@
   .text-balance {
     text-wrap: balance;
   }
+  /* Soft fade on left and right edges of infinite marquees */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  }
+  .marquee-speed-home {
+    animation-duration: 58s;
+  }
+  .marquee-speed-top {
+    animation-duration: 42s;
+  }
+  .marquee-speed-bottom {
+    animation-duration: 48s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-mask {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .animate-marquee-left,
+    .animate-marquee-right {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+  /* Warm paper subtle radial glow for hero and spotlight bands */
+  .bg-warm-glow {
+    background-image:
+      radial-gradient(ellipse 65% 55% at 78% 28%, rgba(212, 176, 90, 0.14), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 15% 80%, rgba(20, 63, 50, 0.06), transparent 70%);
+  }
+  .ornament-rule {
+    @apply flex items-center justify-center gap-3 text-gold-500/70;
+  }
+  .ornament-rule::before,
+  .ornament-rule::after {
+    content: '';
+    @apply h-px w-12 bg-gradient-to-r from-transparent to-current;
+  }
+  .ornament-rule::after {
+    @apply bg-gradient-to-l;
+  }
 }

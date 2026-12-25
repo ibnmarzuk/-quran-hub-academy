@@ -6,7 +6,7 @@ import { SITE, SOCIALS } from '../data/site';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { Container, IconTile, PageHero, Section } from '../components/ui';
 
-type Intent = 'enrol' | 'child' | 'hifz' | 'tajweed' | 'private' | 'question';
+type Intent = 'enrol' | 'child' | 'hifz' | 'tajweed' | 'private' | 'musabaqah' | 'sponsor' | 'question';
 
 interface IntentConfig {
   label: string;
@@ -29,26 +29,26 @@ const INTENTS: Record<Intent, IntentConfig> = {
     program: true,
     format: true,
     studentType: true,
-    submit: 'Continue on WhatsApp',
+    submit: 'Send message',
   },
   child: {
     label: 'Register my child (Madrasah)',
     hint: 'The Full Madrasah Package for children aged 4–15: Qur’an, Adhkār, Tarbiyyah, Arabbiyyah and Nuru’l Bayan.',
     opening: 'I WANT TO REGISTER MY CHILD FOR THE FULL MADRASAH PACKAGE.',
     childAge: true,
-    submit: 'Register my child on WhatsApp',
+    submit: 'Send message',
   },
   hifz: {
     label: 'Join the 3rd Batch Group Hifz class',
     hint: '₦5,000 per month · 3 times weekly · 20 students per group · registration ongoing.',
     opening: 'I WANT TO JOIN - 3rd Batch Online Group Qur’an Memorization Class',
-    submit: 'Join the 3rd Batch on WhatsApp',
+    submit: 'Send message',
   },
   tajweed: {
     label: 'Register for the Tajweed Programme',
     hint: '3-month programme · new batches are announced periodically. Register your interest and we’ll contact you when the next batch opens.',
     opening: 'I WANT TO REGISTER FOR THE TAJWEED PROGRAMME',
-    submit: 'Send',
+    submit: 'Send message',
   },
   private: {
     label: 'Request a private 1-on-1 class',
@@ -56,18 +56,32 @@ const INTENTS: Record<Intent, IntentConfig> = {
     opening: 'I WANT A PRIVATE 1-ON-1 CLASS.',
     program: true,
     studentType: true,
-    submit: 'Request a private class',
+    submit: 'Send message',
+  },
+  musabaqah: {
+    label: 'Annual Qur’an Musabaqah (updates / photos)',
+    hint: 'Ask about the next edition (2027), submit photos for the gallery, or inquire about participating.',
+    opening: 'ANNUAL QUR’AN MUSABAQAH INQUIRY.',
+    messageRequired: true,
+    submit: 'Send message',
+  },
+  sponsor: {
+    label: 'Support our mission / Sponsorship',
+    hint: 'Partner with us, sponsor a student, or support the Annual Musabaqah and AL QURAN HUB TV.',
+    opening: 'I WOULD LIKE TO SUPPORT OR SPONSOR AL QURAN HUB.',
+    messageRequired: true,
+    submit: 'Send message',
   },
   question: {
-    label: 'Ask a question',
+    label: 'Ask a general question',
     hint: 'Schedules, fees, class setup, the Musabaqah or partnerships.',
     opening: 'Assalamu Alaikum, I have a question about Al Quran Hub.',
     messageRequired: true,
-    submit: 'Send via WhatsApp',
+    submit: 'Send message',
   },
 };
 
-const INTENT_ORDER: Intent[] = ['enrol', 'child', 'hifz', 'tajweed', 'private', 'question'];
+const INTENT_ORDER: Intent[] = ['enrol', 'child', 'hifz', 'tajweed', 'private', 'musabaqah', 'sponsor', 'question'];
 
 export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialIntent = 'question' }) => {
   const [state, handleSubmit] = useForm('xpprrgbb');
@@ -100,7 +114,7 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
   return (
     <>
       <PageHero
-        eyebrow="Contact"
+        eyebrow="Contact Us"
         title="How can we help you today?"
         description="Tell us what you’d like to do and send the form. Our team will get back to you by email or WhatsApp."
       />
@@ -230,9 +244,8 @@ export const ContactPage: React.FC<{ initialIntent?: Intent }> = ({ initialInten
 
             <div className="space-y-4">
               <button type="submit" disabled={state.submitting} className="btn btn-primary btn-lg w-full disabled:opacity-60">
-                <Send className="h-5 w-5" aria-hidden="true" /> {state.submitting ? 'Sending...' : 'Send'}
+                <Send className="h-5 w-5" aria-hidden="true" /> {state.submitting ? 'Sending...' : cfg.submit}
               </button>
-
             </div>
           </form>
 

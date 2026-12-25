@@ -29,10 +29,47 @@ export interface Testimonial {
   course: string;
 }
 
+export type MusabaqahPhotoCategory = 'recitations' | 'judges' | 'venue' | 'flyer';
+
+export interface MusabaqahPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  category: MusabaqahPhotoCategory;
+  edition: string;
+  /** Portrait flyers use object-contain or top-aligned framing inside cards */
+  portrait?: boolean;
+}
+
+export interface MusabaqahJudge {
+  name: string;
+  role: string;
+}
+
+export interface MusabaqahEdition {
+  year: string;
+  slug: string;
+  label: string;
+  status: 'Completed' | 'Upcoming';
+  theme: string;
+  date: string;
+  time?: string;
+  venue: string;
+  summary: string;
+  categories: { name: string; detail: string }[];
+  highlights: string[];
+  judges?: MusabaqahJudge[];
+  flyer?: string;
+}
+
 export type PageRoute =
   | 'home'
   | 'about'
   | 'academy'
+  | 'programs'
+  | 'musabaqah'
   | 'how-it-works'
   | 'registration'
   | 'contact'

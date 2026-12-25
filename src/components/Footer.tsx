@@ -7,12 +7,15 @@ import { SITE, SOCIALS } from '../data/site';
 import { WhatsAppIcon } from './SocialIcons';
 
 const EXPLORE: { label: string; page: PageRoute }[] = [
-  { label: 'About Al Quran Hub', page: 'about' },
-  { label: 'Al Quran Hub Academy', page: 'academy' },
-  { label: 'How It Works', page: 'how-it-works' },
+  { label: 'About Us', page: 'about' },
+  { label: 'Academy', page: 'academy' },
+  { label: 'Our Programs', page: 'programs' },
+  { label: 'Annual Musabaqah', page: 'musabaqah' },
 ];
 const SUPPORT: { label: string; page: PageRoute }[] = [
-  { label: 'Support Us', page: 'donate' },
+  { label: 'Support Our Mission', page: 'donate' },
+  { label: 'How It Works', page: 'how-it-works' },
+  { label: 'Contact Us', page: 'contact' },
   { label: 'FAQ', page: 'faq' },
   { label: 'Privacy Policy', page: 'privacy' },
   { label: 'Terms & Conditions', page: 'terms' },
@@ -110,7 +113,7 @@ export const Footer: React.FC = () => (
         </div>
       </div>
 
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-sm text-ink-300 sm:flex-row">
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 pb-24 text-sm text-ink-300 sm:flex-row sm:pb-6 sm:pr-20">
         <div>
           <p>© {new Date().getFullYear()} {SITE.name} · RC {SITE.rc}. All rights reserved.</p>
           <p className="text-xs text-ink-400 mt-1">Registered legal entity: {SITE.officialName} (CAC)</p>

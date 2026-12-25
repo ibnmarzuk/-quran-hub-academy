@@ -39,21 +39,30 @@ export const EMAIL_LINK = { name: 'Email', handle: SITE.email, url: `mailto:${SI
 export const CAROUSEL_ITEMS = [
   {
     id: '1',
-    image: '/assets/children_madrasah.png',
-    title: 'Full Children Madrasah Package',
-    description: 'Complete Islamic education for ages 4-15: Quran, Tajweed, Arabic, and character development',
+    image: '/assets/musabaqah/musabaqah-2026-judges-panel.jpg',
+    eyebrow: 'Annual Highlight',
+    title: 'Annual Physical Qur’an Musabaqah',
+    description: 'Highlights from our maiden edition in Ilorin on 25th October 2026 — photos, judges, and 2027 updates.',
+    ctaLabel: 'View Musabaqah gallery',
+    to: 'musabaqah' as const,
   },
   {
     id: '2',
     image: '/assets/quran_rehal_hero.png',
-    title: 'Quran Memorization (Hifz)',
-    description: 'Structured memorization programs with experienced tutors and peer support',
+    eyebrow: 'Ongoing Batch',
+    title: 'Qur’an Memorization (Hifz)',
+    description: 'Structured online group and 1-on-1 memorisation with qualified tutors and continuous revision.',
+    ctaLabel: 'Explore the Academy',
+    to: 'academy' as const,
   },
   {
     id: '3',
     image: '/assets/children_madrasah.png',
-    title: 'Tajweed Programme',
-    description: '3-month programme on the rules of Tajweed. New batches are announced periodically.',
+    eyebrow: 'Ages 4–15',
+    title: 'Full Children Madrasah Package',
+    description: 'Complete Islamic education: Qur’an recitation, Tajweed, Adhkār, Arabic, and character development.',
+    ctaLabel: 'Enrol your child',
+    to: 'registration' as const,
   },
 ] as const;
 

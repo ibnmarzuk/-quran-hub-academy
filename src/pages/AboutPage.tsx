@@ -102,11 +102,20 @@ export const AboutPage: React.FC = () => (
         <SectionHeader align="center" eyebrow="Milestones" title="What we have done so far" />
         <ol className="mx-auto max-w-3xl space-y-8 border-l-2 border-gold-500/40 pl-8">
           {MILESTONES.map((m) => (
-            <li key={m.title} className="relative space-y-1">
+            <li key={m.title} className="relative space-y-1.5">
               <span aria-hidden="true" className="absolute -left-[41px] top-1.5 h-4 w-4 rounded-full border-2 border-gold-500 bg-paper-50" />
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-gold-600">{m.when}</p>
               <h3 className="text-xl font-medium">{m.title}</h3>
               <p className="text-[15px] leading-relaxed text-fg-muted">{m.text}</p>
+              {m.title === 'Maiden physical Musabaqah' && (
+                <Link
+                  to="musabaqah"
+                  className="inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-ink-800 hover:text-gold-700"
+                >
+                  View Musabaqah photos &amp; gallery
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              )}
             </li>
           ))}
         </ol>

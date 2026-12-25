@@ -9,6 +9,8 @@ const ROUTES: PageRoute[] = [
   'home',
   'about',
   'academy',
+  'programs',
+  'musabaqah',
   'how-it-works',
   'registration',
   'contact',
@@ -22,11 +24,13 @@ export const PAGE_TITLES: Record<PageRoute, string> = {
   home: 'Raising a Generation Guided by the Qur\'an',
   about: 'About Us',
   academy: 'Al Quran Hub Academy',
+  programs: 'Our Programs',
+  musabaqah: 'Annual Qur’an Musabaqah',
   'how-it-works': 'How Registration Works',
   registration: 'Enrol',
-  contact: 'Contact',
+  contact: 'Contact Us',
   faq: 'Frequently Asked Questions',
-  donate: 'Support Us',
+  donate: 'Support Our Mission',
   privacy: 'Privacy Policy',
   terms: 'Terms & Conditions',
 };
@@ -35,8 +39,10 @@ export const hrefFor = (page: PageRoute): string => (page === 'home' ? '#/' : `#
 
 function parse(): PageRoute {
   let slug = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-  // The old Programs page was merged into Academy; keep shared links working.
+  // Keep shared legacy links working.
   if (slug === 'courses') slug = 'academy';
+  if (slug === 'musabaqoh') slug = 'musabaqah';
+  if (slug === 'support') slug = 'donate';
   return (ROUTES as string[]).includes(slug) ? (slug as PageRoute) : 'home';
 }
 
