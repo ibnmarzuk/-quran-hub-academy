@@ -161,14 +161,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => {
       {/* ───────────── Trust strip ───────────── */}
       <div className="border-y border-ink-900/10 bg-paper-100">
         <Container>
-          <dl className="grid grid-cols-2 divide-ink-900/10 py-8 lg:grid-cols-4 lg:divide-x">
+          <dl className="grid grid-cols-2 divide-ink-900/10 py-8 lg:grid-cols-5 lg:divide-x">
             {[
+              { k: '124K+', v: 'Followers across our social media platforms', span: true },
               { k: '2024', v: 'Year Established' },
               { k: '6+', v: 'Academy Programmes' },
               { k: '2026', v: 'Maiden Physical Musabaqah' },
               { k: SITE.rc, v: 'CAC Registered · RC No.' },
             ].map((s) => (
-              <div key={s.v} className="px-2 py-3 text-center sm:px-8">
+              <div
+                key={s.v}
+                className={`px-2 py-3 text-center sm:px-6 ${s.span ? 'col-span-2 lg:col-span-1' : ''}`}
+              >
                 <dt className="sr-only">{s.v}</dt>
                 <dd className="font-display text-3xl font-medium text-ink-800 sm:text-4xl tabular-nums">{s.k}</dd>
                 <dd className="mt-1 text-sm text-fg-muted" aria-hidden="true">
