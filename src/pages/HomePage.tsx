@@ -100,9 +100,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => {
             <div className="space-y-5">
               <Arabic className="text-left text-2xl text-gold-600 sm:text-3xl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</Arabic>
               <h1 className="text-display-xl font-medium text-balance">
-                Learn the Qur’an.
-                <span className="block italic text-ink-600">Strengthen your recitation.</span>
-                Grow with guidance.
+                Raising a generation
+                <span className="block italic text-ink-600">guided by the Qur’an.</span>
               </h1>
             </div>
 
@@ -186,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCourse }) => {
         <Container className="space-y-14">
           <SectionHeader
             eyebrow="What we do"
-            title="Raising a generation guided by the Qur’an"
+            title="Learning, competitions, media & outreach"
             description="Structured education, flagship competitions, authentic media and community outreach."
             action={
               <Link to="about" className="group inline-flex min-h-[44px] items-center gap-2 font-semibold text-ink-800 hover:text-ink-600">

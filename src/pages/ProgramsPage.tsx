@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   CalendarDays,
+  Clock,
   GraduationCap,
   HeartHandshake,
   MapPin,
@@ -11,6 +12,7 @@ import {
   Video,
 } from 'lucide-react';
 import { MUSABAQAH_EDITIONS, MUSABAQAH_PHOTOS, RAMADAN_COMPETITION } from '../data/musabaqah';
+import { WEBINARS } from '../data/webinars';
 import { SITE, YOUTUBE_VIDEOS } from '../data/site';
 import { MusabaqahPhoto } from '../types';
 import { MusabaqahMarquee } from '../components/MusabaqahMarquee';
@@ -19,6 +21,17 @@ import { Link } from '../components/Link';
 import { Badge, Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton } from '../components/ui';
 
 const latestEdition = MUSABAQAH_EDITIONS[0];
+
+const WEBINAR_FLYER_PHOTOS: MusabaqahPhoto[] = WEBINARS.map((webinar) => ({
+  id: webinar.id,
+  src: webinar.flyer,
+  alt: webinar.alt,
+  title: webinar.title,
+  caption: `${webinar.subtitle} — ${webinar.date} at ${webinar.time} · ${webinar.platform}.`,
+  category: 'flyer',
+  edition: webinar.year,
+  portrait: true,
+}));
 
 const OUTREACH_ITEMS = [
   {
@@ -43,6 +56,7 @@ const OUTREACH_ITEMS = [
 
 export const ProgramsPage: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [webinarLightboxIdx, setWebinarLightboxIdx] = useState<number | null>(null);
   const openPhoto = (photo: MusabaqahPhoto) => {
     const idx = MUSABAQAH_PHOTOS.findIndex((p) => p.id === photo.id);
     setLightboxIdx(idx >= 0 ? idx : 0);
@@ -206,8 +220,74 @@ export const ProgramsPage: React.FC = () => {
         </Container>
       </Section>
 
+      {/* Our Webinars */}
+      <Section id="webinars" tone="tinted">
+        <Container className="space-y-12">
+          <SectionHeader
+            align="center"
+            eyebrow="Live Sessions & Reminders"
+            title="Our webinars"
+            description="Recorded highlights and flyers from our live TikTok sessions, recitation nights, and sisters’ webinars. Tap any flyer to view it in full."
+          />
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {WEBINARS.map((webinar, idx) => (
+              <article key={webinar.id} className="card card-hover flex h-full flex-col overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setWebinarLightboxIdx(idx)}
+                  aria-label={`View full flyer for ${webinar.title}`}
+                  className="group relative aspect-[4/5] w-full overflow-hidden bg-paper-100 p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                >
+                  <img
+                    src={webinar.flyer}
+                    alt={webinar.alt}
+                    loading="lazy"
+                    className="h-full w-full rounded-xl object-contain transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </button>
+                <div className="flex flex-1 flex-col gap-4 p-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge tone="gold">{webinar.badge}</Badge>
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-muted">
+                      {webinar.year}
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-xl font-medium text-ink-900">{webinar.title}</h3>
+                    <p className="text-sm font-medium text-ink-600">{webinar.subtitle}</p>
+                  </div>
+                  <p className="text-[15px] leading-relaxed text-fg-muted">{webinar.description}</p>
+                  <dl className="mt-auto space-y-2 border-t border-ink-900/10 pt-4 text-sm text-fg-muted">
+                    <div className="flex items-start gap-2">
+                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
+                      <span>{webinar.date}</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
+                      <span>{webinar.time}</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Mic className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
+                      <span>{webinar.platform}</span>
+                    </div>
+                  </dl>
+                  <div className="border-t border-ink-900/10 pt-3">
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-700">
+                      {webinar.guestsLabel}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-fg-muted">
+                      {webinar.guests.join(' · ')}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       {/* AL QURAN HUB TV */}
-      <Section tone="tinted">
+      <Section>
         <Container className="space-y-12">
           <SectionHeader
             eyebrow={SITE.mediaName}
@@ -288,6 +368,12 @@ export const ProgramsPage: React.FC = () => {
         index={lightboxIdx}
         onClose={() => setLightboxIdx(null)}
         onChangeIndex={setLightboxIdx}
+      />
+      <PhotoLightbox
+        photos={WEBINAR_FLYER_PHOTOS}
+        index={webinarLightboxIdx}
+        onClose={() => setWebinarLightboxIdx(null)}
+        onChangeIndex={setWebinarLightboxIdx}
       />
     </>
   );

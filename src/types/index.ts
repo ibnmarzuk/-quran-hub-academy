@@ -64,6 +64,22 @@ export interface MusabaqahEdition {
   flyer?: string;
 }
 
+export interface WebinarItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  date: string;
+  time: string;
+  platform: string;
+  guestsLabel: string;
+  guests: string[];
+  description: string;
+  flyer: string;
+  alt: string;
+  year: string;
+}
+
 export type PageRoute =
   | 'home'
   | 'about'
