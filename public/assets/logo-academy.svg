@@ -1,25 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387 312" role="img" aria-labelledby="t">
-  <title id="t">Al Quran Hub Academy</title>
-  <!-- Vector redraw of the Al Quran Hub Academy logo (original raster: logo-academy.png). -->
-  <rect width="387" height="312" fill="#E4C67D"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="academy-logo-title">
+  <title id="academy-logo-title">Al Quran Hub Academy</title>
 
-  <!-- Crescent and star -->
-  <path d="M203 37 a15 15 0 1 0 6 26 a12 12 0 1 1 -6 -26 z" fill="#1F8A3C"/>
-  <circle cx="205" cy="46" r="3" fill="#D9531E"/>
+  <!-- Symmetrical Crescent & 4-point Star (centered on x=200) -->
+  <g transform="translate(200, 50)">
+    <path d="M5 -22 A21 21 0 1 0 15 17 A16.5 16.5 0 1 1 5 -22 Z" fill="#146C38"/>
+    <path d="M9 -12 L11.2 -6.8 L16.5 -4.6 L11.2 -2.4 L9 2.8 L6.8 -2.4 L1.5 -4.6 L6.8 -6.8 Z" fill="#C96420"/>
+  </g>
 
-  <!-- Dome formed by two leaves -->
-  <path d="M195 70 C150 84 112 112 108 154 C126 126 162 102 196 84 Z" fill="#1F8A3C"/>
-  <path d="M199 70 C244 84 282 112 286 154 C268 126 232 102 198 84 Z" fill="#1F8A3C"/>
+  <!-- Symmetrical Dome formed by two sweeping leaves -->
+  <path d="M198 76 C152 88 112 114 106 154 C128 124 162 104 198 92 Z" fill="#146C38"/>
+  <path d="M202 76 C248 88 288 114 294 154 C272 124 238 104 202 92 Z" fill="#146C38"/>
+  <!-- Inner gold accent vein for polish -->
+  <path d="M199 88 C164 100 132 118 114 146" fill="none" stroke="#B8892B" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M201 88 C236 100 268 118 286 146" fill="none" stroke="#B8892B" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
 
-  <!-- Wordmark -->
-  <text x="193.5" y="194" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs"
-        font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" fill="#D2651E">AL QURAN HUB ACADEMY</text>
+  <!-- Wordmark (balanced serif tracking, no stretched textLength) -->
+  <text
+    x="200"
+    y="188"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="22.5"
+    letter-spacing="2.2"
+    fill="#B8561A"
+  >AL QURAN HUB</text>
+  <text
+    x="200"
+    y="208"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="13"
+    letter-spacing="5.5"
+    fill="#143F32"
+  >ACADEMY</text>
 
-  <!-- Open book on a rehal -->
-  <path d="M100 210 L197 252 L294 210" fill="none" stroke="#4A3626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M140 206 Q170 212 197 236 Q224 212 254 206 L250 214 Q224 220 197 245 Q170 220 144 214 Z" fill="#E06A1E"/>
+  <!-- Open Qur'an resting on a symmetrical rehal -->
+  <path
+    d="M128 224 Q164 226 200 248 Q236 226 272 224 L268 232 Q236 234 200 256 Q164 234 132 232 Z"
+    fill="#C96420"
+  />
+  <path
+    d="M108 230 L200 262 L292 230"
+    fill="none"
+    stroke="#143F32"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 
-  <!-- Base arcs -->
-  <path d="M33 287 Q197 232 361 287 Q197 244 33 287 Z" fill="#5A3A1E"/>
-  <path d="M132 273 Q197 262 262 273" fill="none" stroke="#D2771E" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Symmetrical base horizon arcs -->
+  <path d="M52 282 Q200 248 348 282 Q200 258 52 282 Z" fill="#143F32" opacity="0.9"/>
+  <path d="M138 278 Q200 267 262 278" fill="none" stroke="#B8892B" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

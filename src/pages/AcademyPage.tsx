@@ -1,11 +1,22 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Users, User, RotateCcw, MessageSquare, ScrollText, Check } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  MessageSquare,
+  RotateCcw,
+  ScrollText,
+  ShieldCheck,
+  User,
+  Users,
+} from 'lucide-react';
 import { Course } from '../types';
 import { COURSES } from '../data/courses';
+import { SITE } from '../data/site';
 import { Link } from '../components/Link';
 import { CourseCard } from '../components/CourseCard';
 import { FeaturedHifzBanner } from '../components/FeaturedHifzBanner';
-import { Container, IconTile, PageHero, Section, SectionHeader, WhatsAppButton } from '../components/ui';
+import { Badge, Container, IconTile, Section, SectionHeader, WhatsAppButton } from '../components/ui';
 
 // Fees and durations come from the official Al Quran Hub brief.
 const PROGRAMS = [
@@ -13,46 +24,58 @@ const PROGRAMS = [
     id: 'group-hifz',
     icon: Users,
     title: 'Group Qur’an Memorisation',
-    price: '₦5,000 / month',
-    description: 'Memorise the Qur’an in a structured, supportive group with regular classes, guided memorisation and continuous revision.',
+    price: '₦5,000',
+    period: '/ month',
+    description:
+      'Memorise the Qur’an in a structured, supportive group with regular classes, guided memorisation and continuous revision.',
   },
   {
     id: 'individual-hifz',
     icon: User,
     title: 'Individual Qur’an Memorisation',
-    price: '₦20,000 / month',
-    description: 'One-on-one memorisation with individual attention, direct corrections and guided progress.',
+    price: '₦20,000',
+    period: '/ month',
+    description:
+      'One-on-one memorisation with individual attention, direct corrections and guided progress.',
   },
   {
     id: 'murajaah',
     icon: RotateCcw,
     title: 'Murāja’ah (Revision Classes)',
-    price: '₦10,000 / month',
-    description: 'For those who have memorised part or all of the Qur’an. Focused on retention, accuracy, correction and consistency.',
+    price: '₦10,000',
+    period: '/ month',
+    description:
+      'For those who have memorised part or all of the Qur’an. Focused on retention, accuracy, correction and consistency.',
   },
   {
     id: 'spelling-recitation',
     icon: BookOpen,
     title: 'Qur’an Spelling & Recitation Masterclass',
-    price: '₦25,000 / month',
-    description: 'For learners who cannot yet read fluently: Arabic letters, pronunciation and reading, building up to proper recitation.',
+    price: '₦25,000',
+    period: '/ month',
+    description:
+      'For learners who cannot yet read fluently: Arabic letters, pronunciation and reading, building up to proper recitation.',
   },
   {
     id: 'tajweed',
     icon: MessageSquare,
     title: 'Tajweed Programme',
     price: '3 months',
+    period: '',
     note: 'New batches announced periodically',
-    description: 'Understand and apply the rules of Tajweed: Makharij al-Huruf, Sifat al-Huruf and other essential rules.',
+    description:
+      'Understand and apply the rules of Tajweed: Makharij al-Huruf, Sifat al-Huruf and other essential rules.',
   },
   {
     id: 'mutun',
     icon: ScrollText,
     title: 'Mutun Memorisation',
     price: '3 months',
-    note: 'Coming soon',
+    period: '',
+    note: 'Registration opening soon',
     comingSoon: true,
-    description: 'Structured memorisation and guided revision of selected classical Islamic texts and poems (Mutun).',
+    description:
+      'Structured memorisation and guided revision of selected classical Islamic texts and poems (Mutun).',
   },
 ];
 
@@ -72,19 +95,59 @@ const MORE_CLASSES = COURSES.filter((c) => c.id === 'arabbiyyah' || c.id === 'ch
 
 export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }> = ({ onSelectCourse }) => (
   <>
-    <PageHero
-      eyebrow="Learn. Memorise. Revise. Grow."
-      title="Al Quran Hub Academy"
-      description="The educational arm of Al Quran Hub. Improve your recitation, memorise the Qur’an, or revise what you have memorised."
-    >
-      <img
-        src="/assets/logo-academy.svg"
-        alt="Al Quran Hub Academy"
-        width={387}
-        height={312}
-        className="h-36 w-auto rounded-xl shadow-sm ring-1 ring-gold-200/40 sm:h-44"
+    {/* ───────────── Refined Two-Column Academy Hero ───────────── */}
+    <section className="on-dark relative overflow-hidden bg-ink-900 bg-geometric py-16 text-ink-50 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl"
       />
-    </PageHero>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-ink-600/30 blur-3xl"
+      />
+      <Container className="relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="space-y-6 lg:col-span-7">
+          <span className="eyebrow">Learn. Memorise. Revise. Grow.</span>
+          <h1 className="text-display-lg font-medium text-white text-balance">
+            Al Quran Hub Academy
+          </h1>
+          <p className="lede max-w-2xl">
+            The educational arm of Al Quran Hub. Structured live online classes to help you improve your recitation,
+            memorise the Qur’an, or revise what you have memorised with qualified tutors.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link to="registration" className="btn btn-gold btn-lg">
+              Enrol now
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+            <WhatsAppButton variant="whatsapp" size="lg" message="WHICH PROGRAMME IS RIGHT FOR ME?">
+              Ask on WhatsApp
+            </WhatsAppButton>
+          </div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-4 py-2 text-sm font-medium text-ink-100 ring-1 ring-inset ring-white/15">
+            <ShieldCheck className="h-4 w-4 text-gold-300" aria-hidden="true" />
+            CAC Registered · RC {SITE.rc}
+          </p>
+        </div>
+
+        <div className="flex justify-center lg:col-span-5 lg:justify-end">
+          <div className="relative w-full max-w-sm rounded-[2rem] border border-gold-300/25 bg-white/[0.06] p-4 shadow-lift backdrop-blur-sm">
+            <div className="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-paper-50 via-paper-100 to-gold-200/35 p-8 shadow-inner">
+              <img
+                src="/assets/logo-academy.svg"
+                alt="Al Quran Hub Academy emblem"
+                width={400}
+                height={300}
+                className="h-auto w-full max-w-[260px]"
+              />
+            </div>
+            <p className="mt-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
+              Official Academy Division
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
 
     <Section className="!pb-0">
       <Container>
@@ -94,33 +157,60 @@ export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }>
 
     <Section>
       <Container className="space-y-16">
-        <SectionHeader align="center" eyebrow="Programmes & fees" title="Choose your programme" />
+        <SectionHeader
+          align="center"
+          eyebrow="Programmes & fees"
+          title="Choose your programme"
+          description="Transparent monthly tuition and structured durations designed for beginners through to Huffāz."
+        />
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PROGRAMS.map((program) => (
-            <div
+            <article
               key={program.id}
-              className={`card flex flex-col space-y-5 p-8 transition ${
-                program.comingSoon ? 'bg-paper-100 opacity-75' : 'hover:shadow-lift'
+              className={`card flex h-full flex-col gap-6 p-7 sm:p-8 transition duration-300 ${
+                program.comingSoon
+                  ? 'border-dashed border-ink-900/20 bg-paper-100/80'
+                  : 'card-hover hover:border-gold-500/40'
               }`}
             >
-              <IconTile icon={program.icon} />
-              <div className="flex-1 space-y-3">
-                <h3 className="text-xl font-medium text-ink-900">{program.title}</h3>
+              <div className="flex items-start justify-between gap-3">
+                <IconTile icon={program.icon} />
+                {program.comingSoon && <Badge tone="gold">Coming soon</Badge>}
+              </div>
+
+              <div className="flex-1 space-y-2.5">
+                <h3 className="font-display text-xl font-medium text-ink-900">{program.title}</h3>
                 <p className="text-[15px] leading-relaxed text-fg-muted">{program.description}</p>
               </div>
 
-              <div className="border-t border-ink-900/10 pt-5">
-                <p className="text-lg font-semibold text-gold-600">{program.price}</p>
-                {program.note && <p className="mt-1 text-sm text-fg-muted">{program.note}</p>}
-              </div>
+              <div className="space-y-4 border-t border-ink-900/10 pt-5">
+                <div>
+                  <p className="flex items-baseline gap-1.5">
+                    <span className="font-display text-2xl font-semibold text-ink-900 tabular-nums">
+                      {program.price}
+                    </span>
+                    {program.period && <span className="text-sm font-medium text-fg-muted">{program.period}</span>}
+                  </p>
+                  {program.note && <p className="mt-1 text-sm text-fg-muted">{program.note}</p>}
+                </div>
 
-              {!program.comingSoon && (
-                <Link to="registration" className="btn btn-primary w-full">
-                  Enrol now
-                </Link>
-              )}
-            </div>
+                {!program.comingSoon ? (
+                  <Link to="registration" className="btn btn-primary w-full">
+                    Enrol now
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <WhatsAppButton
+                    variant="gold"
+                    className="w-full"
+                    message="PLEASE NOTIFY ME WHEN MUTUN MEMORISATION OPENS."
+                  >
+                    Notify me when open
+                  </WhatsAppButton>
+                )}
+              </div>
+            </article>
           ))}
         </div>
 
@@ -139,10 +229,15 @@ export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }>
             eyebrow="Our learning approach"
             title="Consistency, guidance and continuous assessment"
           />
-          <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <ul className="mx-auto mt-12 grid max-w-4xl gap-3.5 sm:grid-cols-2">
             {APPROACH.map((item) => (
-              <li key={item} className="flex items-center gap-3 text-[15px] text-ink-900">
-                <Check className="h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
+              <li
+                key={item}
+                className="flex items-center gap-3 rounded-2xl border border-ink-900/10 bg-white px-5 py-4 text-[15px] font-medium text-ink-900 shadow-soft"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-200/45 text-gold-700">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                </span>
                 {item}
               </li>
             ))}
