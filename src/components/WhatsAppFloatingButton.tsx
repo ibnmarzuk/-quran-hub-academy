@@ -5,7 +5,11 @@ import { openWhatsApp } from '../lib/whatsapp';
 export const WhatsAppFloatingButton: React.FC = () => (
   <button
     type="button"
-    onClick={() => openWhatsApp('I WANT TO JOIN')}
+    onClick={() =>
+      openWhatsApp(
+        'As salaamu aleikum wa rahmatullahi wa barakatuh AL QURAN HUB.\n\nI want to connect with you, my name is...'
+      )
+    }
     className="group fixed bottom-5 right-5 z-30 flex h-14 items-center gap-0 rounded-full bg-whatsapp pl-[15px] pr-[15px] text-white shadow-lift transition-all duration-300 hover:bg-whatsapp-dark sm:bottom-6 sm:right-6 sm:hover:gap-2.5 sm:hover:pr-5"
     aria-label="Chat with us on WhatsApp"
   >
