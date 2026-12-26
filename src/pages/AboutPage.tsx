@@ -125,10 +125,25 @@ export const AboutPage: React.FC = () => (
     {/* Founder & legal identity */}
     <Section>
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-        <div className="space-y-5 lg:col-span-7">
-          <span className="eyebrow">Our founder</span>
-          <h2 className="text-display-md font-medium">{SITE.founder}</h2>
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-fg-muted">Founder, {SITE.name}</p>
+        <div className="space-y-6 lg:col-span-7">
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <div className="relative shrink-0">
+              <div aria-hidden="true" className="absolute -inset-1.5 rounded-full border border-gold-500/45" />
+              <img
+                src="/assets/founder-abubakr.jpg"
+                alt={`${SITE.founder}, Founder of ${SITE.name}`}
+                width={400}
+                height={400}
+                loading="lazy"
+                className="relative h-28 w-28 rounded-full object-cover object-top shadow-lift ring-4 ring-white sm:h-32 sm:w-32"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <span className="eyebrow">Our founder</span>
+              <h2 className="text-display-md font-medium">{SITE.founder}</h2>
+              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-fg-muted">Founder, {SITE.name}</p>
+            </div>
+          </div>
           <p className="text-lg leading-relaxed text-fg-muted">
             {SITE.founder} established Al Quran Hub on {SITE.established} as a platform for Qur’anic education, competitions, media
             engagement and community development. His vision is centred on building a sustainable platform that inspires individuals and

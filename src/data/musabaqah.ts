@@ -165,6 +165,15 @@ export const MUSABAQAH_PHOTOS: MusabaqahPhoto[] = [
     edition: '2026',
     portrait: true,
   },
+  {
+    id: 'm2026-judges-flyer',
+    src: '/assets/musabaqah/musabaqah-2026-judges-flyer.jpg',
+    alt: 'Meet Our Judges flyer for the 2026 Annual Physical Qur’an Musabaqah featuring Chief Judge Sheikh Hassan Ali Miqdad, Judge 1 Sheikh Haroon Bolakale Hassan, and Judge 2 Sheikh Muslim Zubair Oluwatosin',
+    title: 'Official 2026 Judges Flyer',
+    caption: 'Meet Our Judges announcement featuring Sheikh Hassan Ali Miqdad (Chief Judge), Sheikh Haroon Bolakale Hassan, and Sheikh Muslim Zubair Oluwatosin.',
+    category: 'flyer',
+    edition: '2026',
+  },
 ];
 
 export const MUSABAQAH_EDITIONS: MusabaqahEdition[] = [

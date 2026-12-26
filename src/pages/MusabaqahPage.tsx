@@ -147,29 +147,57 @@ export const MusabaqahPage: React.FC = () => {
         <Container className="grid items-start gap-12 lg:grid-cols-12">
           {/* Flyer Card */}
           <div className="lg:col-span-5">
-            <div className="sticky top-28 space-y-4">
-              <button
-                type="button"
-                onClick={() => {
-                  const flyerPhoto = MUSABAQAH_PHOTOS.find((p) => p.category === 'flyer');
-                  if (flyerPhoto) openFromList(MUSABAQAH_PHOTOS, flyerPhoto);
-                }}
-                className="group relative block w-full overflow-hidden rounded-[2rem] border border-ink-900/10 bg-white p-2 shadow-lift transition hover:border-gold-500/50"
-                aria-label="Open official 2026 Musabaqah flyer full screen"
-              >
-                <img
-                  src={edition2026.flyer}
-                  alt="Official flyer for the Annual Physical Qur’an Musabaqah 2026"
-                  className="aspect-[854/1024] w-full rounded-[1.5rem] object-cover transition duration-500 group-hover:scale-[1.015]"
-                />
-                <span className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-ink-950/80 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur transition group-hover:bg-gold-400 group-hover:text-ink-950">
-                  <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                  Zoom flyer
-                </span>
-              </button>
-              <p className="text-center text-sm text-fg-muted">
-                Official 2026 flyer kept for community reference. Click to enlarge.
-              </p>
+            <div className="sticky top-28 space-y-6">
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const flyerPhoto = MUSABAQAH_PHOTOS.find((p) => p.id === 'm2026-flyer');
+                    if (flyerPhoto) openFromList(MUSABAQAH_PHOTOS, flyerPhoto);
+                  }}
+                  className="group relative block w-full overflow-hidden rounded-[2rem] border border-ink-900/10 bg-white p-2 shadow-lift transition hover:border-gold-500/50"
+                  aria-label="Open official 2026 Musabaqah flyer full screen"
+                >
+                  <img
+                    src={edition2026.flyer}
+                    alt="Official flyer for the Annual Physical Qur’an Musabaqah 2026"
+                    className="aspect-[854/1024] w-full rounded-[1.5rem] object-cover transition duration-500 group-hover:scale-[1.015]"
+                  />
+                  <span className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-ink-950/80 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur transition group-hover:bg-gold-400 group-hover:text-ink-950">
+                    <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+                    Zoom flyer
+                  </span>
+                </button>
+                <p className="text-center text-sm text-fg-muted">
+                  Official 2026 flyer kept for community reference. Click to enlarge.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const judgesFlyer = MUSABAQAH_PHOTOS.find((p) => p.id === 'm2026-judges-flyer');
+                    if (judgesFlyer) openFromList(MUSABAQAH_PHOTOS, judgesFlyer);
+                  }}
+                  className="group relative block w-full overflow-hidden rounded-[2rem] border border-ink-900/10 bg-white p-2 shadow-lift transition hover:border-gold-500/50"
+                  aria-label="Open official 2026 Meet Our Judges flyer full screen"
+                >
+                  <img
+                    src="/assets/musabaqah/musabaqah-2026-judges-flyer.jpg"
+                    alt="Meet Our Judges flyer for the 2026 Annual Physical Qur’an Musabaqah"
+                    loading="lazy"
+                    className="w-full rounded-[1.5rem] object-cover transition duration-500 group-hover:scale-[1.015]"
+                  />
+                  <span className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-ink-950/80 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur transition group-hover:bg-gold-400 group-hover:text-ink-950">
+                    <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+                    Zoom flyer
+                  </span>
+                </button>
+                <p className="text-center text-sm text-fg-muted">
+                  Meet Our Judges flyer for the 2026 edition. Click to enlarge.
+                </p>
+              </div>
             </div>
           </div>
 
