@@ -98,8 +98,11 @@ export const Header: React.FC<{ currentPage: PageRoute }> = ({ currentPage }) =>
         }`}
       >
         <Container className="flex h-20 items-center justify-between gap-4 sm:h-[86px]">
-          <Link to="home" aria-label="Al Quran Hub home" className="shrink-0 rounded-lg">
+          <Link to="home" aria-label="Al Quran Hub home" className="flex shrink-0 items-center gap-3 rounded-lg">
             <Logo />
+            <span className="whitespace-nowrap font-display text-[17px] font-semibold uppercase tracking-[0.08em] text-ink-900 sm:text-xl lg:hidden">
+              Al Quran Hub
+            </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
