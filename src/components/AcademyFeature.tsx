@@ -12,14 +12,14 @@ export const AcademyFeature: React.FC<{ tone?: 'plain' | 'tinted' }> = ({ tone =
   <Section tone={tone} id="academy">
     <Container>
       <div className="card grid overflow-hidden lg:grid-cols-12">
-        <div className="flex items-center justify-center border-b border-ink-900/10 bg-gradient-to-br from-paper-100 via-gold-200/25 to-paper-100 p-10 sm:p-14 lg:col-span-4 lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-center border-b border-ink-900/10 bg-[#FEFEFE] p-8 sm:p-10 lg:col-span-4 lg:border-b-0 lg:border-r">
           <img
-            src="/assets/logo-academy.svg"
+            src="/assets/logo-academy.png"
             alt="Al Quran Hub Academy logo"
-            width={400}
-            height={300}
+            width={584}
+            height={438}
             loading="lazy"
-            className="h-auto w-full max-w-[260px] drop-shadow-sm"
+            className="h-auto w-full max-w-[290px]"
           />
         </div>
         <div className="space-y-6 p-8 sm:p-12 lg:col-span-8">

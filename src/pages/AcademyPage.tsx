@@ -132,13 +132,13 @@ export const AcademyPage: React.FC<{ onSelectCourse: (course: Course) => void }>
 
         <div className="flex justify-center lg:col-span-5 lg:justify-end">
           <div className="relative w-full max-w-sm rounded-[2rem] border border-gold-300/25 bg-white/[0.06] p-4 shadow-lift backdrop-blur-sm">
-            <div className="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-paper-50 via-paper-100 to-gold-200/35 p-8 shadow-inner">
+            <div className="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-[#FEFEFE] p-4 shadow-inner">
               <img
-                src="/assets/logo-academy.svg"
+                src="/assets/logo-academy.png"
                 alt="Al Quran Hub Academy emblem"
-                width={400}
-                height={300}
-                className="h-auto w-full max-w-[260px]"
+                width={584}
+                height={438}
+                className="h-auto w-full max-w-[300px]"
               />
             </div>
             <p className="mt-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
